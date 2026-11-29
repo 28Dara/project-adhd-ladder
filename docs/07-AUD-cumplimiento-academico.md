@@ -6,15 +6,17 @@
 
 **Lectura.** Verificado = evidencia suficiente en la línea base para ese criterio. Parcial = evidencia de una parte o falta comprobación representativa. Pendiente = requisito ausente o paso de entrega por realizar. Sin verificar = depende de evidencia no disponible. N/A = la condición de la rúbrica no se cumple. En las tablas de rechazo, «verificado» indica que se descartó el motivo con la evidencia indicada. La columna final remite al [único plan](plan-de-trabajo.md).
 
+**Actualización del 29/11/2026.** La matriz conserva la evidencia histórica. El propietario reenvió el [PR #8](https://github.com/28Dara/project-adhd-ladder/pull/8) de Etapa 1 después de QA-03. QA-04 también se publicó. La aceptación de TripleTen sigue pendiente. El [plan](plan-de-trabajo.md) registra el estado y las verificaciones posteriores a la candidata 62583da.
+
 ## Etapa 1 · Motivos de rechazo
 
 | ID | Estado | Evidencia o archivo | Acción y objetivo |
 |---|---|---|---|
-| E1-D01 | Pendiente | Candidata local `62583da` en `stage-frontend`. La consulta de GitHub para esa rama hacia `main` no devolvió PR. | Publicar la candidata y entregar el enlace específico del PR, con autorización, 07-10. |
+| E1-D01 | Reenviado | La candidata local 62583da precede al [PR #8](https://github.com/28Dara/project-adhd-ladder/pull/8), reenviado por el propietario. | Registrar la aprobación académica en 07-10. |
 | E1-D02 | Verificado | `npm ci --offline` desde un árbol aislado exportado de `62583da` y lockfile intacto. `npm run dev` inicia Vite y Express, con `/api/healthz` directo y por proxy. El error ENOMEM del sandbox en 07-AUD no se reprodujo en esta ejecución autorizada. | Conservar la evidencia de la candidata, 07-10. |
 | E1-D03 | Verificado | Edge recibió HTTP 200 real de DummyJSON tras pulsar Retry y mostró el texto en Life. La sesión que habilitó la ruta privada fue simulada. | Demostrar acceso con cuenta real de revisión antes del envío, 07-10. |
-| E1-D04 | Sin verificar | La lista de Etapa 1 aplica este rechazo a la entrega final frontend. La lección 1.2 permite diferir el despliegue si la trayectoria continúa full stack. Esta verificación fue local. | Confirmar el requisito aplicable con TripleTen. Si exige publicación, añadir URL pública al README y probar recarga SPA, 07-10. |
-| E1-D05 | Sin verificar | No se aportó retroalimentación académica anterior. | Confirmar si existe y cerrar errores críticos aplicables, 07-10. |
+| E1-D04 | Despliegue documentado | La candidata se comprobó localmente. La entrega E1 ahora enlaza la [SPA desplegada](https://projectadhdladder.vercel.app) y el PR registra recarga de rutas. | Conservar la evidencia de 07-10. |
+| E1-D05 | Corrección publicada | TripleTen devolvió E1 por QA-03. La corrección se publicó en 91127d1 y el propietario reenvió el PR #8. | Registrar el resultado de la reevaluación en 07-10. |
 
 ## Etapa 1 · Criterios puntuados
 
@@ -64,7 +66,7 @@
 - **Despliegue.** Pendiente de confirmar si es exigible para esta entrega. Si aplica, abrir la URL pública y recargar `/about` y `/life`, comprobar que la SPA responde sin 404, y registrar la URL en el README.
 - **Entrega académica.** Pendientes la confirmación sobre posibles observaciones previas y el enlace al PR `stage-frontend → main`. El resultado técnico respalda la candidata local. El cierre de entrega depende del acceso real y de las condiciones de publicación aplicables.
 
-**Vigencia de Etapa 2 · 07-PRES.** Las tablas siguientes conservan la rúbrica y su evidencia. Las acciones de su última columna registran la propuesta suspendida. La tutoría del 26/11/2026 aclarará si TripleTen admite Supabase PostgreSQL y Auth o exige MongoDB Atlas, Mongoose y autenticación propia con bcrypt y JWT. La propietaria decidirá después de esa aclaración.
+**Vigencia de Etapa 2.** Las tablas conservan la rúbrica y la evidencia de la base anterior. La propuesta suspendida en 07-PRES es histórica. El [dossier §03](dossier.md) y la fase 07 del plan contienen el alcance MERN vigente. G-09 permite avanzar por decisión del propietario y exige demostrar CRUD embebido y aislamiento en la entrega. Los criterios académicos conservan su vigencia.
 
 ## Etapa 2 · Motivos de rechazo
 

@@ -104,8 +104,8 @@ Para probar Express por separado, ejecuta `npm run dev:server`. Abre `http://127
 
 - En Etapa 1, el uso de Supabase se limita a Auth para la identidad y la autenticación. Las tareas, completaciones, registros de Health, nombre visible editable, borradores e historial de frases viven en memoria privada de la aplicación. Se reinician al recargar, cerrar sesión o cambiar de cuenta. Es una limitación deliberada de Etapa 1.
 - Las [migraciones SQL históricas](supabase/migrations/) se conservan como antecedentes. El flujo actual de producto usa memoria y Express cumple la función de base de API.
-- En la tutoría del 26 de noviembre de 2026, TripleTen confirmó que el proyecto podía presentarse como frontend y recomendó un backend propio a futuro. La arquitectura y la implementación de Etapa 2 están suspendidas mientras se decide una extensión y se aprueba el alcance técnico.
-- El despliegue está pendiente. Si la entrega final se mantiene en la modalidad frontend, la rúbrica exige una aplicación desplegada que permita recargar sus rutas. [Criterios de Etapa 1](docs/07-AUD-cumplimiento-academico.md).
+- Etapa 1 usa Supabase Auth y estado en memoria. QA-03 conserva ese estado al visitar About y QA-04 ajusta el encabezado privado. El propietario reenvió el [PR #8](https://github.com/28Dara/project-adhd-ladder/pull/8) a TripleTen y la aprobación sigue pendiente. QA-02 se retoma tras la aprobación académica final.
+- Etapa 2 se desarrolla por separado en stage-fullstack con MERN. La base de código sigue siendo la de Etapa 1. El [dossier](docs/dossier.md) y el [plan](docs/plan-de-trabajo.md) registran los contratos aprobados y el diseño técnico pendiente.
 
 ## Metodología de desarrollo y colaboración con IA
 

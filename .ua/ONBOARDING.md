@@ -2,11 +2,11 @@
 
 ADHD Ladder ayuda a organizar actividades, aprendizaje y hábitos mediante pequeñas metas diarias. Life reúne el progreso de Activities y Learning, el nivel de Health, la racha y una frase a demanda. El repositorio usa npm Workspaces con React, React Router y Vite en `client/`, y Express con TypeScript en `server/`.
 
-**Estado.** La base de Etapa 1 usa Supabase Auth y mantiene los datos del producto en memoria durante la sesión privada. El plan deja pendientes la aceptación manual con Auth real, la decisión de despliegue y el PR de Etapa 1. `07-PRES` mantiene suspendida la elección de persistencia y autenticación de Etapa 2. Supabase PostgreSQL y la propuesta con MongoDB Atlas, Mongoose y JWT son antecedentes o alternativas en evaluación. [Dossier §03](../docs/dossier.md) · [Estado de 07-10 y Etapa 2](../docs/plan-de-trabajo.md)
+**Estado al 29/11/2026.** El código de referencia usa Supabase Auth y estado en memoria. QA-03 y QA-04 se publicaron en E1 y el propietario reenvió el PR #8 a TripleTen. En stage-fullstack se autorizó el desarrollo MERN con los contratos G-01–G-12 y DEC-01–08. El diseño técnico está pendiente y QA-02 se mantiene diferido hasta la aprobación académica final. [Dossier §03](../docs/dossier.md#03--tecnologías-arquitectura-y-diseño) · [Plan](../docs/plan-de-trabajo.md)
 
 ## Mapa y orden de lectura
 
-El [grafo de referencia](knowledge-graph.json) corresponde a `stage-frontend` en `37b3a798bb198dd1dfae87e8a4dc88ebd308da55`. Para abrir una ruta de código, busca la ruta en el panel **Files**. Para entender el impacto, sigue las importaciones, las llamadas y las conexiones de contexto en ambas direcciones.
+El [grafo de referencia](knowledge-graph.json) corresponde a `stage-frontend` en `37b3a798bb198dd1dfae87e8a4dc88ebd308da55`. MAP-03.1 lo reconstruyó y validó como referencia de la base de código E1 heredada por stage-fullstack. Para diseñar E2, coteja el código y el dossier. El archivo diff-overlay.json conserva la comparación histórica de MAP-03 desde c0305f7. Para abrir una ruta de código, busca la ruta en el panel **Files**. Para entender el impacto, sigue las importaciones, las llamadas y las conexiones de contexto en ambas direcciones.
 
 | Paso del tour | Lectura y capa |
 | --- | --- |
@@ -21,7 +21,7 @@ El [grafo de referencia](knowledge-graph.json) corresponde a `stage-frontend` en
 
 Para una primera revisión, empieza por [AGENTS.md](../AGENTS.md), lee el propósito y arranque en [README.md](../README.md), y sigue los pasos 1–5. Después consulta el contrato correspondiente en el [dossier §02](../docs/dossier.md), el objetivo del [plan](../docs/plan-de-trabajo.md) y los pasos 6–8 según el alcance.
 
-## Contratos que conviene comprobar
+## Contratos de la base E1 que conviene comprobar
 
 - **Sesión e identidad.** `AuthProvider` publica restauración, sesión, registro, entrada y salida en React Context. Se suscribe a Supabase antes de pedir `getSession` y prioriza eventos posteriores frente a una respuesta inicial tardía. `ProtectedRoute` muestra Landing en `/` sin sesión y Life en `/` o `/life` con sesión. `/about` es pública. Comprueba acceso directo, error de restauración, salida y cambio de cuenta. [AuthContext.tsx](../client/src/context/AuthContext.tsx) · [AuthRoutes.tsx](../client/src/app/AuthRoutes.tsx)
 - **Recursos privados.** `LadderSessionBoundary` monta `AccountLadderSession` con la clave `session.user.id`. Ese componente mantiene tareas, completaciones, borradores, Health y frases cuando la misma cuenta visita About. `AuthSessionBoundary` reenvía el contexto de rutas a `ProtectedRoute`, y `PrivateLayout` entrega `LadderSession` a las páginas privadas por Outlet Context. Una recarga completa, la salida exitosa o el cambio de cuenta reinician ese estado. Activities y Learning comparten `LadderPage`. Comprueba que Life y las rutas de cada recurso funcionen desde una URL directa. [AuthRoutes.tsx](../client/src/app/AuthRoutes.tsx) · [useLadderSession.ts](../client/src/hooks/useLadderSession.ts)
@@ -34,7 +34,7 @@ En cambios de rutas, tipos compartidos, fecha o estado, revisa los consumidores 
 
 ## Desarrollo y consulta
 
-Usa Node.js 24 y npm. La instalación de dependencias, las plantillas públicas de entorno y las instrucciones de acceso están en el [README](../README.md#instalación-y-ejecución). Desde la raíz, `npm run dev` arranca ambos workspaces, y `npm run dev:client` o `npm run dev:server` arranca cada uno por separado. El frontend usa **5173** y Express **3000** por defecto. Para cambios de código, ejecuta las comprobaciones pertinentes y `npm run build`, `npm run lint`, `npm run format:check` y `git diff --check`.
+Usa Node.js 24 y npm. La instalación de dependencias, las plantillas públicas de entorno y las instrucciones de acceso están en el [README](../README.md#inicio-rápido). Desde la raíz, `npm run dev` arranca ambos workspaces, y `npm run dev:client` o `npm run dev:server` arranca cada uno por separado. El frontend usa **5173** y Express **3000** por defecto. Para cambios de código, ejecuta las comprobaciones pertinentes y `npm run build`, `npm run lint`, `npm run format:check` y `git diff --check`.
 
 En el equipo que tiene el lanzador configurado, ejecuta `.\.ua\launch-dashboard.cmd` desde la raíz y abre el enlace local que imprima. Usa **5174** con puerto estricto y token temporal. La invocación directa de `$understand-dashboard` conserva su puerto predeterminado **5173**. Para otro equipo, consulta la [configuración local en MAP-02](MAP-02.md#dashboard-local).
 
