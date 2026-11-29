@@ -1,7 +1,9 @@
 import { Types } from 'mongoose'
 import { Progress } from '../models/progress.js'
+import { databaseAccountDate } from '../utils/account-date.js'
 import { HttpError } from '../utils/errors.js'
 import { toProgressSnapshot } from '../utils/progress-snapshot.js'
+import { ensureCurrentProgress } from './ensure-current-progress.js'
 
 export type CardLadder = 'activities' | 'learning'
 
@@ -93,12 +95,13 @@ async function explainUnmatchedWrite(
 }
 
 export async function mutateProgressCard(
-  { id, timeZone }: { id: string; timeZone: string },
+  account: Parameters<typeof ensureCurrentProgress>[0],
   ladder: CardLadder,
   dayToken: string,
   mutation: CardMutation,
 ) {
-  const owner = new Types.ObjectId(id)
+  const current = await ensureCurrentProgress(account)
+  const owner = current.owner
   const change: CardChange =
     mutation.kind === 'create'
       ? { ...mutation, id: new Types.ObjectId() }
@@ -113,16 +116,7 @@ export async function mutateProgressCard(
       dayToken,
       ...(change.kind === 'create' ? {} : { [`${path}._id`]: change.id }),
       $expr: {
-        $eq: [
-          '$activeDate',
-          {
-            $dateToString: {
-              date: '$$NOW',
-              format: '%Y-%m-%d',
-              timezone: timeZone,
-            },
-          },
-        ],
+        $eq: ['$activeDate', databaseAccountDate(account.timeZone)],
       },
     },
     [

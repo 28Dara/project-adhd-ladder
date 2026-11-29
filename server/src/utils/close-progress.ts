@@ -1,5 +1,6 @@
 // Health levels run from red (0) to green (3).
 export type HealthLevel = 0 | 1 | 2 | 3
+export type HealthLevels = Pick<ReadonlyMap<string, HealthLevel>, 'get'>
 
 type Ladder<CardId> = Readonly<{
   cards: readonly Readonly<{ _id: CardId; title: string; checked: boolean }>[]
@@ -19,7 +20,7 @@ type ProgressToClose<CardId> = Readonly<{
 
 const dayMilliseconds = 86_400_000
 
-function calendarDay(date: string): number {
+export function calendarDayIndex(date: string): number {
   // UTC is used only to measure distance between already-resolved calendar dates.
   const instant = Date.parse(`${date}T00:00:00.000Z`)
   if (
@@ -30,7 +31,7 @@ function calendarDay(date: string): number {
   ) {
     throw new RangeError('Expected a valid calendar date in YYYY-MM-DD format.')
   }
-  return instant
+  return instant / dayMilliseconds
 }
 
 function closeLadder<CardId>(ladder: Ladder<CardId>): Ladder<CardId> {
@@ -41,10 +42,7 @@ function closeLadder<CardId>(ladder: Ladder<CardId>): Ladder<CardId> {
   }
 }
 
-function protectsRest(
-  day: string,
-  levels: ReadonlyMap<string, HealthLevel>,
-): boolean {
+function protectsRest(day: string, levels: HealthLevels): boolean {
   const level = levels.get(day)
   if (level === undefined)
     throw new RangeError(`Expected a Health level for ${day}.`)
@@ -54,10 +52,10 @@ function protectsRest(
 export function closeProgress<CardId>(
   progress: ProgressToClose<CardId>,
   targetDate: string,
-  healthByDate: ReadonlyMap<string, HealthLevel>,
+  healthByDate: HealthLevels,
 ): ProgressToClose<CardId> {
-  const activeDay = calendarDay(progress.activeDate)
-  const daysClosed = (calendarDay(targetDate) - activeDay) / dayMilliseconds
+  const activeDay = calendarDayIndex(progress.activeDate)
+  const daysClosed = calendarDayIndex(targetDate) - activeDay
   if (daysClosed === 0) return progress
   if (daysClosed < 0)
     throw new RangeError('Cannot close Progress to an earlier date.')
@@ -80,7 +78,7 @@ export function closeProgress<CardId>(
       streakDays = progress.life.streakDays
     }
   } else if (daysClosed === 2 && hadSteps) {
-    const restDate = new Date(activeDay + dayMilliseconds)
+    const restDate = new Date((activeDay + 1) * dayMilliseconds)
       .toISOString()
       .slice(0, 10)
     if (protectsRest(restDate, healthByDate))

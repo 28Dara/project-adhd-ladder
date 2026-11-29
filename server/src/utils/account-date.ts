@@ -8,3 +8,9 @@ export function accountDateKey(
   )
   return `${year}-${month}-${day}`
 }
+
+export function databaseAccountDate(timeZone: string) {
+  return {
+    $dateToString: { date: '$$NOW', format: '%Y-%m-%d', timezone: timeZone },
+  }
+}
