@@ -70,12 +70,14 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
   const displayNameInput = useRef<HTMLInputElement>(null)
   const confirmationInput = useRef<HTMLInputElement>(null)
   const mounted = useRef(false)
+  const pending = useRef<AbortController | null>(null)
   const isSignUp = mode === 'signup'
 
   useEffect(() => {
     mounted.current = true
     return () => {
       mounted.current = false
+      pending.current?.abort()
     }
   }, [])
 
@@ -99,6 +101,17 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
       }
       const rawName = String(fields.get('displayName') ?? '')
       const displayName = rawName.trim()
+
+      if (
+        [...credentials.password].length < 6 ||
+        new TextEncoder().encode(credentials.password).length > 72
+      ) {
+        setFeedback({
+          error: true,
+          text: 'Enter a password of at least 6 characters and at most 72 UTF-8 bytes.',
+        })
+        return
+      }
 
       if (
         isSignUp &&
@@ -126,10 +139,12 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
 
       setIsSubmitting(true)
       setFeedback(null)
+      const controller = new AbortController()
+      pending.current = controller
 
       const { session, error } = isSignUp
-        ? await signUp({ ...credentials, displayName })
-        : await signInWithPassword(credentials)
+        ? await signUp({ ...credentials, displayName }, controller.signal)
+        : await signInWithPassword(credentials, controller.signal)
       if (!mounted.current) return
 
       if (error) {

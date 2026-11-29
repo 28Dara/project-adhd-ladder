@@ -11,7 +11,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
 export function useRegistrationDate() {
   const { session } = useAuth()
   const { sessionStartedOn } = useLadderSession()
-  const createdAt = session?.user.created_at
+  const createdAt = session?.user.createdAt
   const registeredAt = createdAt ? new Date(createdAt) : undefined
 
   if (registeredAt && !Number.isNaN(registeredAt.getTime())) {

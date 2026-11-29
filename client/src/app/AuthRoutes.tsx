@@ -49,8 +49,6 @@ type LogoutState =
 
 interface AccountLadderState {
   ladderSession: LadderSession
-  displayName: string | undefined
-  setDisplayName: (name: string) => void
 }
 
 interface LadderRouteContext {
@@ -129,7 +127,6 @@ function AccountLadderSession({
   userId: string
   context: LadderRouteContext
 }) {
-  const [displayName, setDisplayName] = useState<string>()
   const { dateKey: today, syncDate } = useLocalDateKey()
   const [sessionStartedOn] = useState(today)
   const [taskData, setTaskData] = useState(() =>
@@ -210,14 +207,14 @@ function AccountLadderSession({
     <Outlet
       context={{
         ...context,
-        account: { ladderSession, displayName, setDisplayName },
+        account: { ladderSession },
       }}
     />
   )
 }
 
 function PrivateLayout({
-  account: { ladderSession, displayName, setDisplayName },
+  account: { ladderSession },
   logout,
   onLogout,
 }: {
@@ -225,14 +222,14 @@ function PrivateLayout({
   logout: LogoutState
   onLogout: () => void
 }) {
+  const { updateDisplayName } = useAuth()
   const isSigningOut = logout.status === 'pending'
 
   return (
     <div className="private-route">
       <Header
         sectionNavigation={<LadderSelector />}
-        displayName={displayName}
-        onDisplayNameChange={setDisplayName}
+        onDisplayNameChange={updateDisplayName}
         navigation={
           <button
             className="site-header__control site-header__control--filled private-route__logout"
