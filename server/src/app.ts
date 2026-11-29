@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { loadEnvFile } from 'node:process'
 import express from 'express'
+import { startDatabaseConnection } from './db/connection.js'
 import { errorHandler } from './middleware/error-handler.js'
 import apiRouter from './routes/index.js'
 
@@ -38,6 +39,7 @@ function startServer() {
     }
 
     console.log(`Express listening on http://${host}:${port}`)
+    startDatabaseConnection()
   })
 }
 

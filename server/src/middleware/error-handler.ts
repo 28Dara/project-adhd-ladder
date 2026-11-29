@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler } from 'express'
-import { HttpError } from '../utils/errors.js'
+import mongoose from 'mongoose'
+import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
 
 function getClientError(error: unknown): HttpError | undefined {
   if (error instanceof HttpError && error.status >= 400 && error.status < 500) {
@@ -36,6 +37,15 @@ export const errorHandler: ErrorRequestHandler = (
   const clientError = getClientError(error)
   if (clientError) {
     response.status(clientError.status).json({ message: clientError.message })
+    return
+  }
+
+  if (
+    (error instanceof HttpError && error.status === 503) ||
+    error instanceof mongoose.mongo.MongoNetworkError ||
+    error instanceof mongoose.mongo.MongoServerSelectionError
+  ) {
+    response.status(503).json({ message: databaseUnavailableMessage })
     return
   }
 
