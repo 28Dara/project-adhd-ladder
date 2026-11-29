@@ -14,7 +14,7 @@ import EditBubble from '../LadderPopup/EditBubble'
 import LadderTooltip from '../LadderPopup/LadderTooltip'
 import './Header.css'
 
-// Match the existing Header layout breakpoint in Header.css.
+// Keep keyboard order in sync with the private grid's reading order.
 const mobileHeaderQuery = '(width < 40rem)'
 
 function subscribeToMobileHeader(onChange: () => void) {
@@ -58,7 +58,7 @@ export default function Header({
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState('')
   const isMobile = useSyncExternalStore(subscribeToMobileHeader, isMobileHeader)
-  const HeaderControls = onDisplayNameChange ? 'div' : 'nav'
+  const showControls = !isLoading && !sessionError
 
   function closeEditor() {
     setIsEditing(false)
@@ -69,108 +69,120 @@ export default function Header({
     closeEditor()
   }
 
-  const controls = (
-    <Fragment key="controls">
-      {!isLoading && !sessionError && (
-        <HeaderControls
-          className="site-header__nav"
-          aria-label={onDisplayNameChange ? undefined : 'Main navigation'}
-        >
-          {session && (
-            <div className="site-header__account">
-              <span className="site-header__name">
-                {resolveDisplayName(
-                  displayName ?? user?.user_metadata?.display_name,
-                  user?.email,
-                )}
-              </span>
-              {onDisplayNameChange && (
-                <div className="ladder-tooltip__anchor site-header__edit-anchor">
-                  <button
-                    ref={editTrigger}
-                    className="site-header__control site-header__edit"
-                    type="button"
-                    aria-label="Edit username"
-                    aria-expanded={isEditing}
-                    aria-controls={isEditing ? editId : undefined}
-                    onClick={() => setIsEditing((editing) => !editing)}
-                  >
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m14 6 4 4M3 21l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L3 21Z" />
-                    </svg>
-                  </button>
-                  <LadderTooltip>Edit username</LadderTooltip>
-                  {isEditing && (
-                    <EditBubble
-                      id={editId}
-                      trigger={editTrigger}
-                      centerOnMobile
-                      label="Enter your new username"
-                      placeholder="Username example"
-                      maxLength={DISPLAY_NAME_MAX_LENGTH}
-                      draft={draft}
-                      onDraftChange={setDraft}
-                      onDismiss={closeEditor}
-                      onCancel={finishEditing}
-                      onSubmit={(name) => {
-                        onDisplayNameChange(name)
-                        finishEditing()
-                      }}
-                    />
-                  )}
-                </div>
-              )}
-            </div>
+  const account = session && (
+    <div className="site-header__account">
+      <span className="site-header__name">
+        {resolveDisplayName(
+          displayName ?? user?.user_metadata?.display_name,
+          user?.email,
+        )}
+      </span>
+      {onDisplayNameChange && (
+        <div className="ladder-tooltip__anchor site-header__edit-anchor">
+          <button
+            ref={editTrigger}
+            className="site-header__control site-header__edit"
+            type="button"
+            aria-label="Edit username"
+            aria-expanded={isEditing}
+            aria-controls={isEditing ? editId : undefined}
+            onClick={() => setIsEditing((editing) => !editing)}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m14 6 4 4M3 21l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L3 21Z" />
+            </svg>
+          </button>
+          <LadderTooltip>Edit username</LadderTooltip>
+          {isEditing && (
+            <EditBubble
+              id={editId}
+              trigger={editTrigger}
+              centerOnMobile
+              label="Enter your new username"
+              placeholder="Username example"
+              maxLength={DISPLAY_NAME_MAX_LENGTH}
+              draft={draft}
+              onDraftChange={setDraft}
+              onDismiss={closeEditor}
+              onCancel={finishEditing}
+              onSubmit={(name) => {
+                onDisplayNameChange(name)
+                finishEditing()
+              }}
+            />
           )}
-          {navigation ??
-            (showBackLink ? (
-              <Link className="site-header__control site-header__back" to="/">
-                <span aria-hidden="true">←</span> Go Back
-              </Link>
-            ) : session ? (
-              <Link className="site-header__control" to="/life">
-                Life
-              </Link>
-            ) : (
-              <>
-                <Link className="site-header__control" to="/about">
-                  About
-                </Link>
-                <Link
-                  className="site-header__control site-header__control--login"
-                  to="/login"
-                >
-                  Log in
-                </Link>
-                <Link
-                  className="site-header__control site-header__control--filled"
-                  to="/signup"
-                >
-                  Sign up
-                </Link>
-              </>
-            ))}
-        </HeaderControls>
+        </div>
       )}
-    </Fragment>
+    </div>
   )
+
   const selector = <Fragment key="selector">{sectionNavigation}</Fragment>
-  const accountFirst = isMobile && session && onDisplayNameChange
+  const accountControl = <Fragment key="account">{account}</Fragment>
+  const logout = <Fragment key="navigation">{navigation}</Fragment>
+  const privateControls = isMobile
+    ? [accountControl, selector, logout]
+    : [selector, accountControl, logout]
 
   return (
     <header
-      className={`site-header${showBackLink ? ' site-header--back' : ''}`}
+      className={`site-header${showBackLink ? ' site-header--back' : ''}${onDisplayNameChange ? ' site-header--private' : ''}`}
     >
       <BrandLogo />
-      {accountFirst ? [controls, selector] : [selector, controls]}
+      {onDisplayNameChange ? (
+        showControls ? (
+          privateControls
+        ) : (
+          selector
+        )
+      ) : (
+        <>
+          {sectionNavigation}
+          {showControls && (
+            <nav className="site-header__nav" aria-label="Main navigation">
+              {account}
+              {navigation ??
+                (showBackLink ? (
+                  <Link
+                    className="site-header__control site-header__back"
+                    to="/"
+                  >
+                    <span aria-hidden="true">←</span> Go Back
+                  </Link>
+                ) : session ? (
+                  <Link className="site-header__control" to="/life">
+                    Life
+                  </Link>
+                ) : (
+                  <>
+                    <Link className="site-header__control" to="/about">
+                      About
+                    </Link>
+                    <Link
+                      className="site-header__control site-header__control--login"
+                      to="/login"
+                    >
+                      Log in
+                    </Link>
+                    <Link
+                      className="site-header__control site-header__control--filled"
+                      to="/signup"
+                    >
+                      Sign up
+                    </Link>
+                  </>
+                ))}
+            </nav>
+          )}
+        </>
+      )}
     </header>
   )
 }

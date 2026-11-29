@@ -1,7 +1,7 @@
 .ladder-selector {
   position: relative;
   flex: 0 0 auto;
-  width: min(100%, clamp(11rem, 22vw, 22rem));
+  max-width: 100%;
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: clamp(1.2rem, 2vw, 1.8rem);
@@ -73,4 +73,27 @@
 
 .ladder-selector__options a:hover {
   background: var(--color-success-bg);
+}
+
+@media (width < 40rem) {
+  .site-header--private .ladder-selector {
+    width: max-content;
+  }
+
+  .site-header--private .ladder-selector__summary {
+    display: grid;
+    grid-template-columns: max-content auto;
+    white-space: nowrap;
+  }
+
+  .site-header--private .ladder-selector__summary > span,
+  .site-header--private .ladder-selector__summary::before {
+    grid-area: 1 / 1;
+  }
+
+  .site-header--private .ladder-selector__summary::before {
+    /* Size the first track from the longest label without exposing it. */
+    visibility: hidden;
+    content: attr(data-size-label);
+  }
 }

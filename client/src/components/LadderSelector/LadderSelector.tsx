@@ -53,8 +53,11 @@ export default function LadderSelector() {
           }
         }}
       >
-        <summary className="ladder-selector__summary">
-          {destinations[slug]}
+        <summary
+          className="ladder-selector__summary"
+          data-size-label={destinations.activities}
+        >
+          <span>{destinations[slug]}</span>
         </summary>
         <ul className="ladder-selector__options">
           {Object.entries(destinations)
