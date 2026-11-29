@@ -7,30 +7,37 @@ import Landing from '../pages/Landing/Landing'
 import Life from '../pages/Life/Life'
 import LogIn from '../pages/LogIn/LogIn'
 import SignUp from '../pages/SignUp/SignUp'
-import { AuthSessionBoundary, GuestRoute, ProtectedRoute } from './AuthRoutes'
+import {
+  AuthSessionBoundary,
+  GuestRoute,
+  LadderSessionBoundary,
+  ProtectedRoute,
+} from './AuthRoutes'
 
 export default function App() {
   return (
     <>
       <Routes>
-        <Route path="/about" element={<About />} />
-        <Route element={<AuthSessionBoundary />}>
-          <Route element={<GuestRoute />}>
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/login" element={<LogIn />} />
-          </Route>
-          <Route element={<ProtectedRoute publicHome={<Landing />} />}>
-            <Route index element={<Life />} />
-            <Route path="/life" element={<Life />} />
-            <Route path="/health" element={<Health />} />
-            <Route
-              path="/activities"
-              element={<LadderPage ladder="activities" />}
-            />
-            <Route
-              path="/learning"
-              element={<LadderPage ladder="learning" />}
-            />
+        <Route element={<LadderSessionBoundary />}>
+          <Route path="/about" element={<About />} />
+          <Route element={<AuthSessionBoundary />}>
+            <Route element={<GuestRoute />}>
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/login" element={<LogIn />} />
+            </Route>
+            <Route element={<ProtectedRoute publicHome={<Landing />} />}>
+              <Route index element={<Life />} />
+              <Route path="/life" element={<Life />} />
+              <Route path="/health" element={<Health />} />
+              <Route
+                path="/activities"
+                element={<LadderPage ladder="activities" />}
+              />
+              <Route
+                path="/learning"
+                element={<LadderPage ladder="learning" />}
+              />
+            </Route>
           </Route>
         </Route>
       </Routes>

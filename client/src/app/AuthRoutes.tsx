@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { Session } from '@supabase/supabase-js'
-import { Navigate, Outlet, useMatch } from 'react-router'
+import { Navigate, Outlet, useMatch, useOutletContext } from 'react-router'
 import Header from '../components/Header/Header'
 import LadderSelector from '../components/LadderSelector/LadderSelector'
 import RoutePanel from '../components/RoutePanel/RoutePanel'
@@ -17,6 +16,7 @@ import './AuthRoutes.css'
 
 export function AuthSessionBoundary() {
   const { isLoading, sessionError, retrySession } = useAuth()
+  const context = useOutletContext<LadderRouteContext>()
 
   if (isLoading) return <RoutePanel title="Checking your session…" busy />
 
@@ -35,7 +35,7 @@ export function AuthSessionBoundary() {
     )
   }
 
-  return <Outlet />
+  return <Outlet context={context} />
 }
 
 export function GuestRoute() {
@@ -47,64 +47,97 @@ type LogoutState =
   | { status: 'idle' | 'pending' | 'succeeded' }
   | { status: 'failed'; message: string }
 
-export function ProtectedRoute({ publicHome }: { publicHome: ReactNode }) {
+interface AccountLadderState {
+  ladderSession: LadderSession
+  displayName: string | undefined
+  setDisplayName: (name: string) => void
+}
+
+interface LadderRouteContext {
+  account?: AccountLadderState
+  logout: LogoutState
+  onLogout: () => void
+}
+
+export function LadderSessionBoundary() {
   const { session, signOut } = useAuth()
+  const userId = session?.user.id
   const isHome = useMatch('/') !== null
+  const isAbout = useMatch('/about') !== null
+  const [previousUserId, setPreviousUserId] = useState(userId)
+  // Logout may still be pending after the account state has unmounted.
   const [logout, setLogout] = useState<LogoutState>({ status: 'idle' })
-  const isSigningOut = logout.status === 'pending'
+
+  const isNewAccount = userId !== undefined && userId !== previousUserId
+  if (userId !== previousUserId) setPreviousUserId(userId)
+  if (
+    logout.status !== 'idle' &&
+    (isNewAccount ||
+      isAbout ||
+      (isHome && !userId && logout.status !== 'pending'))
+  ) {
+    setLogout({ status: 'idle' })
+  }
 
   async function handleLogout() {
-    if (isSigningOut) return
-    setLogout({ status: 'pending' })
+    if (logout.status === 'pending') return
+
+    const attempt: LogoutState = { status: 'pending' }
+    setLogout(attempt)
     const error = await signOut()
-    setLogout(
-      error ? { status: 'failed', message: error } : { status: 'succeeded' },
-    )
+    setLogout((current) => {
+      if (current !== attempt) return current
+      return error
+        ? { status: 'failed', message: error }
+        : { status: 'succeeded' }
+    })
   }
+
+  const context = { logout, onLogout: handleLogout }
+
+  return userId ? (
+    <AccountLadderSession key={userId} userId={userId} context={context} />
+  ) : (
+    <Outlet context={context} />
+  )
+}
+
+export function ProtectedRoute({ publicHome }: { publicHome: ReactNode }) {
+  const { account, logout, onLogout } = useOutletContext<LadderRouteContext>()
+  const isHome = useMatch('/') !== null
+  const isSigningOut = logout.status === 'pending'
 
   if (logout.status === 'succeeded' && !isHome) {
     return <Navigate to="/" replace />
   }
 
-  if (!session) {
+  if (!account) {
     // The auth event can arrive before the logout promise settles.
     if (isSigningOut) return <RoutePanel title="Logging out…" busy />
     if (!isHome) return <Navigate to="/login" replace />
 
-    // The shared route stays mounted when navigation ends at the public home.
-    if (logout.status !== 'idle') setLogout({ status: 'idle' })
     return publicHome
   }
 
-  return (
-    <PrivateLayout
-      key={session.user.id}
-      user={session.user}
-      logout={logout}
-      onLogout={handleLogout}
-    />
-  )
+  return <PrivateLayout account={account} logout={logout} onLogout={onLogout} />
 }
 
-function PrivateLayout({
-  user,
-  logout,
-  onLogout,
+function AccountLadderSession({
+  userId,
+  context,
 }: {
-  user: Session['user']
-  logout: LogoutState
-  onLogout: () => void
+  userId: string
+  context: LadderRouteContext
 }) {
   const [displayName, setDisplayName] = useState<string>()
   const { dateKey: today, syncDate } = useLocalDateKey()
   const [sessionStartedOn] = useState(today)
   const [taskData, setTaskData] = useState(() =>
-    createExampleTaskData(user.id, new Date()),
+    createExampleTaskData(userId, new Date()),
   )
   const [taskDrafts, setTaskDrafts] = useState<LadderSession['taskDrafts']>({})
   const [healthChecks, setHealthChecks] = useState<readonly HealthCheck[]>([])
   const { quoteState, revealQuote } = useDailyQuote(today, syncDate)
-  const isSigningOut = logout.status === 'pending'
 
   const ladderSession: LadderSession = {
     today,
@@ -113,7 +146,7 @@ function PrivateLayout({
     createTask: (ladder, title) => {
       const task: Task = {
         id: crypto.randomUUID(),
-        user_id: user.id,
+        user_id: userId,
         ladder,
         title,
         created_at: new Date().toISOString(),
@@ -123,12 +156,12 @@ function PrivateLayout({
     },
     renameTask: (taskId, title) => {
       const date = syncDate()
-      setTaskData((data) => renameTaskTitle(data, user.id, taskId, title, date))
+      setTaskData((data) => renameTaskTitle(data, userId, taskId, title, date))
     },
     archiveTask: (taskId) => {
       const now = new Date()
       syncDate(now)
-      setTaskData((data) => archiveTask(data, user.id, taskId, now))
+      setTaskData((data) => archiveTask(data, userId, taskId, now))
     },
     toggleTaskCompleted: (taskId) => {
       const date = syncDate()
@@ -159,7 +192,7 @@ function PrivateLayout({
         }
 
         const newCheck = {
-          user_id: user.id,
+          user_id: userId,
           date,
           nutrition: false,
           sleep: false,
@@ -172,6 +205,27 @@ function PrivateLayout({
     quoteState,
     revealQuote,
   }
+
+  return (
+    <Outlet
+      context={{
+        ...context,
+        account: { ladderSession, displayName, setDisplayName },
+      }}
+    />
+  )
+}
+
+function PrivateLayout({
+  account: { ladderSession, displayName, setDisplayName },
+  logout,
+  onLogout,
+}: {
+  account: AccountLadderState
+  logout: LogoutState
+  onLogout: () => void
+}) {
+  const isSigningOut = logout.status === 'pending'
 
   return (
     <div className="private-route">
