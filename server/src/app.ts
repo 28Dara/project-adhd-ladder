@@ -34,7 +34,9 @@ function startServer() {
       ? secret
       : undefined
   if (!jwtSecret)
-    console.warn('JWT_SECRET is missing or invalid. Sign-in is disabled.')
+    console.warn(
+      'JWT_SECRET is missing or invalid. Authentication is disabled.',
+    )
 
   app.use('/api', createApiRouter(jwtSecret), errorHandler)
   app.listen(port, host, (error) => {

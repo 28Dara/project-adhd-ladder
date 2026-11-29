@@ -4,6 +4,7 @@ import { requireDatabase } from '../middleware/require-database.js'
 import { HttpError } from '../utils/errors.js'
 import { createSignin } from './signin.js'
 import { signup } from './signup.js'
+import { createUsersRouter } from './users.js'
 
 const minuteMs = 60_000
 
@@ -24,6 +25,8 @@ export function createApiRouter(jwtSecret: string | undefined) {
   router.get('/healthz', (_request, response) => {
     response.json({ status: 'ok' })
   })
+
+  router.use('/users', createUsersRouter(jwtSecret))
 
   router.use((_request, _response, next) => {
     next(new HttpError(404, 'API route not found.'))

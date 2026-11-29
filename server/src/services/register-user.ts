@@ -4,6 +4,7 @@ import { Progress } from '../models/progress.js'
 import { User } from '../models/user.js'
 import { bcryptCost } from '../utils/credentials.js'
 import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
+import { toUserProfile } from '../utils/user-profile.js'
 import { initializeProgress } from './initialize-progress.js'
 
 type SignupInput = {
@@ -96,12 +97,6 @@ export async function registerUser({
       throw new Error('Initial Progress already exists for the new account.')
     }
 
-    return {
-      id: user._id.toHexString(),
-      email: user.email,
-      displayName: user.displayName,
-      createdAt: user.createdAt,
-      timeZone: user.timeZone,
-    }
+    return toUserProfile(user)
   })
 }
