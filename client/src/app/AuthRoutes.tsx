@@ -10,11 +10,10 @@ import Header from '../components/Header/Header'
 import LadderSelector from '../components/LadderSelector/LadderSelector'
 import RoutePanel from '../components/RoutePanel/RoutePanel'
 import { useAuth } from '../hooks/useAuth'
-import { useDailyQuote } from '../hooks/useDailyQuote'
+import { useDailyResource } from '../hooks/useDailyResource'
 import type { LadderSession } from '../hooks/useLadderSession'
-import { useLocalDateKey } from '../hooks/useLocalDateKey'
 import { useProgress } from '../hooks/useProgress'
-import type { HealthCheck } from '../types/health'
+import { healthResource, quoteResource } from '../utils/dailyLadderApi'
 import './AuthRoutes.css'
 
 export function AuthSessionBoundary() {
@@ -97,7 +96,7 @@ export function LadderSessionBoundary() {
   const context = { logout, onLogout: handleLogout }
 
   return userId ? (
-    <AccountLadderSession key={userId} userId={userId} context={context} />
+    <AccountLadderSession key={userId} context={context} />
   ) : (
     <Outlet context={context} />
   )
@@ -123,57 +122,38 @@ export function ProtectedRoute({ publicHome }: { publicHome: ReactNode }) {
   return <PrivateLayout account={account} logout={logout} onLogout={onLogout} />
 }
 
-function AccountLadderSession({
-  userId,
-  context,
-}: {
-  userId: string
-  context: LadderRouteContext
-}) {
-  const { dateKey: today, syncDate } = useLocalDateKey()
-  const [sessionStartedOn] = useState(today)
+function AccountLadderSession({ context }: { context: LadderRouteContext }) {
   const { pathname } = useLocation()
+  const isHome = useMatch('/') !== null
+  const isLifePath = useMatch('/life') !== null
+  const isLife = isHome || isLifePath
+  const isHealth = useMatch('/health') !== null
   const progress = useProgress(
-    /^\/(?:activities|learning|life)?\/?$/iu.test(pathname) ? pathname : null,
+    isLife || isHealth || /^\/(?:activities|learning)\/?$/iu.test(pathname)
+      ? pathname
+      : null,
+  )
+  const health = useDailyResource(
+    healthResource,
+    isLife || isHealth ? pathname : null,
+    progress.snapshot,
+    progress.refresh,
+  )
+  const quote = useDailyResource(
+    quoteResource,
+    isLife ? pathname : null,
+    progress.snapshot,
+    progress.refresh,
   )
   const [taskDrafts, setTaskDrafts] = useState<LadderSession['taskDrafts']>({})
-  const [healthChecks, setHealthChecks] = useState<readonly HealthCheck[]>([])
-  const { quoteState, revealQuote } = useDailyQuote(today, syncDate)
 
   const ladderSession: LadderSession = {
-    today,
-    sessionStartedOn,
     progress,
     taskDrafts,
     setTaskDraft: (key, draft) =>
       setTaskDrafts((drafts) => ({ ...drafts, [key]: draft })),
-    healthChecks,
-    toggleHealthGoal: (goalId) => {
-      const date = syncDate()
-      setHealthChecks((checks) => {
-        const current = checks.find((check) => check.date === date)
-
-        if (current) {
-          return checks.map((check) =>
-            check === current
-              ? { ...check, [goalId]: !current[goalId] }
-              : check,
-          )
-        }
-
-        const newCheck = {
-          user_id: userId,
-          date,
-          nutrition: false,
-          sleep: false,
-          movement: false,
-          [goalId]: true,
-        }
-        return [...checks, newCheck]
-      })
-    },
-    quoteState,
-    revealQuote,
+    health,
+    quote,
   }
 
   return (
@@ -196,7 +176,6 @@ function PrivateLayout({
   onLogout: () => void
 }) {
   const { updateDisplayName } = useAuth()
-  const isHealth = useMatch('/health') !== null
   const { snapshot, readError, notice, refresh } = ladderSession.progress
   const isSigningOut = logout.status === 'pending'
 
@@ -221,7 +200,7 @@ function PrivateLayout({
           {logout.message}
         </p>
       )}
-      {!isHealth && !snapshot ? (
+      {!snapshot ? (
         <RoutePanel
           title={readError ? 'Could not load progress' : 'Loading progress…'}
           busy={!readError}
@@ -238,7 +217,7 @@ function PrivateLayout({
         </RoutePanel>
       ) : (
         <>
-          {!isHealth && (readError || notice) && (
+          {(readError || notice) && (
             <div className="private-route__logout-error">
               <p role="alert">{notice ?? readError}</p>
               {readError && notice && <p>{readError}</p>}

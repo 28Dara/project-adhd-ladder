@@ -1,16 +1,54 @@
 import { Link } from 'react-router'
 import LadderArtwork from '../../components/LadderArtwork/LadderArtwork'
-import { HEALTH_GOALS, HEALTH_STATUS_LEGEND } from '../../config/healthPreview'
-import { useHealth } from '../../hooks/useHealth'
+import RoutePanel from '../../components/RoutePanel/RoutePanel'
+import {
+  HEALTH_GOALS,
+  HEALTH_STATUS_LEGEND,
+  HEALTH_STATUSES,
+} from '../../config/healthPreview'
+import { useLadderSession } from '../../hooks/useLadderSession'
 import '../../styles/ladder-cards.css'
 import './Health.css'
 
 export default function Health() {
-  const { todayCheck, toggleHealthGoal, status, streakEligible } = useHealth()
+  const { health } = useLadderSession()
+  const snapshot = health.value
+  if (!snapshot) {
+    return (
+      <RoutePanel
+        title={health.readError ? 'Could not load Health' : 'Loading Health…'}
+        busy={!health.readError}
+      >
+        {health.readError && (
+          <button
+            className="route-panel__retry"
+            type="button"
+            onClick={health.refresh}
+          >
+            Try again
+          </button>
+        )}
+      </RoutePanel>
+    )
+  }
+  const status = HEALTH_STATUSES[snapshot.level]
+  const streakEligible = status.tone === 'warning' || status.tone === 'success'
   const toneClass = `ladder-health-tone--${status.tone}`
 
   return (
     <main className="health ladder-view ladder-view--detail">
+      {(health.notice || health.readError) && (
+        <div className="private-route__logout-error">
+          <p role="alert">{health.notice ?? health.readError}</p>
+          <button
+            className="route-panel__retry"
+            type="button"
+            onClick={health.refresh}
+          >
+            Refresh Health
+          </button>
+        </div>
+      )}
       <div className="health__layout ladder-view__layout">
         <section
           className="ladder-card health__status"
@@ -44,8 +82,14 @@ export default function Health() {
                   <input
                     className="ladder-check"
                     type="checkbox"
-                    checked={todayCheck?.[id] ?? false}
-                    onChange={() => toggleHealthGoal(id)}
+                    checked={snapshot.checks[id]}
+                    disabled={health.isSaving}
+                    onChange={(event) =>
+                      void health.mutate({
+                        goal: id,
+                        checked: event.currentTarget.checked,
+                      })
+                    }
                   />
                   <span>{label}</span>
                 </label>

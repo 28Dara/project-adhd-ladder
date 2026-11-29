@@ -18,7 +18,7 @@ type LadderPopupState =
 export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
   const { taskDrafts, setTaskDraft, progress } = useLadderSession()
   const { snapshot, mutate, isSaving } = progress
-  const joinedOn = useRegistrationDate('account')
+  const joinedOn = useRegistrationDate()
   const [popup, setPopup] = useState<LadderPopupState>()
   const addPopupId = useId()
   const addTrigger = useRef<HTMLButtonElement>(null)

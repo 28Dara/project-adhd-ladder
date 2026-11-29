@@ -1,8 +1,8 @@
 import { Link } from 'react-router'
 import LadderArtwork from '../../components/LadderArtwork/LadderArtwork'
 import LadderTooltip from '../../components/LadderPopup/LadderTooltip'
+import { HEALTH_STATUSES } from '../../config/healthPreview'
 import { lifePreview } from '../../config/lifePreview'
-import { useHealth } from '../../hooks/useHealth'
 import { useLadderSession } from '../../hooks/useLadderSession'
 import { useRegistrationDate } from '../../hooks/useRegistrationDate'
 import { getDaysInLadder } from '../../utils/dates'
@@ -11,23 +11,29 @@ import './Life.css'
 
 export default function Life() {
   const {
-    quoteState,
-    revealQuote,
+    quote,
+    health,
     progress: { snapshot },
   } = useLadderSession()
-  const { status: healthStatus } = useHealth()
-  const joinedOn = useRegistrationDate('account')
+  const joinedOn = useRegistrationDate()
   if (!snapshot) return null
 
-  const isQuoteLoading = quoteState.status === 'loading'
+  const quoteError = quote.notice ?? quote.readError
+  const isQuoteLoading =
+    quote.isSaving || (quote.value === undefined && !quote.readError)
+  const healthStatus = health.value
+    ? HEALTH_STATUSES[health.value.level]
+    : undefined
   const daysInLadder = getDaysInLadder(joinedOn.date, snapshot.activeDate)
   const { todaySteps, totalSteps, streakDays } = snapshot.life
   const ladders = lifePreview.ladders.map((section) => {
     if ('path' in section) {
       return {
         ...section,
-        tone: healthStatus.tone,
-        caption: healthStatus.message,
+        tone: healthStatus?.tone,
+        caption:
+          healthStatus?.message ??
+          (health.readError ? 'Health status unavailable' : 'Loading Health…'),
       }
     }
 
@@ -97,7 +103,7 @@ export default function Life() {
                     >
                       {'tone' in ladder ? (
                         <span
-                          className={`life__ladder-badge life__health-badge ladder-health-tone--${ladder.tone}`}
+                          className={`life__ladder-badge life__health-badge${ladder.tone ? ` ladder-health-tone--${ladder.tone}` : ''}`}
                           aria-hidden="true"
                         />
                       ) : (
@@ -127,25 +133,27 @@ export default function Life() {
             aria-label="Motivational quote"
             aria-live="polite"
           >
-            {quoteState.status === 'success' ? (
+            {quote.value ? (
               <blockquote>
-                <p>{quoteState.quote.text}</p>
+                <p>{quote.value.text}</p>
               </blockquote>
             ) : (
               <>
                 <h2 className="ladder-card__title">
                   Today's quote for you is...
                 </h2>
-                {quoteState.status === 'error' && <p>{quoteState.message}</p>}
+                {quoteError && <p>{quoteError}</p>}
                 <button
                   className="life__quote-reveal"
                   type="button"
                   disabled={isQuoteLoading}
-                  onClick={revealQuote}
+                  onClick={
+                    quote.readError ? quote.refresh : () => void quote.mutate()
+                  }
                 >
                   {isQuoteLoading
                     ? 'Loading quote...'
-                    : quoteState.status === 'error'
+                    : quoteError
                       ? 'Retry'
                       : 'Click to reveal'}
                 </button>
