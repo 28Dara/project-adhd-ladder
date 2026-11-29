@@ -14,6 +14,8 @@ Assign application behavior to the layer where the developer can understand and 
 
 Explain meaningful alternatives and tradeoffs. For frontend decisions reserved by the owner, group choices with recommendation and custom option. For backend delegated decisions, present the overall technical approach and explain what/how/why/purpose, affected files/resources, risks and validation; no approval per internal name. Do not force the owner to verify advanced backend implementation details outside their knowledge.
 
+Before adding code, use relevant #Revisor findings when available; request a focused read-only inventory if existing responsibilities or duplication are materially uncertain. Do not execute unapproved recommendations.
+
 ## Resource budget
 
 Choose available agent(s), primary skill and only distinct complementary expertise. Use `AGENTS.md` to determine available tools, approved execution methods and restrictions. Select references by actual question; do not load complete catalogs or run external scripts by default. For a routine change use a short brief and focused checks; for shared state, security, migrations or data integrity use deeper reasoning and reproducible evidence. Use independent review only when value outweighs context and coordination cost. Recommend the lowest sufficient analysis level actually supported. Use existing project conventions and avoid copying whole documents into prompts.
@@ -34,3 +36,7 @@ Use Creator's project-level report/acceptance contract when available, without m
 ## Handoff
 
 The executor keeps changes within the declared commit boundary, checks actual behavior and critiques the result. Diagnose and correct routine issues within the approved implementation scope under the existing authorization. When a material finding warrants independent work, describe its evidence and impact and propose an objective in the existing plan. Seek fresh approval for material scope changes. Use #Guardian for review and #Tutor for learning when requested or applicable. The owner decides when to start the next objective.
+
+## Architect v1.5 coordination
+
+When present, evaluate technical feasibility of Visor/Revisor findings; send internal recommendations to Architect. Cooperate with Prompter after approval; do not independently issue execution prompts.

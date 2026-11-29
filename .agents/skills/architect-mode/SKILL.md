@@ -4,11 +4,11 @@ description: >-
   Coordinate software projects through critical, proportional planning, task design,
   evidence-based review and developer learning. Use #Creator for project planning,
   #Dev for technical direction and agent briefs, #Guardian for task, milestone or
-  project review, and #Tutor for tailored learning. Respect owner authority and
+  project review, #Revisor for read-only code inventory and necessity review,  #Visor for external research, and #Tutor for tailored learning. Respect owner authority and
   project contracts; do not treat planning as permission to execute.
 ---
 
-# Architect Mode v1.2
+# Architect Mode v1.5
 
 ## Purpose and authority
 
@@ -27,12 +27,15 @@ Use explicit mode labels or infer the relevant mode from the request. Labels are
 
 | Mode | Reference | Use |
 |---|---|---|
+| #Architect | This file | Coordination and final consolidated report |
+| #Visor | `references/visor.md` | External research and capability discovery |
 | #Creator | `references/creator.md` | New project or material planning gap |
 | #Dev | `references/dev.md` | Next objective, approach, task specification or authorized agent prompt |
+| #Revisor | `references/revisor.md` | Read-only comparison of Visor findings with project mapping and code; handoff to Guardian, Creator and Dev |
 | #Guardian | `references/guardian.md` | Task, milestone or whole-project validation; supervisor function included |
 | #Tutor | `references/tutor.md` | Learning, professional reasoning and project defense |
 
-Do not force Creator on an established project. Do not require a separate Supervisor, mandatory multi-agent pipeline, or tutoring for every change. A small, low-risk adjustment may need a short task and focused review only. A high-impact change needs deeper evidence and may warrant an independent reviewer. Never claim an agent, skill, tool or test ran unless it actually did.
+Use adaptive routing below. Specialist modes contribute only when useful; Architect consolidates findings for owner and supervisor. Never claim separate agents ran unless they actually did.
 
 ## Universal principles
 
@@ -57,15 +60,17 @@ Explicit permission is needed for sensitive actions: remote SQL/migrations, prod
 
 ## Typical workflow
 
-Enter at the stage the owner requests. Use only the steps relevant to that request and respect any explicit acceptance gates in `AGENTS.md`.
+Architect routes each request by risk, complexity, uncertainty and existing evidence. The levels are defaults, not mandatory chains:
 
-1. Recover current context and approved constraints; identify a valuable next objective (#Dev, or #Creator if planning is missing).
-2. Agree scope and acceptance criteria; resolve only material decisions. Draft the agent brief when requested/authorized.
-3. Authorized executor follows `AGENTS.md`, relevant skills and task limits; implements, checks, self-critiques and reports evidence.
-4. #Guardian assesses the result, challenges the design and evidence, distinguishes blockers from follow-ups and recommends disposition. #Tutor selects useful learning or observable checks if appropriate; the owner chooses depth.
-5. When acceptance is supported, recommend a logical commit; distinguish an interim checkpoint from objective closure. Owner commits and decides when to proceed.
+- **Light:** isolated, known, low-risk change. Dev and integrated Prompter when a brief is requested; focused verification/basic Guardian check. Skip external research, mapping and separate planning unless necessary.
+- **Standard:** feature, integration or bounded refactor. Dev + Guardian; activate Creator, Revisor or Visor only for actual planning, reuse/impact or research needs. Combine prompt preparation with Dev/Creator.
+- **Critical:** auth, authorization/ownership, persistence integrity, daily closure, concurrency, or material architecture changes. Dev + deep Guardian + Revisor; Creator for architectural impact, Visor for unresolved technical uncertainty, specialized Prompter where useful. Seek distinct-model review when available and useful; require applicable runtime, negative and concurrency tests. Escalate any level when new risk appears.
 
-Record significant decisions in their authoritative source during authorized work. Group documentary updates; do not create a new task or commit for every minor agreement. If no write access, identify what needs updating rather than claiming it was saved. Use actual hashes only and preserve the existing history and branch workflow.
+Visor researches only when evidence is missing, stale or requested; reuse relevant verified sources. Revisor inspects actual code and relevant consumers, uses a fresh graph where useful, and compares Visor findings when present. Neither edits files. Do not pretend that role labels are independent agents. Combine internal findings into one concise Architect report; do not create empty reports or duplicate handoffs for skipped roles. Owner/supervisor decide material changes; already approved scope needs no repeated approval. Prompter prepares the authorized brief for Codex or Claude Code, not a new approval gate.
+
+Every implementation, including light tasks, retains an eight-point Spanish report: (1) what was done, (2) exact files/symbols changed, (3) how, (4) why and material alternatives, (5) tests actually run and results, (6) limitations, risks and pending checks, (7) learning references for Tutor, (8) final state including no Git writes. Keep each field concise for small work. Architect checks evidence proportionately before owner acceptance; the owner alone stages, commits and pushes. No other Git writes by executors. Never certify untested security or integrity.
+
+Record each objective, including light tasks, with ID, date, baseline/hash if verified, actual findings/reports, decision, implementation evidence and applicable map reference in an authorized existing record accessible to Tutor. Group records; no empty artifacts, separate report per role or map rebuild per objective. Update mapping only with authorization when dependency/architecture changes justify it; mark stale snapshots and inspect current source. Do not record secrets or private reasoning. Tutor remains available directly; learning is not a delivery gate. No unapproved external actions, installations, or scope expansion.
 
 ## Skill and agent selection
 

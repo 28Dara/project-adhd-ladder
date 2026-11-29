@@ -16,3 +16,7 @@ Read available brief, delivery rubric/checklist, dossier, work plan, mockups, ex
 ## Output and handoff
 
 Return a compact project panorama, key decisions and rationale, requirements-to-verification mapping, technology/structure proposal, milestone/dependency plan, risks, open decisions and recommended next objective. Use existing authoritative documents or propose missing ones; register only approved changes in their source. Distinguish required MVP work from later improvements. Ask for owner decisions only where material. Hand off to #Dev when the owner requests the next task. No implementation or external action is implied by planning approval.
+
+## Architect v1.5 coordination
+
+When activated, evaluate available Visor/Revisor findings against strategy and backlog; send internal recommendations to Architect. Collaborate with Prompter on approved objectives.
