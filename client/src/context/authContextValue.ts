@@ -1,4 +1,11 @@
 import { createContext } from 'react'
+import type { ApiOptions } from '../utils/authApi'
+
+export type AuthenticatedRequest = (
+  path: string,
+  signal: AbortSignal,
+  options?: ApiOptions,
+) => Promise<unknown>
 
 export interface UserProfile {
   id: string
@@ -42,6 +49,7 @@ interface AuthContextValue {
   ) => Promise<AuthResult>
   signOut: () => Promise<string | null>
   updateDisplayName: (name: string) => Promise<string | null>
+  requestAuthenticated: AuthenticatedRequest
 }
 
 export const CurrentUserContext = createContext<AuthContextValue | null>(null)

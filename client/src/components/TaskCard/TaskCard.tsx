@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react'
+import { MAX_TASK_TITLE_LENGTH } from '../../config/constants'
 import '../../styles/ladder-cards.css'
 import EditBubble from '../LadderPopup/EditBubble'
 import LadderPopup from '../LadderPopup/LadderPopup'
@@ -10,21 +11,23 @@ export type TaskPopup = 'settings' | 'rename' | 'archive'
 interface TaskCardProps {
   title: string
   completed: boolean
-  onToggleCompleted: () => void
+  onCheck: (checked: boolean) => void
+  isSaving: boolean
   renameDraft?: string
   canArchive: boolean
   popup?: TaskPopup
   onOpenPopup: (mode: TaskPopup) => void
   onClosePopup: (mode: TaskPopup) => void
   onRenameDraftChange: (draft: string | undefined) => void
-  onRename: (title: string) => void
-  onArchive: () => void
+  onRename: (title: string) => Promise<boolean>
+  onArchive: () => Promise<boolean>
 }
 
 export default function TaskCard({
   title,
   completed,
-  onToggleCompleted,
+  onCheck,
+  isSaving,
   renameDraft,
   canArchive,
   popup,
@@ -56,7 +59,8 @@ export default function TaskCard({
           className="ladder-check"
           type="checkbox"
           checked={completed}
-          onChange={onToggleCompleted}
+          disabled={isSaving}
+          onChange={(event) => onCheck(event.currentTarget.checked)}
         />
         <span className="task-card__title">{title}</span>
       </label>
@@ -136,14 +140,16 @@ export default function TaskCard({
             {...popupProps}
             label="Enter a new task name"
             placeholder="Task name"
+            maxLength={MAX_TASK_TITLE_LENGTH}
+            isSubmitting={isSaving}
             draft={renameDraft ?? title}
             onDraftChange={onRenameDraftChange}
             onCancel={() => {
               onRenameDraftChange(undefined)
               closePopup()
             }}
-            onSubmit={(value) => {
-              onRename(value)
+            onSubmit={async (value) => {
+              if (!(await onRename(value))) return
               onRenameDraftChange(undefined)
               closePopup()
             }}
@@ -165,10 +171,9 @@ export default function TaskCard({
               <div className="ladder-popup__actions">
                 <button
                   type="button"
-                  disabled={!canArchive}
-                  onClick={() => {
-                    closePopup()
-                    onArchive()
+                  disabled={!canArchive || isSaving}
+                  onClick={async () => {
+                    if (await onArchive()) closePopup()
                   }}
                 >
                   Delete

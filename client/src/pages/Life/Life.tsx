@@ -4,31 +4,24 @@ import LadderTooltip from '../../components/LadderPopup/LadderTooltip'
 import { lifePreview } from '../../config/lifePreview'
 import { useHealth } from '../../hooks/useHealth'
 import { useLadderSession } from '../../hooks/useLadderSession'
-import { useTasks } from '../../hooks/useTasks'
+import { useRegistrationDate } from '../../hooks/useRegistrationDate'
 import { getDaysInLadder } from '../../utils/dates'
-import { getLadderProgress, getStreakDays } from '../../utils/progress'
 import '../../styles/ladder-cards.css'
 import './Life.css'
 
 export default function Life() {
-  const { quoteState, revealQuote } = useLadderSession()
   const {
-    today: date,
-    status: healthStatus,
-    joinedOn,
-    healthByDate,
-  } = useHealth()
-  const taskData = useTasks()
+    quoteState,
+    revealQuote,
+    progress: { snapshot },
+  } = useLadderSession()
+  const { status: healthStatus } = useHealth()
+  const joinedOn = useRegistrationDate('account')
+  if (!snapshot) return null
+
   const isQuoteLoading = quoteState.status === 'loading'
-  const progress = getLadderProgress(taskData, date)
-  const daysInLadder = getDaysInLadder(joinedOn.date, date)
-  const streak = getStreakDays(
-    taskData,
-    healthByDate,
-    date,
-    joinedOn.isSimulated ? undefined : joinedOn.date,
-  )
-  const { todaySteps, totalSteps } = progress.life
+  const daysInLadder = getDaysInLadder(joinedOn.date, snapshot.activeDate)
+  const { todaySteps, totalSteps, streakDays } = snapshot.life
   const ladders = lifePreview.ladders.map((section) => {
     if ('path' in section) {
       return {
@@ -38,7 +31,7 @@ export default function Life() {
       }
     }
 
-    const steps = progress[section.ladder].todaySteps
+    const steps = snapshot[section.ladder].todaySteps
     return {
       path: `/${section.ladder}`,
       label: section.label,
@@ -67,7 +60,9 @@ export default function Life() {
                 <path d="M9 16 27 5M17 32h20M13 48l15 11" />
               </svg>
             </p>
-            <p className="ladder-card__pill">You have a {streak}-day streak</p>
+            <p className="ladder-card__pill">
+              You have a {streakDays}-day streak
+            </p>
           </section>
 
           <section

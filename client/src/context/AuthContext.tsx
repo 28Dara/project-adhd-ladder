@@ -2,6 +2,7 @@
 import * as api from '../utils/authApi'
 import {
   CurrentUserContext,
+  type AuthenticatedRequest,
   type AuthCredentials,
   type AuthResult,
   type Session,
@@ -111,6 +112,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setState(signedOut)
   }, [])
+
+  const token = state.session?.token
+  const requestAuthenticated = useCallback<AuthenticatedRequest>(
+    async (path, signal, options) => {
+      const sessionSignal = pending.current?.signal
+      if (
+        !token ||
+        storedToken() !== token ||
+        !sessionSignal ||
+        sessionSignal.aborted
+      ) {
+        throw new DOMException('The session has changed.', 'AbortError')
+      }
+      const scoped = AbortSignal.any([signal, sessionSignal])
+      try {
+        const result = await api.request(path, scoped, { ...options, token })
+        scoped.throwIfAborted()
+        if (storedToken() !== token)
+          throw new DOMException('The session has changed.', 'AbortError')
+        return result
+      } catch (error) {
+        if (!scoped.aborted && isUnauthorized(error)) discardToken(token)
+        throw error
+      }
+    },
+    [token, discardToken],
+  )
 
   const retrySession = useCallback(async () => {
     const signal = beginRequest()
@@ -257,6 +285,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         signInWithPassword,
         signOut,
         updateDisplayName,
+        requestAuthenticated,
       }}
     >
       {children}

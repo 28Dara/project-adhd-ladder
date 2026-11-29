@@ -6,10 +6,12 @@ import type {
 
 export class AuthApiError extends Error {
   readonly status: number
+  readonly code?: string
 
-  constructor(status: number) {
-    super('Authentication request failed.')
+  constructor(status: number, code?: string) {
+    super('API request failed.')
     this.status = status
+    this.code = code
   }
 }
 
@@ -18,18 +20,22 @@ const apiBase = (import.meta.env.VITE_API_URL?.trim() || '/api').replace(
   '',
 )
 
-async function request(
+export type ApiOptions = { method?: string; body?: object; dayToken?: string }
+
+export async function request(
   path: string,
   signal: AbortSignal,
   {
     token,
     method = 'GET',
     body,
-  }: { token?: string; method?: string; body?: object } = {},
+    dayToken,
+  }: ApiOptions & { token?: string } = {},
 ): Promise<unknown> {
   const headers = new Headers()
   if (body) headers.set('Content-Type', 'application/json')
   if (token) headers.set('Authorization', `Bearer ${token}`)
+  if (dayToken) headers.set('X-Day-Token', dayToken)
 
   const response = await fetch(`${apiBase}${path}`, {
     method,
@@ -39,7 +45,18 @@ async function request(
     credentials: 'omit',
     redirect: 'error',
   })
-  if (!response.ok) throw new AuthApiError(response.status)
+  if (!response.ok) {
+    const error: unknown =
+      response.status === 409 ? await response.json().catch(() => null) : null
+    const code =
+      error &&
+      typeof error === 'object' &&
+      'code' in error &&
+      typeof error.code === 'string'
+        ? error.code
+        : undefined
+    throw new AuthApiError(response.status, code)
+  }
   return response.json()
 }
 

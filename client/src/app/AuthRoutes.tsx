@@ -1,17 +1,20 @@
 import { useState, type ReactNode } from 'react'
-import { Navigate, Outlet, useMatch, useOutletContext } from 'react-router'
+import {
+  Navigate,
+  Outlet,
+  useLocation,
+  useMatch,
+  useOutletContext,
+} from 'react-router'
 import Header from '../components/Header/Header'
 import LadderSelector from '../components/LadderSelector/LadderSelector'
 import RoutePanel from '../components/RoutePanel/RoutePanel'
-import { createExampleTaskData } from '../config/exampleTasks'
 import { useAuth } from '../hooks/useAuth'
 import { useDailyQuote } from '../hooks/useDailyQuote'
 import type { LadderSession } from '../hooks/useLadderSession'
 import { useLocalDateKey } from '../hooks/useLocalDateKey'
+import { useProgress } from '../hooks/useProgress'
 import type { HealthCheck } from '../types/health'
-import type { Task } from '../types/task'
-import { isTaskCompleted, updateTaskCompletion } from '../utils/taskCompletions'
-import { addTask, archiveTask, renameTaskTitle } from '../utils/tasks'
 import './AuthRoutes.css'
 
 export function AuthSessionBoundary() {
@@ -129,8 +132,9 @@ function AccountLadderSession({
 }) {
   const { dateKey: today, syncDate } = useLocalDateKey()
   const [sessionStartedOn] = useState(today)
-  const [taskData, setTaskData] = useState(() =>
-    createExampleTaskData(userId, new Date()),
+  const { pathname } = useLocation()
+  const progress = useProgress(
+    /^\/(?:activities|learning|life)?\/?$/iu.test(pathname) ? pathname : null,
   )
   const [taskDrafts, setTaskDrafts] = useState<LadderSession['taskDrafts']>({})
   const [healthChecks, setHealthChecks] = useState<readonly HealthCheck[]>([])
@@ -139,38 +143,7 @@ function AccountLadderSession({
   const ladderSession: LadderSession = {
     today,
     sessionStartedOn,
-    taskData,
-    createTask: (ladder, title) => {
-      const task: Task = {
-        id: crypto.randomUUID(),
-        user_id: userId,
-        ladder,
-        title,
-        created_at: new Date().toISOString(),
-        archived_at: null,
-      }
-      setTaskData((data) => addTask(data, task))
-    },
-    renameTask: (taskId, title) => {
-      const date = syncDate()
-      setTaskData((data) => renameTaskTitle(data, userId, taskId, title, date))
-    },
-    archiveTask: (taskId) => {
-      const now = new Date()
-      syncDate(now)
-      setTaskData((data) => archiveTask(data, userId, taskId, now))
-    },
-    toggleTaskCompleted: (taskId) => {
-      const date = syncDate()
-      setTaskData((data) =>
-        updateTaskCompletion(
-          data,
-          taskId,
-          date,
-          !isTaskCompleted(data.completions, taskId, date),
-        ),
-      )
-    },
+    progress,
     taskDrafts,
     setTaskDraft: (key, draft) =>
       setTaskDrafts((drafts) => ({ ...drafts, [key]: draft })),
@@ -223,6 +196,8 @@ function PrivateLayout({
   onLogout: () => void
 }) {
   const { updateDisplayName } = useAuth()
+  const isHealth = useMatch('/health') !== null
+  const { snapshot, readError, notice, refresh } = ladderSession.progress
   const isSigningOut = logout.status === 'pending'
 
   return (
@@ -246,7 +221,39 @@ function PrivateLayout({
           {logout.message}
         </p>
       )}
-      <Outlet context={ladderSession} />
+      {!isHealth && !snapshot ? (
+        <RoutePanel
+          title={readError ? 'Could not load progress' : 'Loading progress…'}
+          busy={!readError}
+        >
+          {readError && (
+            <button
+              className="route-panel__retry"
+              type="button"
+              onClick={refresh}
+            >
+              Try again
+            </button>
+          )}
+        </RoutePanel>
+      ) : (
+        <>
+          {!isHealth && (readError || notice) && (
+            <div className="private-route__logout-error">
+              <p role="alert">{notice ?? readError}</p>
+              {readError && notice && <p>{readError}</p>}
+              <button
+                className="route-panel__retry"
+                type="button"
+                onClick={refresh}
+              >
+                Refresh progress
+              </button>
+            </div>
+          )}
+          <Outlet context={ladderSession} />
+        </>
+      )}
     </div>
   )
 }
