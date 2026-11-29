@@ -4,6 +4,13 @@ import type { DailyResource } from '../utils/dailyLadderApi'
 import type { ProgressSnapshot } from '../utils/progressApi'
 import { useAuth } from './useAuth'
 
+function hasExpired(
+  value: { expiresAt?: string } | null | undefined,
+  now: number,
+) {
+  return Boolean(value?.expiresAt && Date.parse(value.expiresAt) <= now)
+}
+
 export function useDailyResource<
   T extends { date: string; dayToken?: string; expiresAt?: string } | null,
   Change,
@@ -37,6 +44,11 @@ export function useDailyResource<
     [date, token],
   )
 
+  const invalidateExpired = useCallback(() => {
+    const now = Date.now()
+    setConfirmed((entry) => (hasExpired(entry?.value, now) ? undefined : entry))
+  }, [])
+
   const refresh = useCallback(async () => {
     const scope = current.current
     if (
@@ -47,11 +59,17 @@ export function useDailyResource<
       scope.controller.signal.aborted
     )
       return
+    invalidateExpired()
     const { signal } = scope.controller
     const order = ++scope.order
     try {
       const value = await resource.read(requestAuthenticated, signal)
       if (signal.aborted || order !== scope.order) return
+      if (hasExpired(value, Date.now())) {
+        invalidateExpired()
+        setReadError(`Could not load ${resource.label}. Try again.`)
+        return
+      }
       if (!matchesDay(value)) {
         setConfirmed(undefined)
         const latest = await refreshProgress()
@@ -72,6 +90,7 @@ export function useDailyResource<
       }
     }
   }, [
+    invalidateExpired,
     matchesDay,
     refreshProgress,
     requestAuthenticated,
@@ -125,7 +144,8 @@ export function useDailyResource<
         change,
       )
       if (signal.aborted) return
-      if (!matchesDay(value)) throw new AuthApiError(409, 'DAY_CHANGED')
+      if (!matchesDay(value) || hasExpired(value, Date.now()))
+        throw new AuthApiError(409, 'DAY_CHANGED')
       setConfirmed({ token, value })
       setReadError(undefined)
       void refreshProgress()
@@ -156,16 +176,17 @@ export function useDailyResource<
   const expiresAt = value?.expiresAt
   useEffect(() => {
     if (!route || !expiresAt) return
-    // Revalidate at the deadline supplied by the server.
+    // Expire the visible quote even if the revalidation fails.
     const timer = window.setTimeout(
       () => {
+        invalidateExpired()
         void refreshProgress()
         void refresh()
       },
       Math.max(0, Date.parse(expiresAt) - Date.now()),
     )
     return () => window.clearTimeout(timer)
-  }, [expiresAt, refresh, refreshProgress, route])
+  }, [expiresAt, invalidateExpired, refresh, refreshProgress, route])
 
   return {
     value,
