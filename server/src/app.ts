@@ -8,7 +8,7 @@ import apiRouter from './routes/index.js'
 const app = express()
 
 app.disable('x-powered-by')
-app.use('/api', express.json({ limit: '16kb' }), apiRouter, errorHandler)
+app.use('/api', apiRouter, errorHandler)
 
 function startServer() {
   try {

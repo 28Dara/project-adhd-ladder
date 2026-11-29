@@ -15,11 +15,13 @@
     "format:check": "prettier --config ../client/.prettierrc --check \"src/**/*.ts\" eslint.config.js package.json tsconfig.json"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "express": "^5.2.1",
     "mongoose": "^9.13.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.0",
     "@types/node": "^24.19.2",
     "eslint": "^10.14.0",
