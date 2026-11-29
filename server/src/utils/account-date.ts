@@ -14,3 +14,13 @@ export function databaseAccountDate(timeZone: string) {
     $dateToString: { date: '$$NOW', format: '%Y-%m-%d', timezone: timeZone },
   }
 }
+
+export function databaseAccountMidnight(date: string, timeZone: string) {
+  return {
+    $dateFromString: {
+      dateString: date,
+      format: '%Y-%m-%d',
+      timezone: timeZone,
+    },
+  }
+}

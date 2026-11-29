@@ -5,7 +5,9 @@ import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
 function getPublicError(error: unknown): HttpError | undefined {
   if (
     error instanceof HttpError &&
-    ((error.status >= 400 && error.status < 500) || error.status === 503)
+    ((error.status >= 400 && error.status < 500) ||
+      error.status === 502 ||
+      error.status === 503)
   ) {
     return error
   }

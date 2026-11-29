@@ -6,6 +6,7 @@ import { HttpError } from '../utils/errors.js'
 import { patchHealth, readHealth } from './health.js'
 import { cardMutationHandler } from './progress-cards.js'
 import { getProgress } from './progress.js'
+import { postQuote, readQuote } from './quotes.js'
 import { createSignin } from './signin.js'
 import { signup } from './signup.js'
 import { createUsersRouter } from './users.js'
@@ -34,6 +35,8 @@ export function createApiRouter(jwtSecret: string | undefined) {
   const authenticate = requireAuth(jwtSecret)
   router.get('/health/today', authenticate, readHealth)
   router.patch('/health/today', authenticate, patchHealth)
+  router.get('/quotes/today', authenticate, readQuote)
+  router.post('/quotes/today', authenticate, postQuote)
   router.get('/progress', authenticate, getProgress)
   router.post(
     '/progress/:ladder/cards',

@@ -3,7 +3,11 @@ import { runProgressTransaction } from '../db/progress-transaction.js'
 import { Health, type HealthChecks, type HealthGoal } from '../models/health.js'
 import { Progress } from '../models/progress.js'
 import { accountCalendar } from '../models/user.js'
-import { accountDateKey, databaseAccountDate } from '../utils/account-date.js'
+import {
+  accountDateKey,
+  databaseAccountDate,
+  databaseAccountMidnight,
+} from '../utils/account-date.js'
 import { shiftCalendarDate } from '../utils/close-progress.js'
 import { dayChangedError } from '../utils/day-token.js'
 import { ensureCurrentProgress } from './ensure-current-progress.js'
@@ -103,13 +107,7 @@ export async function setHealthGoal(
         {
           $set: {
             ...checks,
-            expiresAt: {
-              $dateFromString: {
-                dateString: expiresOn,
-                format: '%Y-%m-%d',
-                timezone: account.timeZone,
-              },
-            },
+            expiresAt: databaseAccountMidnight(expiresOn, account.timeZone),
           },
         },
       ],
