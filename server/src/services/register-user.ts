@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt'
 import mongoose, { type mongo } from 'mongoose'
 import { Progress } from '../models/progress.js'
 import { User } from '../models/user.js'
+import { bcryptCost } from '../utils/credentials.js'
 import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
 import { initializeProgress } from './initialize-progress.js'
 
@@ -58,7 +59,7 @@ export async function registerUser({
   calendar,
 }: SignupInput) {
   await requireSignupIndexes()
-  const passwordHash = await bcrypt.hash(password, 10)
+  const passwordHash = await bcrypt.hash(password, bcryptCost)
   const createdAt = new Date()
   const timeZone = calendar.resolvedOptions().timeZone
   const parts = calendar.formatToParts(createdAt)

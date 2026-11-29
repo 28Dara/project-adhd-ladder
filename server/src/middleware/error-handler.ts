@@ -2,8 +2,11 @@ import type { ErrorRequestHandler } from 'express'
 import mongoose from 'mongoose'
 import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
 
-function getClientError(error: unknown): HttpError | undefined {
-  if (error instanceof HttpError && error.status >= 400 && error.status < 500) {
+function getPublicError(error: unknown): HttpError | undefined {
+  if (
+    error instanceof HttpError &&
+    ((error.status >= 400 && error.status < 500) || error.status === 503)
+  ) {
     return error
   }
 
@@ -34,14 +37,13 @@ export const errorHandler: ErrorRequestHandler = (
     return
   }
 
-  const clientError = getClientError(error)
-  if (clientError) {
-    response.status(clientError.status).json({ message: clientError.message })
+  const publicError = getPublicError(error)
+  if (publicError) {
+    response.status(publicError.status).json({ message: publicError.message })
     return
   }
 
   if (
-    (error instanceof HttpError && error.status === 503) ||
     error instanceof mongoose.mongo.MongoNetworkError ||
     error instanceof mongoose.mongo.MongoServerSelectionError
   ) {

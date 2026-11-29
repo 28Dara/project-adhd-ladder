@@ -1,21 +1,33 @@
 import { json, Router } from 'express'
-import { limitSignup } from '../middleware/limit-signup.js'
+import { limitByIp } from '../middleware/rate-limit.js'
 import { requireDatabase } from '../middleware/require-database.js'
 import { HttpError } from '../utils/errors.js'
+import { createSignin } from './signin.js'
 import { signup } from './signup.js'
 
-const apiRouter = Router()
+const minuteMs = 60_000
 
-apiRouter.post('/signup', limitSignup)
-apiRouter.use(json({ limit: '16kb' }))
-apiRouter.post('/signup', requireDatabase, signup)
+export function createApiRouter(jwtSecret: string | undefined) {
+  const router = Router()
+  router.post(
+    '/signup',
+    limitByIp(5, 60 * minuteMs, 'Too many signup attempts. Try again later.'),
+  )
+  router.post(
+    '/signin',
+    limitByIp(10, 15 * minuteMs, 'Too many sign-in attempts. Try again later.'),
+  )
+  router.use(json({ limit: '16kb' }))
+  router.post('/signup', requireDatabase, signup)
+  router.post('/signin', requireDatabase, createSignin(jwtSecret))
 
-apiRouter.get('/healthz', (_request, response) => {
-  response.json({ status: 'ok' })
-})
+  router.get('/healthz', (_request, response) => {
+    response.json({ status: 'ok' })
+  })
 
-apiRouter.use((_request, _response, next) => {
-  next(new HttpError(404, 'API route not found.'))
-})
+  router.use((_request, _response, next) => {
+    next(new HttpError(404, 'API route not found.'))
+  })
 
-export default apiRouter
+  return router
+}

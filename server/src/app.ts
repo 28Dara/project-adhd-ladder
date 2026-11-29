@@ -3,12 +3,11 @@ import { loadEnvFile } from 'node:process'
 import express from 'express'
 import { startDatabaseConnection } from './db/connection.js'
 import { errorHandler } from './middleware/error-handler.js'
-import apiRouter from './routes/index.js'
+import { createApiRouter } from './routes/index.js'
 
 const app = express()
 
 app.disable('x-powered-by')
-app.use('/api', apiRouter, errorHandler)
 
 function startServer() {
   try {
@@ -27,6 +26,17 @@ function startServer() {
   }
 
   const host = process.env.HOST?.trim() || '127.0.0.1'
+  const secret = process.env.JWT_SECRET
+  const jwtSecret =
+    secret &&
+    secret === secret.trim() &&
+    Buffer.byteLength(secret, 'utf8') >= 32
+      ? secret
+      : undefined
+  if (!jwtSecret)
+    console.warn('JWT_SECRET is missing or invalid. Sign-in is disabled.')
+
+  app.use('/api', createApiRouter(jwtSecret), errorHandler)
   app.listen(port, host, (error) => {
     if (error) {
       const detail =
