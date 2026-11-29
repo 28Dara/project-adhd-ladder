@@ -16,8 +16,7 @@ export function limitByIp(
   }, 60_000).unref()
 
   return (request, response, next) => {
-    // Use the connection address until a trusted proxy is configured.
-    const ip = request.socket.remoteAddress ?? 'unknown'
+    const ip = request.ip ?? 'unknown'
     const now = Date.now()
     const attempts = (attemptsByIp.get(ip) ?? []).filter(
       (timestamp) => timestamp > now - windowMs,

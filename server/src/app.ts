@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { isIP } from 'node:net'
 import { loadEnvFile } from 'node:process'
 import express from 'express'
 import { startDatabaseConnection } from './db/connection.js'
@@ -38,6 +39,24 @@ function startServer() {
     console.warn(
       'JWT_SECRET is missing or invalid. Authentication is disabled.',
     )
+
+  if (
+    process.env.RENDER === 'true' &&
+    process.env.TRUST_RENDER_FREE_PROXY === 'true'
+  ) {
+    // Render Free accepts public ingress through Cloudflare only.
+    app.set('trust proxy', 1)
+    app.use((request, _response, next) => {
+      const clientIp = request.get('CF-Connecting-IP')
+      delete request.headers['x-forwarded-for']
+      delete request.headers['x-forwarded-host']
+      delete request.headers['x-forwarded-proto']
+      if (clientIp && isIP(clientIp)) {
+        request.headers['x-forwarded-for'] = clientIp
+      }
+      next()
+    })
+  }
 
   app.use(
     '/api',

@@ -19,6 +19,8 @@ const apiBase = (import.meta.env.VITE_API_URL?.trim() || '/api').replace(
   /\/+$/u,
   '',
 )
+// Hosted requests may wait for the API to wake after idle time.
+const requestTimeoutMs = /^https?:\/\//iu.test(apiBase) ? 90_000 : 10_000
 
 export type ApiOptions = { method?: string; body?: object; dayToken?: string }
 
@@ -41,7 +43,7 @@ export async function request(
     method,
     headers,
     body: body && JSON.stringify(body),
-    signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
+    signal: AbortSignal.any([signal, AbortSignal.timeout(requestTimeoutMs)]),
     credentials: 'omit',
     redirect: 'error',
   })
