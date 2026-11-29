@@ -6,6 +6,7 @@ import {
 } from '../services/mutate-progress-card.js'
 import { maxCardTitleLength, normalizeCardTitle } from '../utils/card-title.js'
 import { readAuthBody } from '../utils/credentials.js'
+import { readDayToken } from '../utils/day-token.js'
 import { HttpError } from '../utils/errors.js'
 
 function readCardField(body: unknown, field: 'title' | 'checked'): unknown {
@@ -58,16 +59,13 @@ export function cardMutationHandler(
       throw new HttpError(400, 'Invalid card ladder.')
     }
 
-    const tokens = request.headersDistinct['x-day-token']
-    if (tokens?.length !== 1 || !tokens[0].trim()) {
-      throw new HttpError(400, 'A single X-Day-Token header is required.')
-    }
+    const token = readDayToken(request.headersDistinct['x-day-token'])
 
     const mutation = readMutation(kind, id, request.body)
     const snapshot = await mutateProgressCard(
       response.locals.currentUser,
       ladder,
-      tokens[0],
+      token,
       mutation,
     )
     response.status(kind === 'create' ? 201 : 200).json(snapshot)

@@ -1,6 +1,7 @@
 import { Types } from 'mongoose'
 import { Progress } from '../models/progress.js'
 import { databaseAccountDate } from '../utils/account-date.js'
+import { dayChangedError } from '../utils/day-token.js'
 import { HttpError } from '../utils/errors.js'
 import { toProgressSnapshot } from '../utils/progress-snapshot.js'
 import { ensureCurrentProgress } from './ensure-current-progress.js'
@@ -91,7 +92,7 @@ async function explainUnmatchedWrite(
     }
   }
 
-  throw new HttpError(409, 'The account day has changed.', 'DAY_CHANGED')
+  throw dayChangedError()
 }
 
 export async function mutateProgressCard(

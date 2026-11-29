@@ -3,6 +3,7 @@ import { limitByIp } from '../middleware/rate-limit.js'
 import { requireAuth } from '../middleware/require-auth.js'
 import { requireDatabase } from '../middleware/require-database.js'
 import { HttpError } from '../utils/errors.js'
+import { patchHealth, readHealth } from './health.js'
 import { cardMutationHandler } from './progress-cards.js'
 import { getProgress } from './progress.js'
 import { createSignin } from './signin.js'
@@ -31,6 +32,8 @@ export function createApiRouter(jwtSecret: string | undefined) {
 
   router.use('/users', createUsersRouter(jwtSecret))
   const authenticate = requireAuth(jwtSecret)
+  router.get('/health/today', authenticate, readHealth)
+  router.patch('/health/today', authenticate, patchHealth)
   router.get('/progress', authenticate, getProgress)
   router.post(
     '/progress/:ladder/cards',

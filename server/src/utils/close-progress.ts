@@ -34,6 +34,12 @@ export function calendarDayIndex(date: string): number {
   return instant / dayMilliseconds
 }
 
+export function shiftCalendarDate(date: string, days: number): string {
+  return new Date((calendarDayIndex(date) + days) * dayMilliseconds)
+    .toISOString()
+    .slice(0, 10)
+}
+
 function closeLadder<CardId>(ladder: Ladder<CardId>): Ladder<CardId> {
   return {
     cards: ladder.cards.map((card) => ({ ...card, checked: false })),
@@ -78,9 +84,7 @@ export function closeProgress<CardId>(
       streakDays = progress.life.streakDays
     }
   } else if (daysClosed === 2 && hadSteps) {
-    const restDate = new Date((activeDay + 1) * dayMilliseconds)
-      .toISOString()
-      .slice(0, 10)
+    const restDate = shiftCalendarDate(progress.activeDate, 1)
     if (protectsRest(restDate, healthByDate))
       streakDays = progress.life.streakDays + 1
   }

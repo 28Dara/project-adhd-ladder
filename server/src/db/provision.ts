@@ -1,8 +1,10 @@
 import { existsSync } from 'node:fs'
 import { loadEnvFile } from 'node:process'
 import mongoose from 'mongoose'
+import { Health } from '../models/health.js'
 import { Progress } from '../models/progress.js'
 import { User } from '../models/user.js'
+import { requireHealthIndexes } from './health-indexes.js'
 import { requireSignupIndexes } from './signup-indexes.js'
 
 async function provisionDatabase(): Promise<void> {
@@ -22,14 +24,19 @@ async function provisionDatabase(): Promise<void> {
     })
     await User.createCollection()
     await Progress.createCollection()
+    await Health.createCollection()
     await User.createIndexes()
     await Progress.createIndexes()
+    await Health.createIndexes()
     await requireSignupIndexes()
+    await requireHealthIndexes()
   } finally {
     await mongoose.disconnect()
   }
 
-  console.log('Collections users and progresses and their indexes are ready.')
+  console.log(
+    'Collections users, progresses and health and their indexes are ready.',
+  )
 }
 
 void provisionDatabase().catch(() => {
