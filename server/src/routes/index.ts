@@ -3,6 +3,7 @@ import { limitByIp } from '../middleware/rate-limit.js'
 import { requireAuth } from '../middleware/require-auth.js'
 import { requireDatabase } from '../middleware/require-database.js'
 import { HttpError } from '../utils/errors.js'
+import { cardMutationHandler } from './progress-cards.js'
 import { getProgress } from './progress.js'
 import { createSignin } from './signin.js'
 import { signup } from './signup.js'
@@ -29,7 +30,28 @@ export function createApiRouter(jwtSecret: string | undefined) {
   })
 
   router.use('/users', createUsersRouter(jwtSecret))
-  router.get('/progress', requireAuth(jwtSecret), getProgress)
+  const authenticate = requireAuth(jwtSecret)
+  router.get('/progress', authenticate, getProgress)
+  router.post(
+    '/progress/:ladder/cards',
+    authenticate,
+    cardMutationHandler('create'),
+  )
+  router.patch(
+    '/progress/:ladder/cards/:id',
+    authenticate,
+    cardMutationHandler('rename'),
+  )
+  router.put(
+    '/progress/:ladder/cards/:id/check',
+    authenticate,
+    cardMutationHandler('check'),
+  )
+  router.delete(
+    '/progress/:ladder/cards/:id',
+    authenticate,
+    cardMutationHandler('delete'),
+  )
 
   router.use((_request, _response, next) => {
     next(new HttpError(404, 'API route not found.'))

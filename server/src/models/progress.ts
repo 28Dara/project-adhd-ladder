@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose'
+import { normalizeCardTitle } from '../utils/card-title.js'
 
 const nonnegativeInteger = {
   type: Number,
@@ -20,9 +21,7 @@ const cardSchema = new Schema({
     required: true,
     cast: false,
     set: (value: unknown) =>
-      typeof value === 'string'
-        ? value.trim().replace(/^./u, (first) => first.toUpperCase())
-        : value,
+      typeof value === 'string' ? normalizeCardTitle(value) : value,
   },
   checked: requiredBoolean,
 })

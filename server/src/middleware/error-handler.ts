@@ -39,7 +39,10 @@ export const errorHandler: ErrorRequestHandler = (
 
   const publicError = getPublicError(error)
   if (publicError) {
-    response.status(publicError.status).json({ message: publicError.message })
+    response.status(publicError.status).json({
+      message: publicError.message,
+      code: publicError.code,
+    })
     return
   }
 
