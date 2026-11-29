@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt'
 import mongoose from 'mongoose'
 import { requireSignupIndexes } from '../db/signup-indexes.js'
 import { User } from '../models/user.js'
+import { accountDateKey } from '../utils/account-date.js'
 import { bcryptCost } from '../utils/credentials.js'
 import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
 import { toUserProfile } from '../utils/user-profile.js'
@@ -24,11 +25,7 @@ export async function registerUser({
   const passwordHash = await bcrypt.hash(password, bcryptCost)
   const createdAt = new Date()
   const timeZone = calendar.resolvedOptions().timeZone
-  const parts = calendar.formatToParts(createdAt)
-  const [year, month, day] = ['year', 'month', 'day'].map(
-    (part) => parts.find(({ type }) => type === part)?.value,
-  )
-  const activeDate = `${year}-${month}-${day}`
+  const activeDate = accountDateKey(calendar, createdAt)
 
   if (User.db.readyState !== mongoose.STATES.connected) {
     throw new HttpError(503, databaseUnavailableMessage)

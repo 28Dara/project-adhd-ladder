@@ -1,7 +1,9 @@
 import { json, Router } from 'express'
 import { limitByIp } from '../middleware/rate-limit.js'
+import { requireAuth } from '../middleware/require-auth.js'
 import { requireDatabase } from '../middleware/require-database.js'
 import { HttpError } from '../utils/errors.js'
+import { getProgress } from './progress.js'
 import { createSignin } from './signin.js'
 import { signup } from './signup.js'
 import { createUsersRouter } from './users.js'
@@ -27,6 +29,7 @@ export function createApiRouter(jwtSecret: string | undefined) {
   })
 
   router.use('/users', createUsersRouter(jwtSecret))
+  router.get('/progress', requireAuth(jwtSecret), getProgress)
 
   router.use((_request, _response, next) => {
     next(new HttpError(404, 'API route not found.'))
