@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { loadEnvFile } from 'node:process'
 import express from 'express'
 import { startDatabaseConnection } from './db/connection.js'
+import { clientCors } from './middleware/client-cors.js'
 import { errorHandler } from './middleware/error-handler.js'
 import { createApiRouter } from './routes/index.js'
 
@@ -38,7 +39,12 @@ function startServer() {
       'JWT_SECRET is missing or invalid. Authentication is disabled.',
     )
 
-  app.use('/api', createApiRouter(jwtSecret), errorHandler)
+  app.use(
+    '/api',
+    clientCors(process.env.CLIENT_ORIGIN),
+    createApiRouter(jwtSecret),
+    errorHandler,
+  )
   app.listen(port, host, (error) => {
     if (error) {
       const detail =
