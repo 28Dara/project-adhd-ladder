@@ -1,36 +1,36 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "c0305f7536efee2cc1c65aa61621f419c797a6c7",
-  "generatedAt": "2026-11-26T17:44:13.960Z",
+  "gitCommitHash": "37b3a798bb198dd1dfae87e8a4dc88ebd308da55",
+  "generatedAt": "2026-11-29T06:42:33.469Z",
   "files": {
     ".gitignore": {
       "filePath": ".gitignore",
-      "contentHash": "772485ed8d9d5dafdfd174c938d1feb007e58ae4440c533f5989d977865e69ae",
+      "contentHash": "cf7ddc64e4036a7f966ae21791f829fb1068f56384ebbc6a76046370b9e7412b",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 28,
+      "totalLines": 37,
       "hasStructuralAnalysis": false
     },
     "AGENTS.md": {
       "filePath": "AGENTS.md",
-      "contentHash": "4158cc67720d66c76eeb842f3a8f865c2860a4c1df822f4c5ac37a590e17e2c6",
+      "contentHash": "d926f0c087abed9879eb05d5b5ac397d10e9ae27775f6a13f7898fcd561f0218",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 64,
+      "totalLines": 70,
       "hasStructuralAnalysis": false
     },
     "README.md": {
       "filePath": "README.md",
-      "contentHash": "9c7978f585b9599bf06b3e4699916e23920181bd828d70a1125a062e2e9b4c4b",
+      "contentHash": "2ea9ea6ddde9db51bf7766c19fe113b93d860d85ec5410acfaf87557422fcc51",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 313,
+      "totalLines": 117,
       "hasStructuralAnalysis": false
     },
     "client/.env.example": {
@@ -133,13 +133,13 @@
     },
     "client/src/app/App.tsx": {
       "filePath": "client/src/app/App.tsx",
-      "contentHash": "7c7846a4c25168a6470368fb6e52aeaffcc59896494494fb42cc3abe905ff662",
+      "contentHash": "b490a9f781aaa2572e97c5cc407ccbb8ba77f8b894c3f9bae4319a5c7023f80a",
       "functions": [
         {
           "name": "App",
           "params": [],
           "exported": true,
-          "lineCount": 29
+          "lineCount": 31
         }
       ],
       "classes": [],
@@ -204,6 +204,7 @@
           "specifiers": [
             "AuthSessionBoundary",
             "GuestRoute",
+            "LadderSessionBoundary",
             "ProtectedRoute"
           ]
         }
@@ -211,7 +212,7 @@
       "exports": [
         "App"
       ],
-      "totalLines": 41,
+      "totalLines": 48,
       "hasStructuralAnalysis": true
     },
     "client/src/app/AuthRoutes.css": {
@@ -226,13 +227,13 @@
     },
     "client/src/app/AuthRoutes.tsx": {
       "filePath": "client/src/app/AuthRoutes.tsx",
-      "contentHash": "81da050cc20aa7253bd56b6c59d551b5a81ace9b1eb981c2af5eefa6792c558e",
+      "contentHash": "1c6fbdb05d54fb6a07ec1798f7d744bc2f8ef834b62cc106048ee5f601a1408e",
       "functions": [
         {
           "name": "AuthSessionBoundary",
           "params": [],
           "exported": true,
-          "lineCount": 22
+          "lineCount": 23
         },
         {
           "name": "GuestRoute",
@@ -241,20 +242,34 @@
           "lineCount": 4
         },
         {
+          "name": "LadderSessionBoundary",
+          "params": [],
+          "exported": true,
+          "lineCount": 42
+        },
+        {
           "name": "ProtectedRoute",
           "params": [
             "{ publicHome }"
           ],
           "exported": true,
-          "lineCount": 38
+          "lineCount": 19
+        },
+        {
+          "name": "AccountLadderSession",
+          "params": [
+            "{\n  userId,\n  context,\n}"
+          ],
+          "exported": false,
+          "lineCount": 93
         },
         {
           "name": "PrivateLayout",
           "params": [
-            "{\n  user,\n  logout,\n  onLogout,\n}"
+            "{\n  account: { ladderSession, displayName, setDisplayName },\n  logout,\n  onLogout,\n}"
           ],
           "exported": false,
-          "lineCount": 113
+          "lineCount": 37
         }
       ],
       "classes": [],
@@ -267,17 +282,12 @@
           ]
         },
         {
-          "source": "@supabase/supabase-js",
-          "specifiers": [
-            "Session"
-          ]
-        },
-        {
           "source": "react-router",
           "specifiers": [
             "Navigate",
             "Outlet",
-            "useMatch"
+            "useMatch",
+            "useOutletContext"
           ]
         },
         {
@@ -363,24 +373,25 @@
       "exports": [
         "AuthSessionBoundary",
         "GuestRoute",
+        "LadderSessionBoundary",
         "ProtectedRoute"
       ],
-      "totalLines": 202,
+      "totalLines": 256,
       "hasStructuralAnalysis": true
     },
     "client/src/components/AuthPage/AuthPage.css": {
       "filePath": "client/src/components/AuthPage/AuthPage.css",
-      "contentHash": "6825c31bb8e3e1757eeb804ac9f5068cac5b22a0377dfac428ac03d4e9727705",
+      "contentHash": "c156fe57e239dfd5dba010ed1f118695779e012e1dfd9a92598d318a6e0d8dbe",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 308,
+      "totalLines": 312,
       "hasStructuralAnalysis": false
     },
     "client/src/components/AuthPage/AuthPage.tsx": {
       "filePath": "client/src/components/AuthPage/AuthPage.tsx",
-      "contentHash": "e3dc728f6c290830b484bdcf2a7f009357eb7ad6997956cc863ab7c1acc899eb",
+      "contentHash": "937b931b97f0cb6bbf3f3064071383adc9642114d523d2f9f59d808dd1f7ce20",
       "functions": [
         {
           "name": "PasswordVisibilityButton",
@@ -396,7 +407,7 @@
             "{ mode }"
           ],
           "exported": true,
-          "lineCount": 219
+          "lineCount": 275
         }
       ],
       "classes": [],
@@ -405,6 +416,7 @@
           "source": "react",
           "specifiers": [
             "useEffect",
+            "useLayoutEffect",
             "useRef",
             "useState",
             "SubmitEvent"
@@ -414,6 +426,12 @@
           "source": "react-router",
           "specifiers": [
             "Link"
+          ]
+        },
+        {
+          "source": "../../config/displayName",
+          "specifiers": [
+            "DISPLAY_NAME_MAX_LENGTH"
           ]
         },
         {
@@ -436,7 +454,7 @@
       "exports": [
         "AuthPage"
       ],
-      "totalLines": 271,
+      "totalLines": 334,
       "hasStructuralAnalysis": true
     },
     "client/src/components/BrandLogo/BrandLogo.css": {
@@ -527,25 +545,48 @@
     },
     "client/src/components/Header/Header.css": {
       "filePath": "client/src/components/Header/Header.css",
-      "contentHash": "d4630d182312493314ba18d9903663b620d8a7673c3089d86f5ce1ad04748f4d",
+      "contentHash": "b80b4b586bd2d71cdda096ee074ea804d77d6cd022e9b07dea1cddc02a536601",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 145,
+      "totalLines": 205,
       "hasStructuralAnalysis": false
     },
     "client/src/components/Header/Header.tsx": {
       "filePath": "client/src/components/Header/Header.tsx",
-      "contentHash": "1e05d999f1b0ca3b6bda722ec38fdc14074210851fa61e5353e1bfd0459189b1",
+      "contentHash": "7ae8739cbb190025e7a1acfd1f1479befd54abf5f2e2d0ad99f5bb8d807d518d",
       "functions": [
+        {
+          "name": "subscribeToMobileHeader",
+          "params": [
+            "onChange"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "isMobileHeader",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "resolveDisplayName",
+          "params": [
+            "customName",
+            "email"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
         {
           "name": "Header",
           "params": [
             "{\n  showBackLink = false,\n  sectionNavigation,\n  navigation,\n  displayName,\n  onDisplayNameChange,\n}"
           ],
           "exported": true,
-          "lineCount": 121
+          "lineCount": 147
         }
       ],
       "classes": [],
@@ -553,9 +594,11 @@
         {
           "source": "react",
           "specifiers": [
+            "Fragment",
             "useId",
             "useRef",
             "useState",
+            "useSyncExternalStore",
             "ReactNode"
           ]
         },
@@ -563,6 +606,12 @@
           "source": "react-router",
           "specifiers": [
             "Link"
+          ]
+        },
+        {
+          "source": "../../config/displayName",
+          "specifiers": [
+            "DISPLAY_NAME_MAX_LENGTH"
           ]
         },
         {
@@ -597,7 +646,7 @@
       "exports": [
         "Header"
       ],
-      "totalLines": 130,
+      "totalLines": 189,
       "hasStructuralAnalysis": true
     },
     "client/src/components/LadderArtwork/LadderArtwork.css": {
@@ -648,15 +697,15 @@
     },
     "client/src/components/LadderPopup/EditBubble.tsx": {
       "filePath": "client/src/components/LadderPopup/EditBubble.tsx",
-      "contentHash": "a1777f49dfd37cfa29d24d95fe0b8644012cbb709865eda06712139e8d411f1d",
+      "contentHash": "fcc63287f583971a1038e0c48fcc0919f5527d9535865e4898aeef68f73f1370",
       "functions": [
         {
           "name": "EditBubble",
           "params": [
-            "{\n  label,\n  placeholder,\n  draft,\n  onDraftChange,\n  onSubmit,\n  onCancel,\n  trigger,\n  ...popupProps\n}"
+            "{\n  label,\n  placeholder,\n  maxLength,\n  draft,\n  onDraftChange,\n  onSubmit,\n  onCancel,\n  trigger,\n  ...popupProps\n}"
           ],
           "exported": true,
-          "lineCount": 63
+          "lineCount": 67
         }
       ],
       "classes": [],
@@ -679,17 +728,17 @@
       "exports": [
         "EditBubble"
       ],
-      "totalLines": 76,
+      "totalLines": 81,
       "hasStructuralAnalysis": true
     },
     "client/src/components/LadderPopup/LadderPopup.css": {
       "filePath": "client/src/components/LadderPopup/LadderPopup.css",
-      "contentHash": "2277243fe904e3f97ae2703903bb9be591a73cd74a2b22d28337bb8a2e6a11e7",
+      "contentHash": "2ccff9e79fae784b21023654a1aa208f35f56f939d9214a9237635523d76e0da",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 137,
+      "totalLines": 143,
       "hasStructuralAnalysis": false
     },
     "client/src/components/LadderPopup/LadderPopup.tsx": {
@@ -762,23 +811,23 @@
     },
     "client/src/components/LadderSelector/LadderSelector.css": {
       "filePath": "client/src/components/LadderSelector/LadderSelector.css",
-      "contentHash": "401461a0dfeef4023b8f3ac8be25fb388ac65d9748c83147ff0dc86b3436a93c",
+      "contentHash": "70bb1f21039da7e9c93884f38ea4341c567a20d301e8a808cf3eea44d4dc9cbe",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 77,
+      "totalLines": 100,
       "hasStructuralAnalysis": false
     },
     "client/src/components/LadderSelector/LadderSelector.tsx": {
       "filePath": "client/src/components/LadderSelector/LadderSelector.tsx",
-      "contentHash": "64d6e4642922c610eea9bddd61b4fb32081d04b9cacd778e74417c00cfb1f1e2",
+      "contentHash": "57352e2604338a9ef45f9504f0918763416e0c30881e34c5ce5a74f6ada73fc4",
       "functions": [
         {
           "name": "LadderSelector",
           "params": [],
           "exported": true,
-          "lineCount": 59
+          "lineCount": 63
         }
       ],
       "classes": [],
@@ -805,7 +854,7 @@
       "exports": [
         "LadderSelector"
       ],
-      "totalLines": 71,
+      "totalLines": 75,
       "hasStructuralAnalysis": true
     },
     "client/src/components/RoutePanel/RoutePanel.css": {
@@ -820,7 +869,7 @@
     },
     "client/src/components/RoutePanel/RoutePanel.tsx": {
       "filePath": "client/src/components/RoutePanel/RoutePanel.tsx",
-      "contentHash": "39bba00fdbfc932ca6a2885e94866ff348d8a7a7b4824f369e801189406faf17",
+      "contentHash": "cd910b609eb6d719abb88c0ecfe4e694c5ac892694f75cbeef19a5a89ce7196a",
       "functions": [
         {
           "name": "RoutePanel",
@@ -853,17 +902,17 @@
     },
     "client/src/components/TaskCard/TaskCard.css": {
       "filePath": "client/src/components/TaskCard/TaskCard.css",
-      "contentHash": "cf98c36b8a041c760f09f6e8ed1971242ceca3011c984c7ebca0e9e43ab4551c",
+      "contentHash": "701e6f4c9126b30272f912e49f97653f9cb781894cf7ec3651ea8b9b26394f28",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 69,
+      "totalLines": 70,
       "hasStructuralAnalysis": false
     },
     "client/src/components/TaskCard/TaskCard.tsx": {
       "filePath": "client/src/components/TaskCard/TaskCard.tsx",
-      "contentHash": "d29aa24270dd08f38d7a09d52f2f797bd2fe40a121fbd37cad64eacc747f336f",
+      "contentHash": "57fd443e019044211ac183d7af4c3628e7572ed817b44754777eb077ee5f42e6",
       "functions": [
         {
           "name": "TaskCard",
@@ -871,7 +920,7 @@
             "{\n  title,\n  completed,\n  onToggleCompleted,\n  renameDraft,\n  canArchive,\n  popup,\n  onOpenPopup,\n  onClosePopup,\n  onRenameDraftChange,\n  onRename,\n  onArchive,\n}"
           ],
           "exported": true,
-          "lineCount": 163
+          "lineCount": 170
         }
       ],
       "classes": [],
@@ -913,7 +962,7 @@
       "exports": [
         "TaskCard"
       ],
-      "totalLines": 187,
+      "totalLines": 194,
       "hasStructuralAnalysis": true
     },
     "client/src/config/constants.ts": {
@@ -928,6 +977,18 @@
         "MAX_QUOTE_REQUESTS"
       ],
       "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "client/src/config/displayName.ts": {
+      "filePath": "client/src/config/displayName.ts",
+      "contentHash": "555c2867b3fcd78b3a9ec35f5fde60f7df447d9e095351ba1e77e344fbbfb6f3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "DISPLAY_NAME_MAX_LENGTH"
+      ],
+      "totalLines": 2,
       "hasStructuralAnalysis": true
     },
     "client/src/config/exampleTasks.ts": {
@@ -996,7 +1057,7 @@
     },
     "client/src/context/AuthContext.tsx": {
       "filePath": "client/src/context/AuthContext.tsx",
-      "contentHash": "b582c1749130b6d618b80bf88a9adcec1a66537e136426984aa03222017b3d43",
+      "contentHash": "75934a1168417b5a17787aa92b30fc3e974546d10f012819fcdff78e42b8c674",
       "functions": [
         {
           "name": "getAuthErrorMessage",
@@ -1018,7 +1079,7 @@
             "{ children }"
           ],
           "exported": true,
-          "lineCount": 95
+          "lineCount": 100
         }
       ],
       "classes": [],
@@ -1036,7 +1097,8 @@
           "source": "@supabase/supabase-js",
           "specifiers": [
             "AuthError",
-            "Session"
+            "Session",
+            "SignUpWithPasswordCredentials"
           ]
         },
         {
@@ -1057,12 +1119,12 @@
       "exports": [
         "AuthProvider"
       ],
-      "totalLines": 149,
+      "totalLines": 158,
       "hasStructuralAnalysis": true
     },
     "client/src/context/authContextValue.ts": {
       "filePath": "client/src/context/authContextValue.ts",
-      "contentHash": "4b7ee0a1de078f11e64ce18478ef88de4991e301eb185a0fca80c7b28426f3e4",
+      "contentHash": "fa27610120c28bd1f1844e614a5e6e4b168e17c6a5abc272efa8f979574aa76a",
       "functions": [],
       "classes": [],
       "imports": [
@@ -1083,7 +1145,7 @@
       "exports": [
         "AuthContext"
       ],
-      "totalLines": 26,
+      "totalLines": 30,
       "hasStructuralAnalysis": true
     },
     "client/src/hooks/useAuth.ts": {
@@ -1497,23 +1559,23 @@
     },
     "client/src/pages/Health/Health.css": {
       "filePath": "client/src/pages/Health/Health.css",
-      "contentHash": "471b23ba0fd7b0e307012e1c16d89cfe8dfc71bd306e11e5a6119b7a035c4735",
+      "contentHash": "448fefc4af7809851aec693d7267880dc4a931c67eb106a158522bd455ecdd78",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 300,
+      "totalLines": 228,
       "hasStructuralAnalysis": false
     },
     "client/src/pages/Health/Health.tsx": {
       "filePath": "client/src/pages/Health/Health.tsx",
-      "contentHash": "3b08ea0d8916c352c8a7ee37265c37b11b01296d97c97c43b82f55c87fb2956d",
+      "contentHash": "d6403dfcefc59274bcc6e7bfffa287015e97d5e7f489fdb32d93ff9f940d81b2",
       "functions": [
         {
           "name": "Health",
           "params": [],
           "exported": true,
-          "lineCount": 104
+          "lineCount": 110
         }
       ],
       "classes": [],
@@ -1555,22 +1617,22 @@
       "exports": [
         "Health"
       ],
-      "totalLines": 112,
+      "totalLines": 118,
       "hasStructuralAnalysis": true
     },
     "client/src/pages/LadderPage/LadderPage.css": {
       "filePath": "client/src/pages/LadderPage/LadderPage.css",
-      "contentHash": "4525da4e1ffdcfba7324e487b09e9c4e5844b2e012f037015a22077b699fa33d",
+      "contentHash": "0a3b59a44406eccc7a8b6a37eb9e2f5efb017a0bd7bbfa01eb1551c972d640a3",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 232,
+      "totalLines": 111,
       "hasStructuralAnalysis": false
     },
     "client/src/pages/LadderPage/LadderPage.tsx": {
       "filePath": "client/src/pages/LadderPage/LadderPage.tsx",
-      "contentHash": "3cb2db8b592f3662f9b3b9eef819c7e6f2d74d36a634d2e47ce5c5bdd0fe14b2",
+      "contentHash": "95a9baa265bf855c144c5a70c883f575a4ab2a33081559379a3f39ac1f7f2d7b",
       "functions": [
         {
           "name": "LadderPage",
@@ -1578,7 +1640,7 @@
             "{ ladder }"
           ],
           "exported": true,
-          "lineCount": 195
+          "lineCount": 201
         }
       ],
       "classes": [],
@@ -1689,22 +1751,22 @@
       "exports": [
         "LadderPage"
       ],
-      "totalLines": 217,
+      "totalLines": 223,
       "hasStructuralAnalysis": true
     },
     "client/src/pages/Landing/Landing.css": {
       "filePath": "client/src/pages/Landing/Landing.css",
-      "contentHash": "e8de2bb63fbbbbffa5702c06f4a830b74b0155c3ffd3a715302c2516171ca522",
+      "contentHash": "841fdb1a87d3db99ec5c2f18125e172a962c8ee02cf1b8b5b36b4c1e5439d1d6",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 262,
+      "totalLines": 283,
       "hasStructuralAnalysis": false
     },
     "client/src/pages/Landing/Landing.tsx": {
       "filePath": "client/src/pages/Landing/Landing.tsx",
-      "contentHash": "988e97e4ca32877babee4e00eb7b1b56d7c6fb2443724508be4c87837dc69c24",
+      "contentHash": "9f8ac41044ef29fc354e017a5d55844de5e3067e7c5d1a2f1d8d801113e3c355",
       "functions": [
         {
           "name": "Landing",
@@ -1752,23 +1814,23 @@
     },
     "client/src/pages/Life/Life.css": {
       "filePath": "client/src/pages/Life/Life.css",
-      "contentHash": "bd146d857c72bbf915caa39b80c087a6462e592957de3fe01734c8929dfed0a3",
+      "contentHash": "8601578ce078e64d42e587c391d1078274facc9d42556864bd071cc05eca9da8",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 259,
+      "totalLines": 204,
       "hasStructuralAnalysis": false
     },
     "client/src/pages/Life/Life.tsx": {
       "filePath": "client/src/pages/Life/Life.tsx",
-      "contentHash": "e6ce2795beb3a53f3f8422629f003dfcfc1bb0dfdcc349d39ebe89067bad12c9",
+      "contentHash": "53ef588ceb0ce5093f68ec6f9448349146b5b4bc70df7c1a57ce5872fafada1f",
       "functions": [
         {
           "name": "Life",
           "params": [],
           "exported": true,
-          "lineCount": 152
+          "lineCount": 154
         }
       ],
       "classes": [],
@@ -1840,7 +1902,7 @@
       "exports": [
         "Life"
       ],
-      "totalLines": 165,
+      "totalLines": 167,
       "hasStructuralAnalysis": true
     },
     "client/src/pages/LogIn/LogIn.tsx": {
@@ -1907,22 +1969,22 @@
     },
     "client/src/styles/ladder-cards.css": {
       "filePath": "client/src/styles/ladder-cards.css",
-      "contentHash": "2cadb32595d27e01d918494155a4bc20ff6c78af184c3238a3929faefbb90b59",
+      "contentHash": "66beaa1f6eeabdff9be760f5ea5ba1e1c57e5a6ce79cbc508241647207aef3b0",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 72,
+      "totalLines": 221,
       "hasStructuralAnalysis": false
     },
     "client/src/styles/variables.css": {
       "filePath": "client/src/styles/variables.css",
-      "contentHash": "df6a5a18c18ac4185f19d1cf87fc8651013484f2395e432c2cc9c86bf841ab62",
+      "contentHash": "1c641a641fdd02dd62728ed028d3c6ef2ae3bca79d1dbcd425f5d167ca2eab72",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 34,
+      "totalLines": 33,
       "hasStructuralAnalysis": false
     },
     "client/src/types/health.ts": {
@@ -1933,16 +1995,6 @@
       "imports": [],
       "exports": [],
       "totalLines": 8,
-      "hasStructuralAnalysis": true
-    },
-    "client/src/types/profile.ts": {
-      "filePath": "client/src/types/profile.ts",
-      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 1,
       "hasStructuralAnalysis": true
     },
     "client/src/types/quote.ts": {
@@ -2392,6 +2444,16 @@
       "totalLines": 24,
       "hasStructuralAnalysis": false
     },
+    "client/vercel.json": {
+      "filePath": "client/vercel.json",
+      "contentHash": "29afc6166ec968586a13e65e526754525abfbac1ef73ad5c6b9c75e2c16697f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
     "client/vite.config.ts": {
       "filePath": "client/vite.config.ts",
       "contentHash": "f71aa716296686591332bd60017dfd8b02e5f5830590fde83b74fe3af02bb618",
@@ -2510,12 +2572,12 @@
     },
     "server/.env.example": {
       "filePath": "server/.env.example",
-      "contentHash": "97fbfbc6ba76b530dbbd25096d61fb361ec99d4d308b32fda3509441db316385",
+      "contentHash": "46cb9983538384a438348226dab701294f65487e013d063db50d426883050f5f",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 2,
+      "totalLines": 4,
       "hasStructuralAnalysis": false
     },
     "server/eslint.config.js": {
@@ -2560,7 +2622,7 @@
     },
     "server/src/app.ts": {
       "filePath": "server/src/app.ts",
-      "contentHash": "d9743b3e1b8bb62af2ca70fc5345095397fa25e17eb08cad48c46f770b1cbca5",
+      "contentHash": "3374e75bb28b03386df2c4ed0ebeb6b3e8a3347e971af1484de8db5012cdf82d",
       "functions": [
         {
           "name": "startServer",
