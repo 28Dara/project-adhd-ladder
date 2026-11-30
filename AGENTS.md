@@ -4,7 +4,7 @@
 
 - Follow platform and workspace controls. Within those boundaries, precedence is the owner's latest explicit instruction > `[DECIDIDO]` rules in the [dossier](docs/dossier.md) > [work plan](docs/plan-de-trabajo.md) > `[PROP]` proposals. An `[ABIERTO]` decision requires the owner. Report material contradictions before acting on the affected scope.
 - [Architect Mode](.agents/skills/architect-mode/SKILL.md) leads methodology. This file defines repository conventions, permissions and verification. The dossier governs product and architectural contracts. The plan is the operational backlog and records the state of each objective.
-- Use the official TripleTen checklists for both stages. [07-AUD](docs/07-AUD-cumplimiento-academico.md) links the Stage 1 PDF, cites the Stage 2 checklist at `docs/Etapa_2_checklist.md` and maps academic criterion IDs to the plan. The dossier §§04–05 record release and product acceptance. For UI work, DEC-07 makes the final accepted frontend, its CSS and tokens the visual reference. Preserve the [palette](docs/design/paleta-colores.md), historical mockups in `docs/design/mockups/` and assets. Verify behavior against the current code.
+- Use the official TripleTen checklists for both stages. [07-AUD](docs/07-AUD-cumplimiento-academico.md) links the Stage 1 PDF, cites the Stage 2 checklist at `docs/Etapa_2_checklist.md` and maps academic criterion IDs to the plan. The dossier §§04–05 record release and product acceptance. For UI work, DEC-07 makes the final accepted frontend, its CSS and tokens the visual reference. Preserve the versioned [palette](docs/design/paleta-colores.md) and application assets. Historical mockups in `docs/design/mockups/` are optional local references. Verify behavior against the current code.
 - Start from the local tree and `git status`. Read the affected contracts, modules and consumers before making changes. Local work can be newer than GitHub.
 
 ## Owner decisions and delivery workflow
@@ -25,8 +25,8 @@ Use Architect's routing for planning, direction, review or learning. For an alre
 | `prompter` | Authorized execution briefs with Dev/Creator. [Local skill](.agents/skills/prompter/SKILL.md) |
 | `ub-mode` | Implementation quality, reusable responsibilities, types, root-cause fixes and behavioral checks. [Local skill](.agents/skills/ub-mode/SKILL.md) |
 | `ciber-security` | Proportionate checks when a change affects Auth, authorization, persistence, sensitive data, credentials or external APIs. Full audit on explicit request. [Local skill](.agents/skills/ciber-security/SKILL.md) |
-| `modern-web-guidance` | Read the relevant installed guides for a specific HTML/CSS, browser API, compatibility or accessibility question. [Local guides](.agents/skills/modern-web-guidance/guides/) when installed. |
-| `impeccable` | Consult relevant local references for design, UX or visual review within an authorized UI task. A separate request by skill name is optional. [Local references](.agents/skills/impeccable/reference/) when installed. |
+| `modern-web-guidance` | Use the installed guides for specific HTML/CSS, browser API, compatibility or accessibility questions when available. Optional local directory `.agents/skills/modern-web-guidance/`. |
+| `impeccable` | Use installed references for design, UX or visual review within an authorized UI task when available. Optional local directory `.agents/skills/impeccable/`. |
 | `find-skills` | Consult the available skill catalog when the owner asks to discover capabilities. Installation or connection is a separate action. |
 | `architecture-guardian` | Retained ADHD Ladder reference for targeted comparison and transition review. For MERN, use dossier §03 for current contracts. The retained skill’s SQL, RLS, archived history, client date and optimistic-update guidance is E1 or historical where it differs from G and DEC. [Local reference](.agents/skills/architecture-guardian/SKILL.md) |
 
@@ -40,7 +40,7 @@ Use Architect's routing for planning, direction, review or learning. For an alre
 
 - Start with the [onboarding guide](.ua/ONBOARDING.md). Check the graph's analyzed commit against the local tree, then consult the relevant nodes and consumers. Use `$understand-chat` for focused questions, `$understand-explain` for a file or symbol, and `$understand-diff` for changes that affect shared contracts or multiple consumers. Skip graph consultation for trivial isolated changes.
 - When authorized after an approved commit made by the owner, use `$understand --no-auto-update` to update the graph as needed. Keep `autoUpdate=false` and rebuild only when the official workflow requires it. Understand Anything supports Architect Mode's review with dependency evidence. See [MAP-02](.ua/MAP-02.md#flujo-incremental-y-metodología).
-- On the configured Windows machine, open the dashboard with `.\.ua\launch-dashboard.cmd` on loopback port 5174. The launcher is local. Direct `$understand-dashboard` defaults to port 5173.
+- If the optional local launcher `.\.ua\launch-dashboard.cmd` is installed on Windows, it opens the dashboard on loopback port 5174. Direct `$understand-dashboard`, when installed, defaults to port 5173. The versioned guide and graph are available on a clean clone.
 
 ## Stack and repository conventions
 

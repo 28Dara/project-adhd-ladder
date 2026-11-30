@@ -75,9 +75,9 @@ El lanzador es reutilizable en esta instalación. Su ruta absoluta limita el tra
 - **Almacenamiento local.** Las dependencias ya están ignoradas. La copia raíz de `dist/` y `.ua/tmp/` son candidatos locales si se confirma que carecen de consumidores. Hay siete carpetas vacías bajo `client/src/`: `assets`, `components/Dropdown`, `components/LadderCard`, `components/MotivationalQuote`, `components/TaskModal`, `pages/Activities` y `pages/Learning`. No ocupan entradas de Git. `profile.ts` sigue siendo un candidato sin importadores estáticos en el mapa y su retiro requiere revisión separada.
 - **Contexto de IA.** Las skills de terceros ya quedan fuera del escaneo del grafo. La reducción de contexto proviene de cargar solo la sección pertinente y consultar nodos por ID. El tamaño en disco carece de equivalencia directa con tokens. No se midieron tokens.
 
-**Skills reutilizables.** Impeccable y Modern Web Guidance suman **281 archivos y 4 418 866 bytes** en el árbol. Una instalación global versionada reduce la duplicación entre proyectos. Antes de retirarlas del índice, confirmar la paridad de sus referencias y el acceso de cada colaborador. `AGENTS.md` enlaza guías locales de ambas y `skills-lock.json` fija procedencia y commit de Modern Web Guidance. La ruta global equivalente y la paridad de Impeccable quedan sin verificar. Los cuatro conjuntos propios, las fuentes académicas, las decisiones aprobadas y su metodología deben conservarse.
+**Skills reutilizables.** 07-12A prepara Impeccable y Modern Web Guidance como recursos locales opcionales. Sus guías se consultan cuando estén instaladas y un clon limpio puede prescindir de ellas. `skills-lock.json` conserva la procedencia y el commit de Modern Web Guidance.
 
-**Diff histórico.** `revision-05B.diff` está en el índice desde el commit `37c5360`. Su tamaño es menor frente a diseño y skills. Mantenerlo hasta confirmar que el commit y la documentación preservan la evidencia necesaria. Cualquier retiro futuro es una operación separada del índice.
+**Diff histórico.** `revision-05B.diff`, incorporado en `37c5360`, salió del árbol en `dc4bf3e`. El diff de MAP-03 en `.ua/diff-overlay.json` se conserva como copia local opcional y puede consultarse en `4de780c`.
 
 ## Qué compartir
 
@@ -85,7 +85,7 @@ El lanzador es reutilizable en esta instalación. Su ruta absoluta limita el tra
 | --- | --- |
 | Git | `.ua/knowledge-graph.json`, `.ua/fingerprints.json`, `.ua/meta.json`, `.ua/config.json`, `.ua/.understandignore`, `.ua/ONBOARDING.md` y `.ua/MAP-02.md`. Versionar juntos el grafo, las huellas y los metadatos cuando se publique una nueva base para actualizarla desde otro clon. |
 | Fuentes de ChatGPT, con autorización futura | `.ua/ONBOARDING.md` y `.ua/knowledge-graph.json`. El hash del grafo informa la revisión de referencia. Para aceptar un cambio, aportar la sección pertinente del dossier y del archivo real cuando la tarea lo requiera. |
-| Exclusivamente local | Lanzador, MAP-01 y MAP-01B, caché del escaneo y lecciones opcionales. Las huellas y la configuración sirven al flujo local o del repositorio, y el paquete de solo consulta prescinde de ellas. |
+| Exclusivamente local | Lanzador, MAP-01 y MAP-01B, diff histórico de MAP-03, caché del escaneo y lecciones opcionales. Las huellas y la configuración sirven al flujo local o del repositorio, y el paquete de solo consulta prescinde de ellas. |
 | Temporales o regenerables | Planes intermedios, parches de huellas, entradas y salidas de lotes, `.ua/tmp/` y directorios oficiales de descarte. |
 
 El mínimo de solo visualización es el grafo. Para retomar análisis incremental desde otro clon, usar grafo, huellas y metadatos del mismo commit, además de la política y exclusiones acordadas. El proceso local puede regenerar el escaneo. Con solo el grafo, la skill considera ausente la base incremental y puede iniciar un análisis completo.
@@ -128,6 +128,6 @@ Propuesta documental posterior a la aprobación: una línea de selección en [AG
 
 3. Revisar el índice por rutas y validar el esquema, los enlaces y las reglas de exclusión. El commit puede dejar el grafo anclado al commit de código que describe. Como `.gitignore` estaba inventariado, confirmar su efecto con el reconciliador después del commit y guardar la nueva evidencia que corresponda. Mensaje propuesto `docs(knowledge): version portable architecture map`.
 
-En este corte, los once artefactos iniciales de `.ua/` están fuera del índice. Para una futura migración de skills o del diff ya rastreados, las reglas candidatas son `/.agents/skills/impeccable/`, `/.agents/skills/modern-web-guidance/` y `/revision-05B.diff`. Revisar por separado las referencias, la procedencia y la preservación histórica antes de aprobar un retiro del índice para esas rutas. Añadir reglas de ignore por sí solo carece de efecto sobre esos 282 archivos ya rastreados.
+Las reglas de este bloque documentan el corte original de MAP-02. 07-12A añade exclusiones puntuales para los recursos locales opcionales, incluidas las dos skills reutilizables y `.ua/diff-overlay.json`.
 
 **Límites.** El grafo es estático y resume solo el commit citado. Las migraciones SQL y la seguridad efectiva de Etapa 2 siguen pendientes de verificación autorizada. La revisión de portabilidad y patrones de secretos cubre el contenido actual de los artefactos. El visor, la red y el flujo incremental con cambios reales quedaron fuera de las pruebas de MAP-02. La decisión sobre el commit, la publicación y cualquier traslado queda en revisión de la propietaria.

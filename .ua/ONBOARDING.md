@@ -6,7 +6,7 @@ ADHD Ladder ayuda a organizar actividades, aprendizaje y hábitos mediante peque
 
 ## Mapa y orden de lectura
 
-El [grafo de referencia](knowledge-graph.json) corresponde a `stage-frontend` en `37b3a798bb198dd1dfae87e8a4dc88ebd308da55`. MAP-03.1 lo reconstruyó y validó como referencia de la base de código E1 heredada por stage-fullstack. Para diseñar E2, coteja el código y el dossier. El archivo diff-overlay.json conserva la comparación histórica de MAP-03 desde c0305f7. Para abrir una ruta de código, busca la ruta en el panel **Files**. Para entender el impacto, sigue las importaciones, las llamadas y las conexiones de contexto en ambas direcciones.
+El [grafo de referencia](knowledge-graph.json) corresponde a `stage-frontend` en `37b3a798bb198dd1dfae87e8a4dc88ebd308da55`. MAP-03.1 lo reconstruyó y validó como referencia de la base de código E1 heredada por stage-fullstack. Para diseñar E2, coteja el código y el dossier. La copia local opcional `.ua/diff-overlay.json` conserva la comparación histórica de MAP-03 desde `c0305f7`. También puede consultarse en el commit `4de780c`. Para abrir una ruta de código, busca la ruta en el panel **Files**. Para entender el impacto, sigue las importaciones, las llamadas y las conexiones de contexto en ambas direcciones.
 
 | Paso del tour | Lectura y capa |
 | --- | --- |
@@ -36,7 +36,7 @@ En cambios de rutas, tipos compartidos, fecha o estado, revisa los consumidores 
 
 Usa Node.js 24 y npm. La instalación de dependencias, las plantillas públicas de entorno y las instrucciones de acceso están en el [README](../README.md#inicio-rápido). Desde la raíz, `npm run dev` arranca ambos workspaces, y `npm run dev:client` o `npm run dev:server` arranca cada uno por separado. El frontend usa **5173** y Express **3000** por defecto. Para cambios de código, ejecuta las comprobaciones pertinentes y `npm run build`, `npm run lint`, `npm run format:check` y `git diff --check`.
 
-En el equipo que tiene el lanzador configurado, ejecuta `.\.ua\launch-dashboard.cmd` desde la raíz y abre el enlace local que imprima. Usa **5174** con puerto estricto y token temporal. La invocación directa de `$understand-dashboard` conserva su puerto predeterminado **5173**. Para otro equipo, consulta la [configuración local en MAP-02](MAP-02.md#dashboard-local).
+Si tienes instalado el lanzador local opcional, ejecuta `.\.ua\launch-dashboard.cmd` desde la raíz y abre el enlace local que imprima. Usa **5174** con puerto estricto y token temporal. La invocación directa de `$understand-dashboard` conserva su puerto predeterminado **5173**. Para otro equipo, consulta la [configuración local en MAP-02](MAP-02.md#dashboard-local).
 
 Antes de cambiar código, consulta solo nodos y consumidores relevantes. Para una revisión de impacto, usa `$understand-diff` cuando aporte cobertura adicional. Tras un commit aprobado que haga la propietaria, revisa rama, hash y estado, y ejecuta `$understand --no-auto-update` con la base correspondiente. Mantén `autoUpdate=false`. [Flujo incremental y selección de skills](MAP-02.md)
 

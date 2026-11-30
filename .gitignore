@@ -34,3 +34,10 @@ dist-ssr
 /.ua/launch-dashboard.cmd
 /.ua/MAP-01.md
 /.ua/MAP-01B.md
+/.ua/diff-overlay.json
+
+# Optional local development resources
+/docs/design/mockups/
+/.agents/skills/impeccable/
+/.agents/skills/modern-web-guidance/
+/client/src/images/stairs-only.webp
