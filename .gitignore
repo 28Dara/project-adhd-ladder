@@ -26,18 +26,18 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local Understand Anything state
-/.ua/intermediate/
-/.ua/tmp/
-/.ua/.trash-*/
-/.ua/code-lessons.json
-/.ua/launch-dashboard.cmd
-/.ua/MAP-01.md
-/.ua/MAP-01B.md
-/.ua/diff-overlay.json
+# Internal project records and historical resources
+/.ua/
+/supabase/
+/docs/Architect.md
+/docs/dossier.md
+/docs/plan-de-trabajo.md
+/docs/07-AUD-cumplimiento-academico.md
+/docs/Etapa-1.2-Conectar-una-API-third-party.txt
 
 # Optional local development resources
 /docs/design/mockups/
-/.agents/skills/impeccable/
-/.agents/skills/modern-web-guidance/
+/.agents/skills/
+/skills-lock.json
+/.impeccable/
 /client/src/images/stairs-only.webp
