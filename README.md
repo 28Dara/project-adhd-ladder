@@ -4,8 +4,7 @@ ADHD Ladder es una aplicación web para organizar actividades, practicar habilid
 
 ## Despliegue en producción
 
-- [Abrir ADHD Ladder](https://projectadhdladder-bc96xt33g-daraesra28-2285.vercel.app)
-- Despliegue en Vercel — [**projectadhdladder-bc96xt33g-daraesra28-2285.vercel.app**](https://vercel.com/daraesra28-2285/project_adhd_ladder/7k5oViPtEuPGSnbQGNXgt654nhQQ)
+- [Abrir ADHD Ladder](https://projectadhdladder.vercel.app)
 
 ## Inicio rápido
 
@@ -105,7 +104,7 @@ Para probar Express por separado, ejecuta `npm run dev:server`. Abre `http://127
 - En Etapa 1, el uso de Supabase se limita a Auth para la identidad y la autenticación. Las tareas, completaciones, registros de Health, nombre visible editable, borradores e historial de frases viven en memoria privada de la aplicación. Se reinician al recargar, cerrar sesión o cambiar de cuenta. Es una limitación deliberada de Etapa 1.
 - Las [migraciones SQL históricas](supabase/migrations/) se conservan como antecedentes. El flujo actual de producto usa memoria y Express cumple la función de base de API.
 - En la tutoría del 26 de noviembre de 2026, TripleTen confirmó que el proyecto podía presentarse como frontend y recomendó un backend propio a futuro. La arquitectura y la implementación de Etapa 2 están suspendidas mientras se decide una extensión y se aprueba el alcance técnico.
-- El despliegue está pendiente. Si la entrega final se mantiene en la modalidad frontend, la rúbrica exige una aplicación desplegada que permita recargar sus rutas. [Criterios de Etapa 1](docs/07-AUD-cumplimiento-academico.md).
+- [Criterios de Etapa 1](docs/07-AUD-cumplimiento-academico.md).
 
 ## Metodología de desarrollo y colaboración con IA
 
