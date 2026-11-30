@@ -1,0 +1,5702 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "ADHD Ladder",
+    "description": "Aplicación web de Etapa 1 para organizar actividades, practicar habilidades y registrar hábitos mediante pequeñas metas diarias.",
+    "languages": [
+      "config",
+      "css",
+      "html",
+      "javascript",
+      "json",
+      "markdown",
+      "sql",
+      "txt",
+      "typescript",
+      "unknown"
+    ],
+    "frameworks": [
+      "React",
+      "React Router",
+      "Vite",
+      "Express",
+      "Supabase Auth"
+    ],
+    "analyzedAt": "2026-11-29T06:41:35.567Z",
+    "gitCommitHash": "37b3a798bb198dd1dfae87e8a4dc88ebd308da55"
+  },
+  "nodes": [
+    {
+      "id": "file:client/src/app/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "client/src/app/App.tsx",
+      "summary": "Compone el árbol de rutas públicas y privadas bajo LadderSessionBoundary y mantiene el pie fuera de Routes.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        47
+      ]
+    },
+    {
+      "id": "function:client/src/app/App.tsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "client/src/app/App.tsx",
+      "summary": "Compone el árbol de rutas públicas y privadas bajo LadderSessionBoundary y mantiene el pie fuera de Routes.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        47
+      ]
+    },
+    {
+      "id": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "type": "file",
+      "name": "AuthPage.tsx",
+      "filePath": "client/src/components/AuthPage/AuthPage.tsx",
+      "summary": "Comparte los formularios de ingreso y registro. Valida el nombre visible, el correo y las contraseñas, presenta los errores y gestiona el foco.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        1,
+        333
+      ]
+    },
+    {
+      "id": "function:client/src/components/AuthPage/AuthPage.tsx:PasswordVisibilityButton",
+      "type": "function",
+      "name": "PasswordVisibilityButton",
+      "filePath": "client/src/components/AuthPage/AuthPage.tsx",
+      "summary": "Permite alternar la visibilidad del campo de contraseña con una acción que conserva su nombre accesible.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        31,
+        57
+      ]
+    },
+    {
+      "id": "function:client/src/components/AuthPage/AuthPage.tsx:AuthPage",
+      "type": "function",
+      "name": "AuthPage",
+      "filePath": "client/src/components/AuthPage/AuthPage.tsx",
+      "summary": "Comparte los formularios de ingreso y registro. Valida el nombre visible, el correo y las contraseñas, presenta los errores y gestiona el foco.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        59,
+        333
+      ]
+    },
+    {
+      "id": "file:client/src/components/BrandLogo/BrandLogo.tsx",
+      "type": "file",
+      "name": "BrandLogo.tsx",
+      "filePath": "client/src/components/BrandLogo/BrandLogo.tsx",
+      "summary": "Enlaza a la portada con el logotipo textual y separa las letras decorativas para aplicar sus estilos.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        28
+      ]
+    },
+    {
+      "id": "function:client/src/components/BrandLogo/BrandLogo.tsx:BrandLogo",
+      "type": "function",
+      "name": "BrandLogo",
+      "filePath": "client/src/components/BrandLogo/BrandLogo.tsx",
+      "summary": "Enlaza a la portada con el logotipo textual y separa las letras decorativas para aplicar sus estilos.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "file:client/src/components/Footer/Footer.tsx",
+      "type": "file",
+      "name": "Footer.tsx",
+      "filePath": "client/src/components/Footer/Footer.tsx",
+      "summary": "Muestra la información de autoría y el enlace público a About en todas las rutas.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        11
+      ]
+    },
+    {
+      "id": "function:client/src/components/Footer/Footer.tsx:Footer",
+      "type": "function",
+      "name": "Footer",
+      "filePath": "client/src/components/Footer/Footer.tsx",
+      "summary": "Muestra la información de autoría y el enlace público a About en todas las rutas.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        11
+      ]
+    },
+    {
+      "id": "file:client/src/components/Header/Header.tsx",
+      "type": "file",
+      "name": "Header.tsx",
+      "filePath": "client/src/components/Header/Header.tsx",
+      "summary": "Comparte el encabezado entre rutas públicas y privadas. En la variante privada mantiene el editor de nombre y ordena los controles según 40rem para que Tab siga la disposición de Grid.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        188
+      ]
+    },
+    {
+      "id": "function:client/src/components/Header/Header.tsx:resolveDisplayName",
+      "type": "function",
+      "name": "resolveDisplayName",
+      "filePath": "client/src/components/Header/Header.tsx",
+      "summary": "Resuelve el nombre visible desde los metadatos o el correo y respeta el límite compartido.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        30,
+        40
+      ]
+    },
+    {
+      "id": "function:client/src/components/Header/Header.tsx:Header",
+      "type": "function",
+      "name": "Header",
+      "filePath": "client/src/components/Header/Header.tsx",
+      "summary": "Comparte el encabezado entre rutas públicas y privadas. En la variante privada mantiene el editor de nombre y ordena los controles según 40rem para que Tab siga la disposición de Grid.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        42,
+        188
+      ]
+    },
+    {
+      "id": "file:client/src/config/displayName.ts",
+      "type": "file",
+      "name": "displayName.ts",
+      "filePath": "client/src/config/displayName.ts",
+      "summary": "Centraliza el límite de 15 caracteres del nombre visible usado por el registro y el encabezado.",
+      "tags": [
+        "configuración",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "file:client/src/context/AuthContext.tsx",
+      "type": "file",
+      "name": "AuthContext.tsx",
+      "filePath": "client/src/context/AuthContext.tsx",
+      "summary": "Restaura y publica la sesión de Supabase Auth. Registra usuarios y persiste el nombre inicial como metadato del usuario, y expone el ingreso y el cierre de sesión.",
+      "tags": [
+        "autenticación",
+        "react",
+        "contexto"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        157
+      ]
+    },
+    {
+      "id": "function:client/src/context/AuthContext.tsx:getAuthErrorMessage",
+      "type": "function",
+      "name": "getAuthErrorMessage",
+      "filePath": "client/src/context/AuthContext.tsx",
+      "summary": "Convierte códigos de error de Supabase en mensajes adecuados para los formularios.",
+      "tags": [
+        "autenticación",
+        "react",
+        "contexto"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        35
+      ]
+    },
+    {
+      "id": "function:client/src/context/AuthContext.tsx:AuthProvider",
+      "type": "function",
+      "name": "AuthProvider",
+      "filePath": "client/src/context/AuthContext.tsx",
+      "summary": "Se suscribe a Supabase antes de consultar getSession y prioriza eventos nuevos sobre la restauración tardía.",
+      "tags": [
+        "autenticación",
+        "react",
+        "contexto"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        58,
+        157
+      ]
+    },
+    {
+      "id": "file:client/src/context/authContextValue.ts",
+      "type": "file",
+      "name": "authContextValue.ts",
+      "filePath": "client/src/context/authContextValue.ts",
+      "summary": "Declara el contexto de autenticación y distingue las credenciales de ingreso y registro. SignUpCredentials amplía el contrato con displayName.",
+      "tags": [
+        "autenticación",
+        "react",
+        "contexto"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        29
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useAuth.ts",
+      "type": "file",
+      "name": "useAuth.ts",
+      "filePath": "client/src/hooks/useAuth.ts",
+      "summary": "Lee el proveedor de autenticación con el contrato tipado y avisa cuando el hook se usa fuera de él.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        12
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "function",
+      "name": "useAuth",
+      "filePath": "client/src/hooks/useAuth.ts",
+      "summary": "Lee el proveedor de autenticación con el contrato tipado y avisa cuando el hook se usa fuera de él.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "file:client/src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "client/src/main.tsx",
+      "summary": "Monta la aplicación React con StrictMode, BrowserRouter y AuthProvider, y carga los estilos y las fuentes globales.",
+      "tags": [
+        "entrada",
+        "react",
+        "montaje"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        26
+      ]
+    },
+    {
+      "id": "file:client/src/pages/About/About.tsx",
+      "type": "file",
+      "name": "About.tsx",
+      "filePath": "client/src/pages/About/About.tsx",
+      "summary": "Explica públicamente el propósito de ADHD Ladder y presenta su encabezado fuera del layout privado.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        57
+      ]
+    },
+    {
+      "id": "function:client/src/pages/About/About.tsx:About",
+      "type": "function",
+      "name": "About",
+      "filePath": "client/src/pages/About/About.tsx",
+      "summary": "Explica públicamente el propósito de ADHD Ladder y presenta su encabezado fuera del layout privado.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        6,
+        57
+      ]
+    },
+    {
+      "id": "file:client/src/pages/Landing/Landing.tsx",
+      "type": "file",
+      "name": "Landing.tsx",
+      "filePath": "client/src/pages/Landing/Landing.tsx",
+      "summary": "Presenta el inicio a los visitantes, con accesos a la cuenta y una alternativa si falla la ilustración.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        50
+      ]
+    },
+    {
+      "id": "function:client/src/pages/Landing/Landing.tsx:Landing",
+      "type": "function",
+      "name": "Landing",
+      "filePath": "client/src/pages/Landing/Landing.tsx",
+      "summary": "Presenta el inicio a los visitantes, con accesos a la cuenta y una alternativa si falla la ilustración.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        7,
+        50
+      ]
+    },
+    {
+      "id": "file:client/src/pages/LogIn/LogIn.tsx",
+      "type": "file",
+      "name": "LogIn.tsx",
+      "filePath": "client/src/pages/LogIn/LogIn.tsx",
+      "summary": "Configura AuthPage en modo ingreso.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "function:client/src/pages/LogIn/LogIn.tsx:LogIn",
+      "type": "function",
+      "name": "LogIn",
+      "filePath": "client/src/pages/LogIn/LogIn.tsx",
+      "summary": "Configura AuthPage en modo ingreso.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "file:client/src/pages/SignUp/SignUp.tsx",
+      "type": "file",
+      "name": "SignUp.tsx",
+      "filePath": "client/src/pages/SignUp/SignUp.tsx",
+      "summary": "Configura AuthPage en modo registro.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "function:client/src/pages/SignUp/SignUp.tsx:SignUp",
+      "type": "function",
+      "name": "SignUp",
+      "filePath": "client/src/pages/SignUp/SignUp.tsx",
+      "summary": "Configura AuthPage en modo registro.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": "file:client/src/utils/supabaseClient.ts",
+      "type": "file",
+      "name": "supabaseClient.ts",
+      "filePath": "client/src/utils/supabaseClient.ts",
+      "summary": "Crea y reutiliza el cliente de Supabase a partir de la configuración pública de Vite.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        20
+      ]
+    },
+    {
+      "id": "function:client/src/utils/supabaseClient.ts:getSupabaseClient",
+      "type": "function",
+      "name": "getSupabaseClient",
+      "filePath": "client/src/utils/supabaseClient.ts",
+      "summary": "Crea y reutiliza el cliente de Supabase a partir de la configuración pública de Vite.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        20
+      ]
+    },
+    {
+      "id": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "type": "file",
+      "name": "LadderArtwork.tsx",
+      "filePath": "client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "summary": "Presenta la ilustración decorativa compartida de las escaleras con dimensiones explícitas.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        23
+      ]
+    },
+    {
+      "id": "function:client/src/components/LadderArtwork/LadderArtwork.tsx:LadderArtwork",
+      "type": "function",
+      "name": "LadderArtwork",
+      "filePath": "client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "summary": "Presenta la ilustración decorativa compartida de las escaleras con dimensiones explícitas.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        5,
+        23
+      ]
+    },
+    {
+      "id": "file:client/src/config/healthPreview.ts",
+      "type": "file",
+      "name": "healthPreview.ts",
+      "filePath": "client/src/config/healthPreview.ts",
+      "summary": "Define los objetivos, textos y colores usados para presentar los niveles de Health.",
+      "tags": [
+        "configuración",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        16
+      ]
+    },
+    {
+      "id": "file:client/src/config/lifePreview.ts",
+      "type": "file",
+      "name": "lifePreview.ts",
+      "filePath": "client/src/config/lifePreview.ts",
+      "summary": "Define los destinos de navegación que aparecen en el tablero Life.",
+      "tags": [
+        "configuración",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useHealth.ts",
+      "type": "file",
+      "name": "useHealth.ts",
+      "filePath": "client/src/hooks/useHealth.ts",
+      "summary": "Agrupa los checks de LadderSession por fecha y deriva el nivel y la elegibilidad para la racha.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        22
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useHealth.ts:useHealth",
+      "type": "function",
+      "name": "useHealth",
+      "filePath": "client/src/hooks/useHealth.ts",
+      "summary": "Agrupa los checks de LadderSession por fecha y deriva el nivel y la elegibilidad para la racha.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        22
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useLadderSession.ts",
+      "type": "file",
+      "name": "useLadderSession.ts",
+      "filePath": "client/src/hooks/useLadderSession.ts",
+      "summary": "Define el contrato LadderSession y lee mediante useOutletContext el valor publicado por PrivateLayout para las vistas privadas.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        26
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "function",
+      "name": "useLadderSession",
+      "filePath": "client/src/hooks/useLadderSession.ts",
+      "summary": "Define el contrato LadderSession y lee mediante useOutletContext el valor publicado por PrivateLayout para las vistas privadas.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        24,
+        26
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useLocalDateKey.ts",
+      "type": "file",
+      "name": "useLocalDateKey.ts",
+      "filePath": "client/src/hooks/useLocalDateKey.ts",
+      "summary": "Mantiene la fecha local sincronizada por temporizador de medianoche, foco, visibilidad y cambios iniciados por el usuario.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        37
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useLocalDateKey.ts:useLocalDateKey",
+      "type": "function",
+      "name": "useLocalDateKey",
+      "filePath": "client/src/hooks/useLocalDateKey.ts",
+      "summary": "Mantiene la fecha local sincronizada por temporizador de medianoche, foco, visibilidad y cambios iniciados por el usuario.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        37
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useRegistrationDate.ts",
+      "type": "file",
+      "name": "useRegistrationDate.ts",
+      "filePath": "client/src/hooks/useRegistrationDate.ts",
+      "summary": "Formatea la fecha de registro de Auth y usa la fecha inicial de la sesión cuando no hay una válida.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        31
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "type": "function",
+      "name": "useRegistrationDate",
+      "filePath": "client/src/hooks/useRegistrationDate.ts",
+      "summary": "Formatea la fecha de registro de Auth y usa la fecha inicial de la sesión cuando no hay una válida.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        31
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useTasks.ts",
+      "type": "file",
+      "name": "useTasks.ts",
+      "filePath": "client/src/hooks/useTasks.ts",
+      "summary": "Expone desde LadderSession las tareas en memoria, las completaciones y sus mutaciones.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        13
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useTasks.ts:useTasks",
+      "type": "function",
+      "name": "useTasks",
+      "filePath": "client/src/hooks/useTasks.ts",
+      "summary": "Expone desde LadderSession las tareas en memoria, las completaciones y sus mutaciones.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        3,
+        13
+      ]
+    },
+    {
+      "id": "file:client/src/pages/Health/Health.tsx",
+      "type": "file",
+      "name": "Health.tsx",
+      "filePath": "client/src/pages/Health/Health.tsx",
+      "summary": "Muestra las metas, la leyenda y el nivel de Health y delega las marcas al estado compartido.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        117
+      ]
+    },
+    {
+      "id": "function:client/src/pages/Health/Health.tsx:Health",
+      "type": "function",
+      "name": "Health",
+      "filePath": "client/src/pages/Health/Health.tsx",
+      "summary": "Muestra las metas, la leyenda y el nivel de Health y delega las marcas al estado compartido.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        8,
+        117
+      ]
+    },
+    {
+      "id": "file:client/src/pages/Life/Life.tsx",
+      "type": "file",
+      "name": "Life.tsx",
+      "filePath": "client/src/pages/Life/Life.tsx",
+      "summary": "Agrega los pasos, la antigüedad, la racha y Health, y permite revelar una frase de DummyJSON.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        166
+      ]
+    },
+    {
+      "id": "function:client/src/pages/Life/Life.tsx:Life",
+      "type": "function",
+      "name": "Life",
+      "filePath": "client/src/pages/Life/Life.tsx",
+      "summary": "Agrega los pasos, la antigüedad, la racha y Health, y permite revelar una frase de DummyJSON.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        13,
+        166
+      ]
+    },
+    {
+      "id": "file:client/src/types/health.ts",
+      "type": "file",
+      "name": "health.ts",
+      "filePath": "client/src/types/health.ts",
+      "summary": "Define los tipos de objetivos y registros diarios de Health.",
+      "tags": [
+        "tipos",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": "file:client/src/utils/dates.ts",
+      "type": "file",
+      "name": "dates.ts",
+      "filePath": "client/src/utils/dates.ts",
+      "summary": "Obtiene y desplaza fechas locales y calcula los días transcurridos de la escalera.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        17
+      ]
+    },
+    {
+      "id": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "function",
+      "name": "getLocalDateKey",
+      "filePath": "client/src/utils/dates.ts",
+      "summary": "Convierte una fecha a la clave del día de calendario local.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": "function:client/src/utils/dates.ts:getPreviousLocalDateKey",
+      "type": "function",
+      "name": "getPreviousLocalDateKey",
+      "filePath": "client/src/utils/dates.ts",
+      "summary": "Calcula la fecha local de uno o más días anteriores.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        7,
+        10
+      ]
+    },
+    {
+      "id": "function:client/src/utils/dates.ts:getDaysInLadder",
+      "type": "function",
+      "name": "getDaysInLadder",
+      "filePath": "client/src/utils/dates.ts",
+      "summary": "Calcula la antigüedad de la cuenta en días de calendario.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "file:client/src/utils/health.ts",
+      "type": "file",
+      "name": "health.ts",
+      "filePath": "client/src/utils/health.ts",
+      "summary": "Calcula el nivel de Health y su contribución a la elegibilidad de la racha a partir de registros diarios.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "function:client/src/utils/health.ts:getHealthLevel",
+      "type": "function",
+      "name": "getHealthLevel",
+      "filePath": "client/src/utils/health.ts",
+      "summary": "Deriva el nivel de Health a partir de los checks diarios e incluye el decaimiento de días sin registro.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        8,
+        21
+      ]
+    },
+    {
+      "id": "function:client/src/utils/health.ts:isHealthStreakEligible",
+      "type": "function",
+      "name": "isHealthStreakEligible",
+      "filePath": "client/src/utils/health.ts",
+      "summary": "Indica si el nivel de Health permite mantener la racha.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        23,
+        25
+      ]
+    },
+    {
+      "id": "file:client/src/utils/progress.ts",
+      "type": "file",
+      "name": "progress.ts",
+      "filePath": "client/src/utils/progress.ts",
+      "summary": "Resume las completaciones válidas por escalera y calcula la racha según actividad y nivel de Health.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        66
+      ]
+    },
+    {
+      "id": "function:client/src/utils/progress.ts:getLadderProgress",
+      "type": "function",
+      "name": "getLadderProgress",
+      "filePath": "client/src/utils/progress.ts",
+      "summary": "Cuenta pasos de hoy e históricos de Activities y Learning y deriva los totales de Life.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        20,
+        37
+      ]
+    },
+    {
+      "id": "function:client/src/utils/progress.ts:getStreakDays",
+      "type": "function",
+      "name": "getStreakDays",
+      "filePath": "client/src/utils/progress.ts",
+      "summary": "Recorre días cerrados para sumar los días con pasos y cortar la racha según Health y pausas consecutivas.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        39,
+        66
+      ]
+    },
+    {
+      "id": "file:client/src/app/AuthRoutes.tsx",
+      "type": "file",
+      "name": "AuthRoutes.tsx",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Monta AccountLadderSession por ID de la cuenta activa desde LadderSessionBoundary, que abarca About y las rutas privadas. Separa el guard y el contexto de navegación del Outlet de datos privados.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        1,
+        255
+      ]
+    },
+    {
+      "id": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "type": "function",
+      "name": "AuthSessionBoundary",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Muestra el estado de restauración o el error recuperable. Una vez lista la sesión, reenvía intacto LadderRouteContext a su Outlet.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        17,
+        39
+      ]
+    },
+    {
+      "id": "function:client/src/app/AuthRoutes.tsx:GuestRoute",
+      "type": "function",
+      "name": "GuestRoute",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Redirige cuentas autenticadas a Life y permite a los visitantes acceder a las rutas de ingreso o registro.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        41,
+        44
+      ]
+    },
+    {
+      "id": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "type": "function",
+      "name": "LadderSessionBoundary",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Lee la identidad de Auth, controla el cierre y monta AccountLadderSession con la clave user.id cuando hay una cuenta. Comparte la frontera con About, por lo que visitar esa página conserva la sesión.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        62,
+        103
+      ]
+    },
+    {
+      "id": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "type": "function",
+      "name": "ProtectedRoute",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Consume LadderRouteContext. Decide si muestra Landing, espera un cierre, redirige o monta PrivateLayout según la cuenta y el estado de salida.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        105,
+        123
+      ]
+    },
+    {
+      "id": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "type": "function",
+      "name": "AccountLadderSession",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Posee tareas, completaciones, borradores, fechas, Health, frases y nombre en memoria. Publica la cuenta en el Outlet de rutas y reinicia el estado al perder la sesión, cambiar de ID o recargar.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        125,
+        217
+      ]
+    },
+    {
+      "id": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "type": "function",
+      "name": "PrivateLayout",
+      "filePath": "client/src/app/AuthRoutes.tsx",
+      "summary": "Renderiza Header, LadderSelector y los controles de salida para la cuenta que recibe del guard. Publica LadderSession en el Outlet de las páginas privadas.",
+      "tags": [
+        "rutas",
+        "navegación",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        219,
+        255
+      ]
+    },
+    {
+      "id": "file:client/src/components/LadderSelector/LadderSelector.tsx",
+      "type": "file",
+      "name": "LadderSelector.tsx",
+      "filePath": "client/src/components/LadderSelector/LadderSelector.tsx",
+      "summary": "Presenta la escalera activa en un details con soporte de teclado. Proporciona Activities Ladder como data-size-label para calcular el ancho móvil y cierra el menú tras navegar o pulsar fuera.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        74
+      ]
+    },
+    {
+      "id": "function:client/src/components/LadderSelector/LadderSelector.tsx:LadderSelector",
+      "type": "function",
+      "name": "LadderSelector",
+      "filePath": "client/src/components/LadderSelector/LadderSelector.tsx",
+      "summary": "Presenta la escalera activa en un details con soporte de teclado. Proporciona Activities Ladder como data-size-label para calcular el ancho móvil y cierra el menú tras navegar o pulsar fuera.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        12,
+        74
+      ]
+    },
+    {
+      "id": "file:client/src/components/RoutePanel/RoutePanel.tsx",
+      "type": "file",
+      "name": "RoutePanel.tsx",
+      "filePath": "client/src/components/RoutePanel/RoutePanel.tsx",
+      "summary": "Muestra estados de carga, cierre pendiente y errores de ruta con título semántico y un anuncio de estado.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        25
+      ]
+    },
+    {
+      "id": "function:client/src/components/RoutePanel/RoutePanel.tsx:RoutePanel",
+      "type": "function",
+      "name": "RoutePanel",
+      "filePath": "client/src/components/RoutePanel/RoutePanel.tsx",
+      "summary": "Muestra estados de carga, cierre pendiente y errores de ruta con título semántico y un anuncio de estado.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        25
+      ]
+    },
+    {
+      "id": "file:client/src/config/exampleTasks.ts",
+      "type": "file",
+      "name": "exampleTasks.ts",
+      "filePath": "client/src/config/exampleTasks.ts",
+      "summary": "Construye las tareas iniciales asociadas a una cuenta cuando se monta su sesión de escaleras.",
+      "tags": [
+        "configuración",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        26
+      ]
+    },
+    {
+      "id": "function:client/src/config/exampleTasks.ts:createExampleTaskData",
+      "type": "function",
+      "name": "createExampleTaskData",
+      "filePath": "client/src/config/exampleTasks.ts",
+      "summary": "Crea el conjunto inicial de tareas para el identificador de la cuenta con la fecha del montaje.",
+      "tags": [
+        "configuración",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        26
+      ]
+    },
+    {
+      "id": "file:client/src/types/task.ts",
+      "type": "file",
+      "name": "task.ts",
+      "filePath": "client/src/types/task.ts",
+      "summary": "Tipa las tareas, sus escaleras y las completaciones diarias que se guardan en memoria.",
+      "tags": [
+        "tipos",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        22
+      ]
+    },
+    {
+      "id": "file:client/src/utils/taskCompletions.ts",
+      "type": "file",
+      "name": "taskCompletions.ts",
+      "filePath": "client/src/utils/taskCompletions.ts",
+      "summary": "Busca y modifica las completaciones diarias a partir de la identidad de una tarea.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        53
+      ]
+    },
+    {
+      "id": "function:client/src/utils/taskCompletions.ts:isTaskCompleted",
+      "type": "function",
+      "name": "isTaskCompleted",
+      "filePath": "client/src/utils/taskCompletions.ts",
+      "summary": "Consulta si existe una completación para esa tarea y ese día.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        11,
+        19
+      ]
+    },
+    {
+      "id": "function:client/src/utils/taskCompletions.ts:createTaskCompletion",
+      "type": "function",
+      "name": "createTaskCompletion",
+      "filePath": "client/src/utils/taskCompletions.ts",
+      "summary": "Crea el registro diario con las claves de la cuenta y la tarea.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        21,
+        32
+      ]
+    },
+    {
+      "id": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "type": "function",
+      "name": "updateTaskCompletion",
+      "filePath": "client/src/utils/taskCompletions.ts",
+      "summary": "Añade o retira la completación diaria sin duplicar marcas.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        34,
+        53
+      ]
+    },
+    {
+      "id": "file:client/src/utils/tasks.ts",
+      "type": "file",
+      "name": "tasks.ts",
+      "filePath": "client/src/utils/tasks.ts",
+      "summary": "Normaliza títulos y aplica las reglas para añadir, renombrar y archivar tareas activas.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        89
+      ]
+    },
+    {
+      "id": "function:client/src/utils/tasks.ts:getActiveTasks",
+      "type": "function",
+      "name": "getActiveTasks",
+      "filePath": "client/src/utils/tasks.ts",
+      "summary": "Filtra las tareas que siguen activas dentro de una escalera.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "function:client/src/utils/tasks.ts:findActiveTask",
+      "type": "function",
+      "name": "findActiveTask",
+      "filePath": "client/src/utils/tasks.ts",
+      "summary": "Localiza una tarea activa por cuenta e identificador antes de modificarla.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        16,
+        27
+      ]
+    },
+    {
+      "id": "function:client/src/utils/tasks.ts:addTask",
+      "type": "function",
+      "name": "addTask",
+      "filePath": "client/src/utils/tasks.ts",
+      "summary": "Agrega una tarea si cumple las reglas aplicables de datos y límite de la escalera.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        29,
+        40
+      ]
+    },
+    {
+      "id": "function:client/src/utils/tasks.ts:renameTaskTitle",
+      "type": "function",
+      "name": "renameTaskTitle",
+      "filePath": "client/src/utils/tasks.ts",
+      "summary": "Renombra la tarea activa y retira la completación de hoy cuando cambia el título.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        42,
+        62
+      ]
+    },
+    {
+      "id": "function:client/src/utils/tasks.ts:archiveTask",
+      "type": "function",
+      "name": "archiveTask",
+      "filePath": "client/src/utils/tasks.ts",
+      "summary": "Archiva una tarea y retira la completación del día, respetando la permanencia de una tarjeta activa.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        64,
+        89
+      ]
+    },
+    {
+      "id": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "type": "file",
+      "name": "EditBubble.tsx",
+      "filePath": "client/src/components/LadderPopup/EditBubble.tsx",
+      "summary": "Comparte el formulario emergente de texto y aplica el máximo opcional y la validación antes de confirmar.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        80
+      ]
+    },
+    {
+      "id": "function:client/src/components/LadderPopup/EditBubble.tsx:EditBubble",
+      "type": "function",
+      "name": "EditBubble",
+      "filePath": "client/src/components/LadderPopup/EditBubble.tsx",
+      "summary": "Comparte el formulario emergente de texto y aplica el máximo opcional y la validación antes de confirmar.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        14,
+        80
+      ]
+    },
+    {
+      "id": "file:client/src/components/LadderPopup/LadderPopup.tsx",
+      "type": "file",
+      "name": "LadderPopup.tsx",
+      "filePath": "client/src/components/LadderPopup/LadderPopup.tsx",
+      "summary": "Posiciona el contenido junto al disparador o centrado en móvil y gestiona el foco y el cierre.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        113
+      ]
+    },
+    {
+      "id": "function:client/src/components/LadderPopup/LadderPopup.tsx:LadderPopup",
+      "type": "function",
+      "name": "LadderPopup",
+      "filePath": "client/src/components/LadderPopup/LadderPopup.tsx",
+      "summary": "Posiciona el contenido junto al disparador o centrado en móvil y gestiona el foco y el cierre.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        11,
+        113
+      ]
+    },
+    {
+      "id": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "type": "file",
+      "name": "LadderTooltip.tsx",
+      "filePath": "client/src/components/LadderPopup/LadderTooltip.tsx",
+      "summary": "Presenta información breve junto al control que la activa.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        50
+      ]
+    },
+    {
+      "id": "function:client/src/components/LadderPopup/LadderTooltip.tsx:LadderTooltip",
+      "type": "function",
+      "name": "LadderTooltip",
+      "filePath": "client/src/components/LadderPopup/LadderTooltip.tsx",
+      "summary": "Presenta información breve junto al control que la activa.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        50
+      ]
+    },
+    {
+      "id": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "type": "file",
+      "name": "TaskCard.tsx",
+      "filePath": "client/src/components/TaskCard/TaskCard.tsx",
+      "summary": "Presenta una tarea y coordina la selección, el menú, la edición y el retiro mediante callbacks de LadderPage.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        193
+      ]
+    },
+    {
+      "id": "function:client/src/components/TaskCard/TaskCard.tsx:TaskCard",
+      "type": "function",
+      "name": "TaskCard",
+      "filePath": "client/src/components/TaskCard/TaskCard.tsx",
+      "summary": "Presenta una tarea y coordina la selección, el menú, la edición y el retiro mediante callbacks de LadderPage.",
+      "tags": [
+        "componente",
+        "interfaz",
+        "react"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        24,
+        193
+      ]
+    },
+    {
+      "id": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "type": "file",
+      "name": "LadderPage.tsx",
+      "filePath": "client/src/pages/LadderPage/LadderPage.tsx",
+      "summary": "Comparte las vistas de Activities y Learning. Deriva contadores de tareas y mantiene local el popup mientras guarda los borradores en LadderSession.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        1,
+        222
+      ]
+    },
+    {
+      "id": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "type": "function",
+      "name": "LadderPage",
+      "filePath": "client/src/pages/LadderPage/LadderPage.tsx",
+      "summary": "Comparte las vistas de Activities y Learning. Deriva contadores de tareas y mantiene local el popup mientras guarda los borradores en LadderSession.",
+      "tags": [
+        "vista",
+        "navegación",
+        "react"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        22,
+        222
+      ]
+    },
+    {
+      "id": "file:client/src/config/constants.ts",
+      "type": "file",
+      "name": "constants.ts",
+      "filePath": "client/src/config/constants.ts",
+      "summary": "Define los límites de tareas activas y de solicitudes y retención de frases.",
+      "tags": [
+        "configuración",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "file:client/src/hooks/useDailyQuote.ts",
+      "type": "file",
+      "name": "useDailyQuote.ts",
+      "filePath": "client/src/hooks/useDailyQuote.ts",
+      "summary": "Revela y conserva frases por fecha en la sesión de escaleras. Deduplica, cancela solicitudes al desmontar o cambiar de fecha y descarta respuestas obsoletas.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        1,
+        133
+      ]
+    },
+    {
+      "id": "function:client/src/hooks/useDailyQuote.ts:useDailyQuote",
+      "type": "function",
+      "name": "useDailyQuote",
+      "filePath": "client/src/hooks/useDailyQuote.ts",
+      "summary": "Revela y conserva frases por fecha en la sesión de escaleras. Deduplica, cancela solicitudes al desmontar o cambiar de fecha y descarta respuestas obsoletas.",
+      "tags": [
+        "hook",
+        "react",
+        "estado"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        19,
+        133
+      ]
+    },
+    {
+      "id": "file:client/src/types/quote.ts",
+      "type": "file",
+      "name": "quote.ts",
+      "filePath": "client/src/types/quote.ts",
+      "summary": "Define el formato de frase y los estados de revelación que consume Life.",
+      "tags": [
+        "tipos",
+        "contrato",
+        "typescript"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        10
+      ]
+    },
+    {
+      "id": "file:client/src/utils/quotesApi.ts",
+      "type": "file",
+      "name": "quotesApi.ts",
+      "filePath": "client/src/utils/quotesApi.ts",
+      "summary": "Pide una frase a DummyJSON con Fetch y valida la respuesta antes de convertirla en Quote.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        37
+      ]
+    },
+    {
+      "id": "function:client/src/utils/quotesApi.ts:fetchRandomQuote",
+      "type": "function",
+      "name": "fetchRandomQuote",
+      "filePath": "client/src/utils/quotesApi.ts",
+      "summary": "Pide una frase a DummyJSON con Fetch y valida la respuesta antes de convertirla en Quote.",
+      "tags": [
+        "utilidad",
+        "typescript",
+        "dominio"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        3,
+        37
+      ]
+    },
+    {
+      "id": "file:server/src/app.ts",
+      "type": "file",
+      "name": "app.ts",
+      "filePath": "server/src/app.ts",
+      "summary": "Monta el enrutador y el middleware de errores bajo /api con un límite para JSON. Carga el entorno local y abre el servidor en el puerto y host configurados.",
+      "tags": [
+        "express",
+        "configuración",
+        "api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/src/app.ts:startServer",
+      "type": "function",
+      "name": "startServer",
+      "filePath": "server/src/app.ts",
+      "summary": "Carga el entorno cuando el archivo existe, valida PORT y abre el socket de Express con HOST o la dirección local predeterminada.",
+      "tags": [
+        "typescript",
+        "express",
+        "función"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        12,
+        42
+      ]
+    },
+    {
+      "id": "file:server/src/middleware/error-handler.ts",
+      "type": "file",
+      "name": "error-handler.ts",
+      "filePath": "server/src/middleware/error-handler.ts",
+      "summary": "Traduce errores de cliente y del parser JSON a respuestas coherentes. Delega si ya se enviaron cabeceras y utiliza un error 500 genérico para fallos inesperados.",
+      "tags": [
+        "express",
+        "middleware",
+        "errores"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:server/src/middleware/error-handler.ts:getClientError",
+      "type": "function",
+      "name": "getClientError",
+      "filePath": "server/src/middleware/error-handler.ts",
+      "summary": "Reconoce errores HTTP de cliente y clasifica fallos del parser JSON como solicitudes inválidas, grandes o con codificación incompatible.",
+      "tags": [
+        "typescript",
+        "express",
+        "función"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        4,
+        23
+      ]
+    },
+    {
+      "id": "function:server/src/middleware/error-handler.ts:errorHandler",
+      "type": "function",
+      "name": "errorHandler",
+      "filePath": "server/src/middleware/error-handler.ts",
+      "summary": "Responde con el estado y mensaje permitidos o con un error interno genérico. Delega al siguiente middleware si las cabeceras ya salieron.",
+      "tags": [
+        "typescript",
+        "express",
+        "función"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        25,
+        44
+      ]
+    },
+    {
+      "id": "file:server/src/routes/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "server/src/routes/index.ts",
+      "summary": "Define la ruta de comprobación del servidor y deriva las rutas de API desconocidas al middleware mediante HttpError.",
+      "tags": [
+        "express",
+        "rutas",
+        "salud"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "endpoint:server/src/routes/index.ts:GET /api/healthz",
+      "type": "endpoint",
+      "name": "GET /api/healthz",
+      "filePath": "server/src/routes/index.ts",
+      "summary": "Devuelve un objeto JSON con el estado ok como comprobación del servidor.",
+      "tags": [
+        "express",
+        "endpoint",
+        "salud"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "file:server/src/utils/errors.ts",
+      "type": "file",
+      "name": "errors.ts",
+      "filePath": "server/src/utils/errors.ts",
+      "summary": "Define un error HTTP que transporta el código de estado junto con el mensaje para el middleware de API.",
+      "tags": [
+        "express",
+        "clases",
+        "errores"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:server/src/utils/errors.ts:HttpError",
+      "type": "class",
+      "name": "HttpError",
+      "filePath": "server/src/utils/errors.ts",
+      "summary": "Clase de Error que conserva un código de estado HTTP para el tratamiento por el middleware.",
+      "tags": [
+        "typescript",
+        "express",
+        "errores"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        1,
+        8
+      ]
+    },
+    {
+      "id": "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+      "type": "schema",
+      "name": "20261123000000_create_user_tables.sql",
+      "filePath": "supabase/migrations/20261123000000_create_user_tables.sql",
+      "summary": "Crea las tablas históricas de perfiles, tareas, completaciones y Health con claves de cuenta y de fecha. Habilita RLS y retira los privilegios iniciales.",
+      "tags": [
+        "sql",
+        "migración",
+        "rls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.profiles",
+      "type": "table",
+      "name": "public.profiles",
+      "filePath": "supabase/migrations/20261123000000_create_user_tables.sql",
+      "summary": "Guarda el identificador y el nombre del perfil conectado a auth.users. Una migración posterior agrega la zona de referencia.",
+      "tags": [
+        "sql",
+        "tabla",
+        "rls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.tasks",
+      "type": "table",
+      "name": "public.tasks",
+      "filePath": "supabase/migrations/20261123000000_create_user_tables.sql",
+      "summary": "Guarda la escalera, el título y la fecha de retiro de una tarea por cuenta. La clave compuesta mantiene la relación con su propietario.",
+      "tags": [
+        "sql",
+        "tabla",
+        "rls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.task_completions",
+      "type": "table",
+      "name": "public.task_completions",
+      "filePath": "supabase/migrations/20261123000000_create_user_tables.sql",
+      "summary": "Conserva una sola completación por tarea y fecha mediante una clave única y una referencia compuesta que respeta el propietario.",
+      "tags": [
+        "sql",
+        "tabla",
+        "rls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.health_checks",
+      "type": "table",
+      "name": "public.health_checks",
+      "filePath": "supabase/migrations/20261123000000_create_user_tables.sql",
+      "summary": "Conserva los tres indicadores diarios de Health con una fila única por cuenta y fecha.",
+      "tags": [
+        "sql",
+        "tabla",
+        "rls"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+      "type": "schema",
+      "name": "20261123000100_add_user_table_policies.sql",
+      "filePath": "supabase/migrations/20261123000100_add_user_table_policies.sql",
+      "summary": "Añade las políticas históricas que filtran por la identidad de la cuenta y concede solo las operaciones y columnas necesarias para perfiles, tareas, completaciones y Health.",
+      "tags": [
+        "sql",
+        "migración",
+        "permisos"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "type": "schema",
+      "name": "20261124000000_enforce_task_and_completion_integrity.sql",
+      "filePath": "supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "summary": "Documenta los mutadores SQL históricos, el bloqueo por cuenta, la validación de fecha local y los límites de las tareas. Reduce escrituras directas y revoca ejecución pública de los wrappers.",
+      "tags": [
+        "sql",
+        "migración",
+        "integridad"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:AGENTS.md",
+      "type": "document",
+      "name": "AGENTS.md",
+      "filePath": "AGENTS.md",
+      "summary": "Establece la autoridad del dossier y el plan, la autorización de cambios, las convenciones, y la verificación de cada entrega. Registra el uso local de Understand Anything y el flujo incremental.",
+      "tags": [
+        "documentación",
+        "gobernanza",
+        "verificación"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Describe ADHD Ladder, su frontend publicado, los pasos de instalación, las variables públicas y de servidor, y la guía técnica para evaluar la Etapa 1.",
+      "tags": [
+        "documentación",
+        "instalación",
+        "despliegue"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Declara los workspaces npm y coordina los scripts de desarrollo, compilación, lint y formato de cliente y servidor. Define la versión esperada de Node.js.",
+      "tags": [
+        "npm",
+        "workspaces",
+        "compilación"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:client/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "client/.env.example",
+      "summary": "Enumera las dos variables públicas de Vite para identificar el proyecto Supabase y su clave publicable.",
+      "tags": [
+        "vite",
+        "supabase",
+        "configuración"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "client/index.html",
+      "summary": "Documento de entrada de Vite que establece metadatos y el viewport. El nodo root recibe React desde src/main.tsx.",
+      "tags": [
+        "html",
+        "vite",
+        "entrada"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:client/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "client/package.json",
+      "summary": "Define el paquete frontend con React, React Router, Supabase y Vite. Expone los scripts de desarrollo, compilación y verificación.",
+      "tags": [
+        "npm",
+        "vite",
+        "frontend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:client/tsconfig.app.json",
+      "type": "config",
+      "name": "tsconfig.app.json",
+      "filePath": "client/tsconfig.app.json",
+      "summary": "Configura TypeScript para el código React del navegador, con JSX y resolución compatible con el empaquetador.",
+      "tags": [
+        "typescript",
+        "frontend",
+        "compilación"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:client/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "client/tsconfig.json",
+      "summary": "Agrupa las referencias de TypeScript a la aplicación y las herramientas ejecutadas en Node.js.",
+      "tags": [
+        "typescript",
+        "referencias",
+        "configuración"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:client/tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "client/tsconfig.node.json",
+      "summary": "Configura TypeScript para la configuración de Vite que se ejecuta en Node.js.",
+      "tags": [
+        "typescript",
+        "vite",
+        "configuración"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:client/vercel.json",
+      "type": "config",
+      "name": "vercel.json",
+      "filePath": "client/vercel.json",
+      "summary": "Configura la reescritura de rutas de Vercel hacia index.html para que React Router resuelva accesos directos a la SPA.",
+      "tags": [
+        "vercel",
+        "despliegue",
+        "rutas"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/styles/global.css",
+      "type": "file",
+      "name": "global.css",
+      "filePath": "client/src/styles/global.css",
+      "lineRange": [
+        1,
+        29
+      ],
+      "summary": "Importa los tokens, normaliza el tamaño de caja y configura el fondo, la tipografía base y el foco visible de enlaces.",
+      "tags": [
+        "css",
+        "estilos-globales",
+        "accesibilidad"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/styles/ladder-cards.css",
+      "type": "file",
+      "name": "ladder-cards.css",
+      "filePath": "client/src/styles/ladder-cards.css",
+      "lineRange": [
+        1,
+        220
+      ],
+      "summary": "Unifica las tarjetas y la estructura adaptable de Life, Health, Learning y Activities, incluyendo contadores, retorno y tonos del indicador de salud.",
+      "tags": [
+        "css",
+        "componentes",
+        "diseño-adaptable"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:client/src/styles/variables.css",
+      "type": "file",
+      "name": "variables.css",
+      "filePath": "client/src/styles/variables.css",
+      "lineRange": [
+        1,
+        32
+      ],
+      "summary": "Declara los colores de la interfaz y las variables compartidas de tipografía, incluyendo los tonos semánticos del estado de Health.",
+      "tags": [
+        "css",
+        "tokens",
+        "tipografía"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/07-AUD-cumplimiento-academico.md",
+      "type": "document",
+      "name": "07-AUD-cumplimiento-academico.md",
+      "filePath": "docs/07-AUD-cumplimiento-academico.md",
+      "lineRange": [
+        1,
+        144
+      ],
+      "summary": "Cruza las rúbricas académicas de ambas etapas con evidencia de entrega y decisiones del proyecto, incluido el inventario de Supabase.",
+      "tags": [
+        "rúbrica",
+        "entrega",
+        "autenticación"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/Architect.md",
+      "type": "document",
+      "name": "Architect.md",
+      "filePath": "docs/Architect.md",
+      "lineRange": [
+        1,
+        211
+      ],
+      "summary": "Describe los modos de colaboración, las decisiones reservadas a la propietaria y la organización de la evaluación técnica.",
+      "tags": [
+        "metodología",
+        "colaboración",
+        "documentación"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/Etapa-1.2-Conectar-una-API-third-party.txt",
+      "type": "document",
+      "name": "Etapa-1.2-Conectar-una-API-third-party.txt",
+      "filePath": "docs/Etapa-1.2-Conectar-una-API-third-party.txt",
+      "lineRange": [
+        1,
+        54
+      ],
+      "summary": "Recoge las instrucciones de Etapa 1 sobre la integración de una API externa y la evidencia para su evaluación.",
+      "tags": [
+        "rúbrica",
+        "entrega",
+        "api-externa"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/Etapa_2_checklist.md",
+      "type": "document",
+      "name": "Etapa_2_checklist.md",
+      "filePath": "docs/Etapa_2_checklist.md",
+      "lineRange": [
+        1,
+        68
+      ],
+      "summary": "Contiene la lista académica para revisar la aplicación full stack, con criterios de rechazo, desempeño y recomendaciones.",
+      "tags": [
+        "rúbrica",
+        "etapa-2",
+        "entrega"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/dossier.md",
+      "type": "document",
+      "name": "dossier.md",
+      "filePath": "docs/dossier.md",
+      "lineRange": [
+        1,
+        435
+      ],
+      "summary": "Fija los contratos funcionales de ADHD Ladder, el modelo de progreso y las decisiones de arquitectura y aceptación por etapa.",
+      "tags": [
+        "contratos",
+        "arquitectura",
+        "producto"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:docs/plan-de-trabajo.md",
+      "type": "document",
+      "name": "plan-de-trabajo.md",
+      "filePath": "docs/plan-de-trabajo.md",
+      "lineRange": [
+        1,
+        362
+      ],
+      "summary": "Organiza dependencias, estados, criterios de aceptación y orden propuesto para los objetivos del proyecto.",
+      "tags": [
+        "planificación",
+        "aceptación",
+        "producto"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:server/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "server/.env.example",
+      "lineRange": [
+        1,
+        3
+      ],
+      "summary": "Muestra las variables PORT y HOST que el arranque de Express reconoce para configurar cómo escucha el proceso.",
+      "tags": [
+        "configuración",
+        "express",
+        "entorno"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:server/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "server/package.json",
+      "lineRange": [
+        1,
+        30
+      ],
+      "summary": "Define el workspace de servidor, su dependencia de Express y los scripts de desarrollo, compilación, arranque y verificación.",
+      "tags": [
+        "configuración",
+        "express",
+        "npm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:server/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "server/tsconfig.json",
+      "lineRange": [
+        1,
+        15
+      ],
+      "summary": "Compila TypeScript del servidor desde src a dist con NodeNext, modo estricto y bloqueo de emisión con errores.",
+      "tags": [
+        "configuración",
+        "typescript",
+        "compilación"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:.gitignore",
+      "type": "file",
+      "name": ".gitignore",
+      "filePath": ".gitignore",
+      "lineRange": [
+        1,
+        36
+      ],
+      "summary": "Excluye dependencias, builds, variables locales y artefactos recreables del mapa. Mantiene rastreables las plantillas de entorno.",
+      "tags": [
+        "git",
+        "configuración",
+        "inventario"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/.prettierignore",
+      "type": "file",
+      "name": ".prettierignore",
+      "filePath": "client/.prettierignore",
+      "lineRange": [
+        1,
+        6
+      ],
+      "summary": "Indica a Prettier qué documentación, salidas y archivos de proveedores se deben excluir del formato.",
+      "tags": [
+        "prettier",
+        "formato",
+        "configuración"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/.prettierrc",
+      "type": "file",
+      "name": ".prettierrc",
+      "filePath": "client/.prettierrc",
+      "lineRange": [
+        1,
+        5
+      ],
+      "summary": "Define el estilo de formato del cliente con comillas simples, sin punto y coma y ancho objetivo de 80 caracteres.",
+      "tags": [
+        "prettier",
+        "formato",
+        "configuración"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/eslint.config.js",
+      "type": "file",
+      "name": "eslint.config.js",
+      "filePath": "client/eslint.config.js",
+      "lineRange": [
+        1,
+        22
+      ],
+      "summary": "Aplica reglas recomendadas de JavaScript, TypeScript, React Hooks y React Refresh al código del cliente con entorno de navegador.",
+      "tags": [
+        "eslint",
+        "calidad",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/app/AuthRoutes.css",
+      "type": "file",
+      "name": "AuthRoutes.css",
+      "filePath": "client/src/app/AuthRoutes.css",
+      "lineRange": [
+        1,
+        28
+      ],
+      "summary": "Estiliza el contenedor privado y los estados de interacción y error del cierre de sesión.",
+      "tags": [
+        "css",
+        "rutas",
+        "sesión"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/components/AuthPage/AuthPage.css",
+      "type": "file",
+      "name": "AuthPage.css",
+      "filePath": "client/src/components/AuthPage/AuthPage.css",
+      "lineRange": [
+        1,
+        311
+      ],
+      "summary": "Distribuye los formularios de cuenta y la decoración de escaleras con reglas adaptables y estados de los campos.",
+      "tags": [
+        "css",
+        "formularios",
+        "autenticación"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:client/src/components/BrandLogo/BrandLogo.css",
+      "type": "file",
+      "name": "BrandLogo.css",
+      "filePath": "client/src/components/BrandLogo/BrandLogo.css",
+      "lineRange": [
+        1,
+        63
+      ],
+      "summary": "Da estilo a la marca enlazada, incluidos sus acentos decorativos, escalado por viewport y estado al pasar el puntero.",
+      "tags": [
+        "css",
+        "marca",
+        "diseño-adaptable"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/components/Footer/Footer.css",
+      "type": "file",
+      "name": "Footer.css",
+      "filePath": "client/src/components/Footer/Footer.css",
+      "lineRange": [
+        1,
+        30
+      ],
+      "summary": "Define la distribución y estados del pie y su enlace público.",
+      "tags": [
+        "css",
+        "pie-de-página",
+        "navegación"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/components/Header/Header.css",
+      "type": "file",
+      "name": "Header.css",
+      "filePath": "client/src/components/Header/Header.css",
+      "lineRange": [
+        1,
+        204
+      ],
+      "summary": "Distribuye el encabezado privado con Grid y dos filas debajo de 40rem. En pantallas más anchas centra el selector con independencia del tamaño del nombre.",
+      "tags": [
+        "css",
+        "grid",
+        "diseño-adaptable"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/components/LadderArtwork/LadderArtwork.css",
+      "type": "file",
+      "name": "LadderArtwork.css",
+      "filePath": "client/src/components/LadderArtwork/LadderArtwork.css",
+      "lineRange": [
+        1,
+        31
+      ],
+      "summary": "Dimensiona y adapta la ilustración de escaleras en las páginas que la incluyen.",
+      "tags": [
+        "css",
+        "ilustración",
+        "diseño-adaptable"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/components/LadderPopup/LadderPopup.css",
+      "type": "file",
+      "name": "LadderPopup.css",
+      "filePath": "client/src/components/LadderPopup/LadderPopup.css",
+      "lineRange": [
+        1,
+        142
+      ],
+      "summary": "Define la burbuja, el apuntador, el contenido desplazable, los controles y los tooltips que acompañan las acciones de escalera.",
+      "tags": [
+        "css",
+        "popup",
+        "accesibilidad"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/components/LadderSelector/LadderSelector.css",
+      "type": "file",
+      "name": "LadderSelector.css",
+      "filePath": "client/src/components/LadderSelector/LadderSelector.css",
+      "lineRange": [
+        1,
+        99
+      ],
+      "summary": "Estiliza el selector y su desplegable. En el encabezado privado móvil, el ancho intrínseco se calcula a partir de la etiqueta más larga definida en data-size-label.",
+      "tags": [
+        "css",
+        "navegación",
+        "diseño-adaptable"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/components/RoutePanel/RoutePanel.css",
+      "type": "file",
+      "name": "RoutePanel.css",
+      "filePath": "client/src/components/RoutePanel/RoutePanel.css",
+      "lineRange": [
+        1,
+        49
+      ],
+      "summary": "Estiliza el panel de estado de rutas y el botón de reintento, incluidos sus efectos de foco.",
+      "tags": [
+        "css",
+        "rutas",
+        "accesibilidad"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/components/TaskCard/TaskCard.css",
+      "type": "file",
+      "name": "TaskCard.css",
+      "filePath": "client/src/components/TaskCard/TaskCard.css",
+      "lineRange": [
+        1,
+        69
+      ],
+      "summary": "Distribuye el control de tareas y da estilo al título, al menú y a la confirmación de retiro.",
+      "tags": [
+        "css",
+        "tareas",
+        "interacción"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/pages/About/About.css",
+      "type": "file",
+      "name": "About.css",
+      "filePath": "client/src/pages/About/About.css",
+      "lineRange": [
+        1,
+        61
+      ],
+      "summary": "Presenta la explicación pública del producto y sus áreas, con tipografía adaptable y foco en el enlace de retorno.",
+      "tags": [
+        "css",
+        "contenido",
+        "navegación"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/src/pages/Health/Health.css",
+      "type": "file",
+      "name": "Health.css",
+      "filePath": "client/src/pages/Health/Health.css",
+      "lineRange": [
+        1,
+        227
+      ],
+      "summary": "Distribuye el indicador, las metas de Health y su leyenda, con variaciones adaptables y soporte de colores forzados.",
+      "tags": [
+        "css",
+        "salud",
+        "accesibilidad"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:client/src/pages/LadderPage/LadderPage.css",
+      "type": "file",
+      "name": "LadderPage.css",
+      "filePath": "client/src/pages/LadderPage/LadderPage.css",
+      "lineRange": [
+        1,
+        110
+      ],
+      "summary": "Organiza las tarjetas de tareas, los resúmenes, el control para agregar y el enlace de retorno en Activities y Learning.",
+      "tags": [
+        "css",
+        "tareas",
+        "diseño-adaptable"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/pages/Landing/Landing.css",
+      "type": "file",
+      "name": "Landing.css",
+      "filePath": "client/src/pages/Landing/Landing.css",
+      "lineRange": [
+        1,
+        282
+      ],
+      "summary": "Distribuye la ilustración, las llamadas a la acción y su alternativa visual para distintos tamaños de pantalla.",
+      "tags": [
+        "css",
+        "inicio",
+        "diseño-adaptable"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:client/src/pages/Life/Life.css",
+      "type": "file",
+      "name": "Life.css",
+      "filePath": "client/src/pages/Life/Life.css",
+      "lineRange": [
+        1,
+        203
+      ],
+      "summary": "Distribuye los contadores, enlaces a escaleras, señal de Health y panel de frases de la página Life.",
+      "tags": [
+        "css",
+        "progreso",
+        "diseño-adaptable"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:client/src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "client/src/vite-env.d.ts",
+      "lineRange": [
+        1,
+        4
+      ],
+      "summary": "Tipa las variables públicas opcionales que permiten configurar Supabase Auth desde Vite.",
+      "tags": [
+        "typescript",
+        "configuración",
+        "autenticación"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:client/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "client/vite.config.ts",
+      "lineRange": [
+        1,
+        25
+      ],
+      "summary": "Activa el plugin de React y conecta las rutas de API con Express mediante un proxy de Vite durante el desarrollo.",
+      "tags": [
+        "vite",
+        "desarrollo",
+        "proxy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/design/paleta-colores.md",
+      "type": "document",
+      "name": "paleta-colores.md",
+      "filePath": "docs/design/paleta-colores.md",
+      "lineRange": [
+        1,
+        113
+      ],
+      "summary": "Documenta la paleta de marca, superficie y estado y su relación con la tipografía y las variables CSS.",
+      "tags": [
+        "diseño",
+        "tokens",
+        "documentación"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:server/eslint.config.js",
+      "type": "file",
+      "name": "eslint.config.js",
+      "filePath": "server/eslint.config.js",
+      "lineRange": [
+        1,
+        11
+      ],
+      "summary": "Establece las reglas recomendadas de ESLint y TypeScript para los archivos del servidor y excluye el build.",
+      "tags": [
+        "eslint",
+        "configuración",
+        "calidad"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:supabase/tests/07-01-task-integrity.md",
+      "type": "document",
+      "name": "07-01-task-integrity.md",
+      "filePath": "supabase/tests/07-01-task-integrity.md",
+      "lineRange": [
+        1,
+        144
+      ],
+      "summary": "Describe los casos y precondiciones pendientes para verificar la integridad de tareas y completaciones de las migraciones SQL históricas.",
+      "tags": [
+        "sql",
+        "pruebas",
+        "integridad"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/app/AuthRoutes.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/components/Footer/Footer.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/About/About.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/Health/Health.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/Landing/Landing.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/Life/Life.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/LogIn/LogIn.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "file:client/src/pages/SignUp/SignUp.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "function:client/src/app/App.tsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/app/App.tsx",
+      "target": "function:client/src/app/App.tsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/App.tsx:App",
+      "target": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Envuelve About y las rutas privadas en la misma frontera de cuenta."
+    },
+    {
+      "source": "function:client/src/app/App.tsx:App",
+      "target": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Aplica la restauración de sesión a la rama interior."
+    },
+    {
+      "source": "function:client/src/app/App.tsx:App",
+      "target": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Protege Home y las rutas de las escaleras."
+    },
+    {
+      "source": "function:client/src/app/App.tsx:App",
+      "target": "function:client/src/app/AuthRoutes.tsx:GuestRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Restringe ingreso y registro a visitantes."
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "file:client/src/components/AuthPage/AuthPage.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "file:client/src/components/Header/Header.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "file:client/src/config/displayName.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "file:client/src/hooks/useAuth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "function:client/src/components/AuthPage/AuthPage.tsx:PasswordVisibilityButton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "function:client/src/components/AuthPage/AuthPage.tsx:AuthPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "target": "function:client/src/components/AuthPage/AuthPage.tsx:AuthPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/AuthPage/AuthPage.tsx:AuthPage",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/BrandLogo/BrandLogo.tsx",
+      "target": "file:client/src/components/BrandLogo/BrandLogo.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/BrandLogo/BrandLogo.tsx",
+      "target": "file:client/src/hooks/useAuth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/BrandLogo/BrandLogo.tsx",
+      "target": "function:client/src/components/BrandLogo/BrandLogo.tsx:BrandLogo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/BrandLogo/BrandLogo.tsx",
+      "target": "function:client/src/components/BrandLogo/BrandLogo.tsx:BrandLogo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/BrandLogo/BrandLogo.tsx:BrandLogo",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/Footer/Footer.tsx",
+      "target": "file:client/src/components/Footer/Footer.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Footer/Footer.tsx",
+      "target": "function:client/src/components/Footer/Footer.tsx:Footer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/Footer/Footer.tsx",
+      "target": "function:client/src/components/Footer/Footer.tsx:Footer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "file:client/src/components/BrandLogo/BrandLogo.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "file:client/src/components/Header/Header.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "file:client/src/config/displayName.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "file:client/src/hooks/useAuth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "function:client/src/components/Header/Header.tsx:resolveDisplayName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "function:client/src/components/Header/Header.tsx:Header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/Header/Header.tsx",
+      "target": "function:client/src/components/Header/Header.tsx:Header",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/Header/Header.tsx:Header",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/Header/Header.tsx:Header",
+      "target": "function:client/src/components/Header/Header.tsx:resolveDisplayName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/Header/Header.tsx:Header",
+      "target": "function:client/src/components/LadderPopup/EditBubble.tsx:EditBubble",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Usa el editor compartido con límite para el nombre."
+    },
+    {
+      "source": "function:client/src/components/Header/Header.tsx:Header",
+      "target": "function:client/src/components/BrandLogo/BrandLogo.tsx:BrandLogo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Renderiza la marca compartida."
+    },
+    {
+      "source": "file:client/src/context/AuthContext.tsx",
+      "target": "file:client/src/context/authContextValue.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/context/AuthContext.tsx",
+      "target": "file:client/src/utils/supabaseClient.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/context/AuthContext.tsx",
+      "target": "function:client/src/context/AuthContext.tsx:getAuthErrorMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/context/AuthContext.tsx",
+      "target": "function:client/src/context/AuthContext.tsx:AuthProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/context/AuthContext.tsx",
+      "target": "function:client/src/context/AuthContext.tsx:AuthProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/hooks/useAuth.ts",
+      "target": "file:client/src/context/authContextValue.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useAuth.ts",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useAuth.ts",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/main.tsx",
+      "target": "file:client/src/app/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/main.tsx",
+      "target": "file:client/src/context/AuthContext.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/main.tsx",
+      "target": "file:client/src/styles/global.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/About/About.tsx",
+      "target": "file:client/src/components/Header/Header.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/About/About.tsx",
+      "target": "file:client/src/hooks/useAuth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/About/About.tsx",
+      "target": "file:client/src/pages/About/About.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/About/About.tsx",
+      "target": "function:client/src/pages/About/About.tsx:About",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/About/About.tsx",
+      "target": "function:client/src/pages/About/About.tsx:About",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/About/About.tsx:About",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/About/About.tsx:About",
+      "target": "function:client/src/components/Header/Header.tsx:Header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Monta el encabezado público fuera de PrivateLayout."
+    },
+    {
+      "source": "file:client/src/pages/Landing/Landing.tsx",
+      "target": "file:client/src/components/Header/Header.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Landing/Landing.tsx",
+      "target": "file:client/src/pages/Landing/Landing.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Landing/Landing.tsx",
+      "target": "function:client/src/pages/Landing/Landing.tsx:Landing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/Landing/Landing.tsx",
+      "target": "function:client/src/pages/Landing/Landing.tsx:Landing",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Landing/Landing.tsx:Landing",
+      "target": "function:client/src/components/Header/Header.tsx:Header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Monta el encabezado público como parte de Landing."
+    },
+    {
+      "source": "file:client/src/pages/LogIn/LogIn.tsx",
+      "target": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LogIn/LogIn.tsx",
+      "target": "function:client/src/pages/LogIn/LogIn.tsx:LogIn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/LogIn/LogIn.tsx",
+      "target": "function:client/src/pages/LogIn/LogIn.tsx:LogIn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LogIn/LogIn.tsx:LogIn",
+      "target": "function:client/src/components/AuthPage/AuthPage.tsx:AuthPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Comparte la vista de autenticación en modo ingreso."
+    },
+    {
+      "source": "file:client/src/pages/SignUp/SignUp.tsx",
+      "target": "file:client/src/components/AuthPage/AuthPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/SignUp/SignUp.tsx",
+      "target": "function:client/src/pages/SignUp/SignUp.tsx:SignUp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/SignUp/SignUp.tsx",
+      "target": "function:client/src/pages/SignUp/SignUp.tsx:SignUp",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/SignUp/SignUp.tsx:SignUp",
+      "target": "function:client/src/components/AuthPage/AuthPage.tsx:AuthPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Comparte la vista de autenticación en modo registro."
+    },
+    {
+      "source": "file:client/src/utils/supabaseClient.ts",
+      "target": "function:client/src/utils/supabaseClient.ts:getSupabaseClient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/supabaseClient.ts",
+      "target": "function:client/src/utils/supabaseClient.ts:getSupabaseClient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "target": "file:client/src/components/LadderArtwork/LadderArtwork.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "target": "function:client/src/components/LadderArtwork/LadderArtwork.tsx:LadderArtwork",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "target": "function:client/src/components/LadderArtwork/LadderArtwork.tsx:LadderArtwork",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/config/healthPreview.ts",
+      "target": "file:client/src/types/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useHealth.ts",
+      "target": "file:client/src/config/healthPreview.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useHealth.ts",
+      "target": "file:client/src/hooks/useLadderSession.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useHealth.ts",
+      "target": "file:client/src/hooks/useRegistrationDate.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useHealth.ts",
+      "target": "file:client/src/utils/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useHealth.ts",
+      "target": "function:client/src/hooks/useHealth.ts:useHealth",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useHealth.ts",
+      "target": "function:client/src/hooks/useHealth.ts:useHealth",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useHealth.ts:useHealth",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useHealth.ts:useHealth",
+      "target": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useHealth.ts:useHealth",
+      "target": "function:client/src/utils/health.ts:getHealthLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useHealth.ts:useHealth",
+      "target": "function:client/src/utils/health.ts:isHealthStreakEligible",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/hooks/useLadderSession.ts",
+      "target": "file:client/src/types/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useLadderSession.ts",
+      "target": "file:client/src/types/quote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useLadderSession.ts",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useLadderSession.ts",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useLadderSession.ts",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "target": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Lee el contexto LadderSession publicado en el Outlet de las páginas privadas."
+    },
+    {
+      "source": "file:client/src/hooks/useLocalDateKey.ts",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useLocalDateKey.ts",
+      "target": "function:client/src/hooks/useLocalDateKey.ts:useLocalDateKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useLocalDateKey.ts",
+      "target": "function:client/src/hooks/useLocalDateKey.ts:useLocalDateKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useLocalDateKey.ts:useLocalDateKey",
+      "target": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/hooks/useRegistrationDate.ts",
+      "target": "file:client/src/hooks/useAuth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useRegistrationDate.ts",
+      "target": "file:client/src/hooks/useLadderSession.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useRegistrationDate.ts",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useRegistrationDate.ts",
+      "target": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useRegistrationDate.ts",
+      "target": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "target": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/hooks/useTasks.ts",
+      "target": "file:client/src/hooks/useLadderSession.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useTasks.ts",
+      "target": "function:client/src/hooks/useTasks.ts:useTasks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useTasks.ts",
+      "target": "function:client/src/hooks/useTasks.ts:useTasks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/hooks/useTasks.ts:useTasks",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "file:client/src/config/healthPreview.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "file:client/src/hooks/useHealth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "file:client/src/pages/Health/Health.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "file:client/src/styles/ladder-cards.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "function:client/src/pages/Health/Health.tsx:Health",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/Health/Health.tsx",
+      "target": "function:client/src/pages/Health/Health.tsx:Health",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Health/Health.tsx:Health",
+      "target": "function:client/src/hooks/useHealth.ts:useHealth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/config/lifePreview.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/hooks/useHealth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/hooks/useLadderSession.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/hooks/useTasks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/pages/Life/Life.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/styles/ladder-cards.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "file:client/src/utils/progress.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "function:client/src/pages/Life/Life.tsx:Life",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/Life/Life.tsx",
+      "target": "function:client/src/pages/Life/Life.tsx:Life",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Life/Life.tsx:Life",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Life/Life.tsx:Life",
+      "target": "function:client/src/hooks/useHealth.ts:useHealth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Life/Life.tsx:Life",
+      "target": "function:client/src/hooks/useTasks.ts:useTasks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Life/Life.tsx:Life",
+      "target": "function:client/src/utils/progress.ts:getLadderProgress",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Life/Life.tsx:Life",
+      "target": "function:client/src/utils/dates.ts:getDaysInLadder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/Life/Life.tsx:Life",
+      "target": "function:client/src/utils/progress.ts:getStreakDays",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/dates.ts",
+      "target": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/dates.ts",
+      "target": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/dates.ts",
+      "target": "function:client/src/utils/dates.ts:getPreviousLocalDateKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/dates.ts",
+      "target": "function:client/src/utils/dates.ts:getPreviousLocalDateKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/dates.ts",
+      "target": "function:client/src/utils/dates.ts:getDaysInLadder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/dates.ts",
+      "target": "function:client/src/utils/dates.ts:getDaysInLadder",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/dates.ts:getPreviousLocalDateKey",
+      "target": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/health.ts",
+      "target": "file:client/src/types/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/health.ts",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/health.ts",
+      "target": "function:client/src/utils/health.ts:getHealthLevel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/health.ts",
+      "target": "function:client/src/utils/health.ts:getHealthLevel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/health.ts",
+      "target": "function:client/src/utils/health.ts:isHealthStreakEligible",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/health.ts",
+      "target": "function:client/src/utils/health.ts:isHealthStreakEligible",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/health.ts:getHealthLevel",
+      "target": "function:client/src/utils/dates.ts:getPreviousLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "file:client/src/types/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "file:client/src/utils/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "function:client/src/utils/progress.ts:getLadderProgress",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "function:client/src/utils/progress.ts:getLadderProgress",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "function:client/src/utils/progress.ts:getStreakDays",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/progress.ts",
+      "target": "function:client/src/utils/progress.ts:getStreakDays",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/progress.ts:getStreakDays",
+      "target": "function:client/src/utils/dates.ts:getPreviousLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/progress.ts:getStreakDays",
+      "target": "function:client/src/utils/health.ts:isHealthStreakEligible",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/progress.ts:getStreakDays",
+      "target": "function:client/src/utils/health.ts:getHealthLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/app/AuthRoutes.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/components/Header/Header.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/components/LadderSelector/LadderSelector.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/components/RoutePanel/RoutePanel.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/config/exampleTasks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/hooks/useAuth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/hooks/useDailyQuote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/hooks/useLadderSession.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/hooks/useLocalDateKey.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/types/health.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/utils/taskCompletions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "file:client/src/utils/tasks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:GuestRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:GuestRoute",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/app/AuthRoutes.tsx",
+      "target": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:GuestRoute",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "target": "function:client/src/hooks/useAuth.ts:useAuth",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/hooks/useLocalDateKey.ts:useLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/config/exampleTasks.ts:createExampleTaskData",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/hooks/useDailyQuote.ts:useDailyQuote",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/utils/tasks.ts:addTask",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/utils/tasks.ts:renameTaskTitle",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/utils/tasks.ts:archiveTask",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "target": "function:client/src/utils/taskCompletions.ts:isTaskCompleted",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "target": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Monta un propietario aislado con key=userId."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "target": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Presenta el layout de escaleras solo cuando el contexto incluye cuenta."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "target": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Consume la cuenta del contexto de rutas."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "target": "function:client/src/app/AuthRoutes.tsx:LadderSessionBoundary",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Reenvía el contexto de la ruta padre tras restaurar la sesión."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:ProtectedRoute",
+      "target": "function:client/src/app/AuthRoutes.tsx:AuthSessionBoundary",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Lee el contexto que el Outlet anterior reenvía."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "target": "function:client/src/components/Header/Header.tsx:Header",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Monta la variante privada con nombre, editor y cierre de sesión."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "target": "function:client/src/components/LadderSelector/LadderSelector.tsx:LadderSelector",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Pasa el selector de escaleras al encabezado."
+    },
+    {
+      "source": "function:client/src/app/AuthRoutes.tsx:PrivateLayout",
+      "target": "function:client/src/app/AuthRoutes.tsx:AccountLadderSession",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Recibe la cuenta construida por el propietario del estado, a través de ProtectedRoute."
+    },
+    {
+      "source": "file:client/src/components/LadderSelector/LadderSelector.tsx",
+      "target": "file:client/src/components/LadderSelector/LadderSelector.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/LadderSelector/LadderSelector.tsx",
+      "target": "function:client/src/components/LadderSelector/LadderSelector.tsx:LadderSelector",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/LadderSelector/LadderSelector.tsx",
+      "target": "function:client/src/components/LadderSelector/LadderSelector.tsx:LadderSelector",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/RoutePanel/RoutePanel.tsx",
+      "target": "file:client/src/components/RoutePanel/RoutePanel.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/RoutePanel/RoutePanel.tsx",
+      "target": "function:client/src/components/RoutePanel/RoutePanel.tsx:RoutePanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/RoutePanel/RoutePanel.tsx",
+      "target": "function:client/src/components/RoutePanel/RoutePanel.tsx:RoutePanel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/config/exampleTasks.ts",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/config/exampleTasks.ts",
+      "target": "function:client/src/config/exampleTasks.ts:createExampleTaskData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/config/exampleTasks.ts",
+      "target": "function:client/src/config/exampleTasks.ts:createExampleTaskData",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "function:client/src/utils/taskCompletions.ts:isTaskCompleted",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "function:client/src/utils/taskCompletions.ts:isTaskCompleted",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "function:client/src/utils/taskCompletions.ts:createTaskCompletion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "function:client/src/utils/taskCompletions.ts:createTaskCompletion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/taskCompletions.ts",
+      "target": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "target": "function:client/src/utils/taskCompletions.ts:isTaskCompleted",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "target": "function:client/src/utils/taskCompletions.ts:createTaskCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "file:client/src/config/constants.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "file:client/src/utils/taskCompletions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:getActiveTasks",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:getActiveTasks",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:findActiveTask",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:addTask",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:addTask",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:renameTaskTitle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:renameTaskTitle",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:archiveTask",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/tasks.ts",
+      "target": "function:client/src/utils/tasks.ts:archiveTask",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:addTask",
+      "target": "function:client/src/utils/tasks.ts:getActiveTasks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:renameTaskTitle",
+      "target": "function:client/src/utils/tasks.ts:findActiveTask",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:renameTaskTitle",
+      "target": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:archiveTask",
+      "target": "function:client/src/utils/tasks.ts:findActiveTask",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:archiveTask",
+      "target": "function:client/src/utils/tasks.ts:getActiveTasks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:archiveTask",
+      "target": "function:client/src/utils/taskCompletions.ts:updateTaskCompletion",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/utils/tasks.ts:archiveTask",
+      "target": "function:client/src/utils/dates.ts:getLocalDateKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderPopup.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "target": "function:client/src/components/LadderPopup/EditBubble.tsx:EditBubble",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "target": "function:client/src/components/LadderPopup/EditBubble.tsx:EditBubble",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/LadderPopup/EditBubble.tsx:EditBubble",
+      "target": "function:client/src/components/LadderPopup/LadderPopup.tsx:LadderPopup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Reutiliza el posicionamiento y la gestión de foco del popup."
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/LadderPopup.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderPopup.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/LadderPopup.tsx",
+      "target": "function:client/src/components/LadderPopup/LadderPopup.tsx:LadderPopup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/LadderPopup.tsx",
+      "target": "function:client/src/components/LadderPopup/LadderPopup.tsx:LadderPopup",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderPopup.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "target": "function:client/src/components/LadderPopup/LadderTooltip.tsx:LadderTooltip",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "target": "function:client/src/components/LadderPopup/LadderTooltip.tsx:LadderTooltip",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderPopup.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "file:client/src/components/TaskCard/TaskCard.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "file:client/src/styles/ladder-cards.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "function:client/src/components/TaskCard/TaskCard.tsx:TaskCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "target": "function:client/src/components/TaskCard/TaskCard.tsx:TaskCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/components/TaskCard/TaskCard.tsx:TaskCard",
+      "target": "function:client/src/components/LadderPopup/EditBubble.tsx:EditBubble",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Utiliza el formulario emergente al renombrar."
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/components/LadderPopup/EditBubble.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/components/TaskCard/TaskCard.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/config/constants.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/hooks/useLadderSession.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/hooks/useRegistrationDate.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/hooks/useTasks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/pages/LadderPage/LadderPage.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/styles/ladder-cards.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/types/task.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/utils/progress.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/utils/taskCompletions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "file:client/src/utils/tasks.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/pages/LadderPage/LadderPage.tsx",
+      "target": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/hooks/useTasks.ts:useTasks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/hooks/useLadderSession.ts:useLadderSession",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/hooks/useRegistrationDate.ts:useRegistrationDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/utils/dates.ts:getDaysInLadder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/utils/progress.ts:getLadderProgress",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/utils/tasks.ts:getActiveTasks",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/utils/taskCompletions.ts:isTaskCompleted",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/utils/tasks.ts:archiveTask",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:client/src/pages/LadderPage/LadderPage.tsx:LadderPage",
+      "target": "function:client/src/components/TaskCard/TaskCard.tsx:TaskCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1,
+      "description": "Presenta una tarjeta por tarea activa con callbacks."
+    },
+    {
+      "source": "file:client/src/hooks/useDailyQuote.ts",
+      "target": "file:client/src/config/constants.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useDailyQuote.ts",
+      "target": "file:client/src/types/quote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useDailyQuote.ts",
+      "target": "file:client/src/utils/dates.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useDailyQuote.ts",
+      "target": "file:client/src/utils/quotesApi.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/hooks/useDailyQuote.ts",
+      "target": "function:client/src/hooks/useDailyQuote.ts:useDailyQuote",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/hooks/useDailyQuote.ts",
+      "target": "function:client/src/hooks/useDailyQuote.ts:useDailyQuote",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:client/src/utils/quotesApi.ts",
+      "target": "file:client/src/types/quote.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:client/src/utils/quotesApi.ts",
+      "target": "function:client/src/utils/quotesApi.ts:fetchRandomQuote",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:client/src/utils/quotesApi.ts",
+      "target": "function:client/src/utils/quotesApi.ts:fetchRandomQuote",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:server/src/app.ts",
+      "target": "file:server/src/middleware/error-handler.ts",
+      "type": "imports",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/app.ts",
+      "target": "file:server/src/routes/index.ts",
+      "type": "imports",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/app.ts",
+      "target": "function:server/src/app.ts:startServer",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/middleware/error-handler.ts",
+      "target": "file:server/src/utils/errors.ts",
+      "type": "imports",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/middleware/error-handler.ts",
+      "target": "function:server/src/middleware/error-handler.ts:getClientError",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/middleware/error-handler.ts",
+      "target": "function:server/src/middleware/error-handler.ts:errorHandler",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/middleware/error-handler.ts",
+      "target": "function:server/src/middleware/error-handler.ts:errorHandler",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/routes/index.ts",
+      "target": "file:server/src/utils/errors.ts",
+      "type": "imports",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/routes/index.ts",
+      "target": "endpoint:server/src/routes/index.ts:GET /api/healthz",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/utils/errors.ts",
+      "target": "class:server/src/utils/errors.ts:HttpError",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/utils/errors.ts",
+      "target": "class:server/src/utils/errors.ts:HttpError",
+      "type": "exports",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "function:server/src/middleware/error-handler.ts:errorHandler",
+      "target": "function:server/src/middleware/error-handler.ts:getClientError",
+      "type": "calls",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "function:server/src/middleware/error-handler.ts:getClientError",
+      "target": "class:server/src/utils/errors.ts:HttpError",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/routes/index.ts",
+      "target": "class:server/src/utils/errors.ts:HttpError",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "file:server/src/app.ts",
+      "target": "function:server/src/middleware/error-handler.ts:errorHandler",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.profiles",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.profiles",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.profiles",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.tasks",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.tasks",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.tasks",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.task_completions",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.task_completions",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.task_completions",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.health_checks",
+      "type": "contains",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.health_checks",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "target": "table:supabase/migrations/20261123000000_create_user_tables.sql:public.health_checks",
+      "type": "migrates",
+      "weight": 0.7,
+      "direction": "forward"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:README.md",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/dossier.md",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:AGENTS.md",
+      "target": "document:docs/plan-de-trabajo.md",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:client/index.html",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:client/src/main.tsx",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:client/vercel.json",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:server/src/app.ts",
+      "type": "documents",
+      "weight": 0.5,
+      "direction": "forward"
+    },
+    {
+      "source": "config:package.json",
+      "target": "config:client/package.json",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:package.json",
+      "target": "config:server/package.json",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/.env.example",
+      "target": "file:client/src/utils/supabaseClient.ts",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "file:client/index.html",
+      "target": "file:client/src/main.tsx",
+      "type": "depends_on",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/package.json",
+      "target": "file:client/vite.config.ts",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/package.json",
+      "target": "file:client/src/main.tsx",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/tsconfig.app.json",
+      "target": "file:client/src/main.tsx",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/tsconfig.json",
+      "target": "config:client/tsconfig.app.json",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/tsconfig.json",
+      "target": "config:client/tsconfig.node.json",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/tsconfig.node.json",
+      "target": "file:client/vite.config.ts",
+      "type": "configures",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "config:client/vercel.json",
+      "target": "file:client/index.html",
+      "type": "routes",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "file:client/src/styles/global.css",
+      "target": "file:client/src/styles/variables.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "description": "Importa las variables compartidas."
+    },
+    {
+      "source": "file:client/src/styles/ladder-cards.css",
+      "target": "file:client/src/styles/variables.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Usa la paleta y la tipografía compartidas."
+    },
+    {
+      "source": "document:docs/07-AUD-cumplimiento-academico.md",
+      "target": "document:docs/plan-de-trabajo.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Vincula evidencia y criterios académicos con los objetivos."
+    },
+    {
+      "source": "document:docs/07-AUD-cumplimiento-academico.md",
+      "target": "document:docs/Etapa_2_checklist.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Cruza los criterios de evaluación de Etapa 2."
+    },
+    {
+      "source": "document:docs/dossier.md",
+      "target": "file:client/src/app/AuthRoutes.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Establece la navegación y comportamiento de sesión."
+    },
+    {
+      "source": "document:docs/dossier.md",
+      "target": "file:client/src/utils/progress.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Define el cálculo de progreso y racha."
+    },
+    {
+      "source": "document:docs/plan-de-trabajo.md",
+      "target": "document:docs/dossier.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Hace seguimiento a la aplicación de los contratos aprobados."
+    },
+    {
+      "source": "config:server/.env.example",
+      "target": "file:server/src/app.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Documenta las variables PORT y HOST que lee el servidor."
+    },
+    {
+      "source": "config:server/package.json",
+      "target": "file:server/src/app.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Define el arranque y desarrollo de Express."
+    },
+    {
+      "source": "config:server/package.json",
+      "target": "config:server/tsconfig.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "El script build selecciona esta configuración de TypeScript."
+    },
+    {
+      "source": "config:server/tsconfig.json",
+      "target": "file:server/src/app.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Compila la entrada de Express con NodeNext."
+    },
+    {
+      "source": "file:client/src/components/Header/Header.css",
+      "target": "file:client/src/styles/variables.css",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Utiliza los tokens del encabezado y del estado de foco."
+    },
+    {
+      "source": "file:client/src/components/Header/Header.css",
+      "target": "file:client/src/components/LadderSelector/LadderSelector.css",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "La rejilla del encabezado y el ancho intrínseco del selector cooperan en móvil."
+    },
+    {
+      "source": "file:client/src/components/LadderSelector/LadderSelector.css",
+      "target": "file:client/src/components/LadderSelector/LadderSelector.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "Lee data-size-label del selector para reservar el ancho requerido por la etiqueta más larga."
+    },
+    {
+      "source": "document:docs/design/paleta-colores.md",
+      "target": "file:client/src/styles/variables.css",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5,
+      "description": "Describe la nomenclatura y función de los tokens CSS."
+    },
+    {
+      "source": "file:client/vite.config.ts",
+      "target": "file:server/src/app.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6,
+      "description": "El proxy local de desarrollo conecta /api con el proceso Express."
+    },
+    {
+      "source": "document:supabase/tests/07-01-task-integrity.md",
+      "target": "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:estructura",
+      "name": "Estructura y configuración",
+      "description": "Punto de entrada y configuración de desarrollo, compilación y despliegue del frontend y del monorepo.",
+      "nodeIds": [
+        "file:client/src/main.tsx",
+        "config:package.json",
+        "file:client/index.html",
+        "config:client/package.json",
+        "config:client/tsconfig.app.json",
+        "config:client/tsconfig.json",
+        "config:client/tsconfig.node.json",
+        "config:client/vercel.json",
+        "file:.gitignore",
+        "file:client/.prettierignore",
+        "file:client/.prettierrc",
+        "file:client/eslint.config.js",
+        "file:client/vite.config.ts"
+      ],
+      "containerLabels": [
+        {
+          "name": "Entrada y despliegue",
+          "nodeIds": [
+            "file:client/src/main.tsx",
+            "file:client/index.html",
+            "config:client/vercel.json",
+            "file:client/vite.config.ts"
+          ]
+        },
+        {
+          "name": "Compilación de frontend",
+          "nodeIds": [
+            "config:client/package.json",
+            "config:client/tsconfig.app.json",
+            "config:client/tsconfig.json",
+            "config:client/tsconfig.node.json"
+          ]
+        },
+        {
+          "name": "Calidad y formato",
+          "nodeIds": [
+            "file:.gitignore",
+            "file:client/.prettierignore",
+            "file:client/.prettierrc",
+            "file:client/eslint.config.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:sesion",
+      "name": "Rutas y sesión",
+      "description": "Navegación, formularios de cuenta y ciclo de vida de Supabase Auth y del estado de producto por cuenta.",
+      "nodeIds": [
+        "file:client/src/app/App.tsx",
+        "file:client/src/context/AuthContext.tsx",
+        "file:client/src/context/authContextValue.ts",
+        "file:client/src/app/AuthRoutes.tsx",
+        "config:client/.env.example",
+        "file:client/src/app/AuthRoutes.css",
+        "file:client/src/vite-env.d.ts",
+        "file:client/src/components/AuthPage/AuthPage.tsx",
+        "file:client/src/pages/LogIn/LogIn.tsx",
+        "file:client/src/pages/SignUp/SignUp.tsx",
+        "file:client/src/components/AuthPage/AuthPage.css",
+        "file:client/src/config/displayName.ts",
+        "file:client/src/hooks/useAuth.ts",
+        "file:client/src/utils/supabaseClient.ts"
+      ],
+      "containerLabels": [
+        {
+          "name": "Fronteras de rutas",
+          "nodeIds": [
+            "file:client/src/app/App.tsx",
+            "file:client/src/app/AuthRoutes.tsx",
+            "file:client/src/app/AuthRoutes.css"
+          ]
+        },
+        {
+          "name": "Proveedor e identidad",
+          "nodeIds": [
+            "file:client/src/context/AuthContext.tsx",
+            "file:client/src/context/authContextValue.ts",
+            "config:client/.env.example",
+            "file:client/src/vite-env.d.ts",
+            "file:client/src/hooks/useAuth.ts",
+            "file:client/src/utils/supabaseClient.ts"
+          ]
+        },
+        {
+          "name": "Registro y entrada",
+          "nodeIds": [
+            "file:client/src/components/AuthPage/AuthPage.tsx",
+            "file:client/src/pages/LogIn/LogIn.tsx",
+            "file:client/src/pages/SignUp/SignUp.tsx",
+            "file:client/src/components/AuthPage/AuthPage.css",
+            "file:client/src/config/displayName.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:interfaz",
+      "name": "Páginas y componentes",
+      "description": "Pantallas, controles, navegación visual, estilos compartidos y accesibilidad de Etapa 1.",
+      "nodeIds": [
+        "file:client/src/components/BrandLogo/BrandLogo.tsx",
+        "file:client/src/components/Footer/Footer.tsx",
+        "file:client/src/components/Header/Header.tsx",
+        "file:client/src/pages/About/About.tsx",
+        "file:client/src/pages/Landing/Landing.tsx",
+        "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+        "file:client/src/pages/Health/Health.tsx",
+        "file:client/src/pages/Life/Life.tsx",
+        "file:client/src/components/LadderSelector/LadderSelector.tsx",
+        "file:client/src/components/RoutePanel/RoutePanel.tsx",
+        "file:client/src/components/LadderPopup/EditBubble.tsx",
+        "file:client/src/components/LadderPopup/LadderPopup.tsx",
+        "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+        "file:client/src/components/TaskCard/TaskCard.tsx",
+        "file:client/src/pages/LadderPage/LadderPage.tsx",
+        "file:client/src/styles/global.css",
+        "file:client/src/styles/ladder-cards.css",
+        "file:client/src/styles/variables.css",
+        "file:client/src/components/BrandLogo/BrandLogo.css",
+        "file:client/src/components/Footer/Footer.css",
+        "file:client/src/components/Header/Header.css",
+        "file:client/src/components/LadderArtwork/LadderArtwork.css",
+        "file:client/src/components/LadderPopup/LadderPopup.css",
+        "file:client/src/components/LadderSelector/LadderSelector.css",
+        "file:client/src/components/RoutePanel/RoutePanel.css",
+        "file:client/src/components/TaskCard/TaskCard.css",
+        "file:client/src/pages/About/About.css",
+        "file:client/src/pages/Health/Health.css",
+        "file:client/src/pages/LadderPage/LadderPage.css",
+        "file:client/src/pages/Landing/Landing.css",
+        "file:client/src/pages/Life/Life.css"
+      ],
+      "containerLabels": [
+        {
+          "name": "Navegación y marca",
+          "nodeIds": [
+            "file:client/src/components/BrandLogo/BrandLogo.tsx",
+            "file:client/src/components/Footer/Footer.tsx",
+            "file:client/src/components/Header/Header.tsx",
+            "file:client/src/components/LadderSelector/LadderSelector.tsx",
+            "file:client/src/components/BrandLogo/BrandLogo.css",
+            "file:client/src/components/Footer/Footer.css",
+            "file:client/src/components/Header/Header.css",
+            "file:client/src/components/LadderSelector/LadderSelector.css"
+          ]
+        },
+        {
+          "name": "Controles de tareas",
+          "nodeIds": [
+            "file:client/src/components/LadderPopup/EditBubble.tsx",
+            "file:client/src/components/LadderPopup/LadderPopup.tsx",
+            "file:client/src/components/LadderPopup/LadderTooltip.tsx",
+            "file:client/src/components/TaskCard/TaskCard.tsx",
+            "file:client/src/components/LadderPopup/LadderPopup.css",
+            "file:client/src/components/TaskCard/TaskCard.css"
+          ]
+        },
+        {
+          "name": "Vistas privadas",
+          "nodeIds": [
+            "file:client/src/pages/Health/Health.tsx",
+            "file:client/src/pages/Life/Life.tsx",
+            "file:client/src/pages/LadderPage/LadderPage.tsx",
+            "file:client/src/pages/Health/Health.css",
+            "file:client/src/pages/LadderPage/LadderPage.css",
+            "file:client/src/pages/Life/Life.css"
+          ]
+        },
+        {
+          "name": "Vistas públicas",
+          "nodeIds": [
+            "file:client/src/pages/About/About.tsx",
+            "file:client/src/pages/Landing/Landing.tsx",
+            "file:client/src/pages/About/About.css",
+            "file:client/src/pages/Landing/Landing.css"
+          ]
+        },
+        {
+          "name": "Presentación compartida",
+          "nodeIds": [
+            "file:client/src/components/LadderArtwork/LadderArtwork.tsx",
+            "file:client/src/components/RoutePanel/RoutePanel.tsx",
+            "file:client/src/styles/global.css",
+            "file:client/src/styles/ladder-cards.css",
+            "file:client/src/styles/variables.css",
+            "file:client/src/components/LadderArtwork/LadderArtwork.css",
+            "file:client/src/components/RoutePanel/RoutePanel.css"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:dominio",
+      "name": "Estado y reglas de dominio",
+      "description": "Tipos, adaptadores y transformaciones de tareas, calendario, progreso, Health, rachas y frases.",
+      "nodeIds": [
+        "file:client/src/config/healthPreview.ts",
+        "file:client/src/config/lifePreview.ts",
+        "file:client/src/hooks/useHealth.ts",
+        "file:client/src/hooks/useLadderSession.ts",
+        "file:client/src/hooks/useLocalDateKey.ts",
+        "file:client/src/hooks/useRegistrationDate.ts",
+        "file:client/src/hooks/useTasks.ts",
+        "file:client/src/types/health.ts",
+        "file:client/src/utils/dates.ts",
+        "file:client/src/utils/health.ts",
+        "file:client/src/utils/progress.ts",
+        "file:client/src/config/exampleTasks.ts",
+        "file:client/src/types/task.ts",
+        "file:client/src/utils/taskCompletions.ts",
+        "file:client/src/utils/tasks.ts",
+        "file:client/src/config/constants.ts",
+        "file:client/src/hooks/useDailyQuote.ts",
+        "file:client/src/types/quote.ts",
+        "file:client/src/utils/quotesApi.ts"
+      ],
+      "containerLabels": [
+        {
+          "name": "Estado y tareas",
+          "nodeIds": [
+            "file:client/src/hooks/useLadderSession.ts",
+            "file:client/src/hooks/useTasks.ts",
+            "file:client/src/config/exampleTasks.ts",
+            "file:client/src/types/task.ts",
+            "file:client/src/utils/taskCompletions.ts",
+            "file:client/src/utils/tasks.ts"
+          ]
+        },
+        {
+          "name": "Calendario y progreso",
+          "nodeIds": [
+            "file:client/src/config/lifePreview.ts",
+            "file:client/src/hooks/useLocalDateKey.ts",
+            "file:client/src/hooks/useRegistrationDate.ts",
+            "file:client/src/utils/dates.ts",
+            "file:client/src/utils/progress.ts"
+          ]
+        },
+        {
+          "name": "Reglas de Health",
+          "nodeIds": [
+            "file:client/src/config/healthPreview.ts",
+            "file:client/src/hooks/useHealth.ts",
+            "file:client/src/types/health.ts",
+            "file:client/src/utils/health.ts"
+          ]
+        },
+        {
+          "name": "Frase diaria",
+          "nodeIds": [
+            "file:client/src/hooks/useDailyQuote.ts",
+            "file:client/src/types/quote.ts",
+            "file:client/src/utils/quotesApi.ts"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:api",
+      "name": "API Express",
+      "description": "Arranque local, configuración, rutas y contrato de errores de la API propia.",
+      "nodeIds": [
+        "file:server/src/app.ts",
+        "file:server/src/middleware/error-handler.ts",
+        "file:server/src/routes/index.ts",
+        "endpoint:server/src/routes/index.ts:GET /api/healthz",
+        "file:server/src/utils/errors.ts",
+        "config:server/.env.example",
+        "config:server/package.json",
+        "config:server/tsconfig.json",
+        "file:server/eslint.config.js"
+      ],
+      "containerLabels": [
+        {
+          "name": "Arranque y entorno",
+          "nodeIds": [
+            "file:server/src/app.ts",
+            "config:server/.env.example"
+          ]
+        },
+        {
+          "name": "Rutas y errores",
+          "nodeIds": [
+            "file:server/src/middleware/error-handler.ts",
+            "file:server/src/routes/index.ts",
+            "endpoint:server/src/routes/index.ts:GET /api/healthz",
+            "file:server/src/utils/errors.ts"
+          ]
+        },
+        {
+          "name": "Herramientas del servidor",
+          "nodeIds": [
+            "config:server/package.json",
+            "config:server/tsconfig.json",
+            "file:server/eslint.config.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:sql",
+      "name": "Migraciones históricas",
+      "description": "Migraciones de Supabase, sus tablas, políticas y casos documentados de verificación.",
+      "nodeIds": [
+        "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+        "table:supabase/migrations/20261123000000_create_user_tables.sql:public.profiles",
+        "table:supabase/migrations/20261123000000_create_user_tables.sql:public.tasks",
+        "table:supabase/migrations/20261123000000_create_user_tables.sql:public.task_completions",
+        "table:supabase/migrations/20261123000000_create_user_tables.sql:public.health_checks",
+        "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+        "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+        "document:supabase/tests/07-01-task-integrity.md"
+      ],
+      "containerLabels": [
+        {
+          "name": "Tablas históricas",
+          "nodeIds": [
+            "table:supabase/migrations/20261123000000_create_user_tables.sql:public.profiles",
+            "table:supabase/migrations/20261123000000_create_user_tables.sql:public.tasks",
+            "table:supabase/migrations/20261123000000_create_user_tables.sql:public.task_completions",
+            "table:supabase/migrations/20261123000000_create_user_tables.sql:public.health_checks"
+          ]
+        },
+        {
+          "name": "Migraciones y verificación",
+          "nodeIds": [
+            "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+            "schema:supabase/migrations/20261123000100_add_user_table_policies.sql",
+            "schema:supabase/migrations/20261124000000_enforce_task_and_completion_integrity.sql",
+            "document:supabase/tests/07-01-task-integrity.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layer:docs",
+      "name": "Contratos y entrega",
+      "description": "Dossier, plan, rúbricas y guías del proyecto.",
+      "nodeIds": [
+        "document:AGENTS.md",
+        "document:README.md",
+        "document:docs/07-AUD-cumplimiento-academico.md",
+        "document:docs/Architect.md",
+        "document:docs/Etapa-1.2-Conectar-una-API-third-party.txt",
+        "document:docs/Etapa_2_checklist.md",
+        "document:docs/dossier.md",
+        "document:docs/plan-de-trabajo.md",
+        "document:docs/design/paleta-colores.md"
+      ],
+      "containerLabels": [
+        {
+          "name": "Contratos y planificación",
+          "nodeIds": [
+            "document:docs/dossier.md",
+            "document:docs/plan-de-trabajo.md",
+            "document:docs/design/paleta-colores.md"
+          ]
+        },
+        {
+          "name": "Evaluación académica",
+          "nodeIds": [
+            "document:docs/07-AUD-cumplimiento-academico.md",
+            "document:docs/Etapa-1.2-Conectar-una-API-third-party.txt",
+            "document:docs/Etapa_2_checklist.md"
+          ]
+        },
+        {
+          "name": "Guías de colaboración",
+          "nodeIds": [
+            "document:AGENTS.md",
+            "document:README.md",
+            "document:docs/Architect.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Del documento a las rutas",
+      "description": "Empieza con el propósito y las instrucciones de uso en el README. Sigue el montaje de React y el árbol que reúne las rutas públicas y privadas.",
+      "nodeIds": [
+        "document:README.md",
+        "file:client/src/main.tsx",
+        "file:client/src/app/App.tsx"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Del arranque a una cuenta",
+      "description": "Sigue cómo AuthProvider se suscribe a Supabase y restaura la sesión. Revisa cómo la frontera muestra una espera o un error recuperable y cómo los guards deciden qué ruta presentar.",
+      "nodeIds": [
+        "file:client/src/context/AuthContext.tsx",
+        "file:client/src/app/AuthRoutes.tsx"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Estado privado que cruza rutas",
+      "description": "LadderSessionBoundary monta AccountLadderSession por ID de usuario y comparte la frontera con About. AccountLadderSession posee los datos en memoria y PrivateLayout publica LadderSession por su Outlet privado. Header y LadderSelector mantienen la navegación por teclado y la distribución responsiva en las páginas privadas.",
+      "nodeIds": [
+        "file:client/src/app/AuthRoutes.tsx",
+        "file:client/src/hooks/useLadderSession.ts",
+        "file:client/src/components/Header/Header.tsx",
+        "file:client/src/components/LadderSelector/LadderSelector.tsx"
+      ],
+      "languageLesson": "La clave de React identifica al propietario del estado por cuenta. El Outlet Context permite exponer ese estado a las rutas hijas desde otro componente."
+    },
+    {
+      "order": 4,
+      "title": "De una tarjeta al historial",
+      "description": "Activities y Learning comparten LadderPage y TaskCard. Sigue el cambio de una marca hasta las operaciones de completaciones y vincula el registro con la tarea y la fecha local.",
+      "nodeIds": [
+        "file:client/src/pages/LadderPage/LadderPage.tsx",
+        "file:client/src/components/TaskCard/TaskCard.tsx",
+        "file:client/src/utils/taskCompletions.ts"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "De Health y las marcas a Life",
+      "description": "Life agrega los pasos y muestra el nivel de Health. Revisa cómo se distinguen las completaciones de hoy y las históricas, y cómo el cálculo de racha trata los días cerrados.",
+      "nodeIds": [
+        "file:client/src/pages/Life/Life.tsx",
+        "file:client/src/pages/Health/Health.tsx",
+        "file:client/src/utils/progress.ts"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Revelación de una frase",
+      "description": "La vista solicita una frase mediante useDailyQuote, que conserva el historial por fecha en la sesión de escaleras. Sigue el paso a Fetch y la validación de la respuesta de DummyJSON, y revisa la cancelación al cambiar de cuenta o fecha.",
+      "nodeIds": [
+        "file:client/src/hooks/useDailyQuote.ts",
+        "file:client/src/utils/quotesApi.ts"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "La API local y el despliegue",
+      "description": "Vite redirige las solicitudes locales y Express monta la API con respuestas de error JSON y parámetros HOST y PORT. Vercel reescribe las rutas de la SPA a index.html para que React Router resuelva un acceso directo.",
+      "nodeIds": [
+        "file:client/vite.config.ts",
+        "file:server/src/app.ts",
+        "config:client/vercel.json"
+      ]
+    },
+    {
+      "order": 8,
+      "title": "Migraciones y decisiones de entrega",
+      "description": "Lee el esquema de Supabase como referencia histórica y compáralo con el contrato de Etapa 1, que mantiene en memoria las tareas y Health. Consulta la auditoría para distinguir los criterios académicos por etapa y las decisiones pendientes.",
+      "nodeIds": [
+        "schema:supabase/migrations/20261123000000_create_user_tables.sql",
+        "document:docs/dossier.md",
+        "document:docs/07-AUD-cumplimiento-academico.md"
+      ]
+    }
+  ]
+}
