@@ -2,7 +2,7 @@
 
 Fuente: `Etapa_2_aplicacion_full_stack.pdf` (TripleTen, 4 páginas).
 
-Transcripción con formato Markdown e identificadores de seguimiento añadidos. Casillas sin marcar: no constituyen una auditoría. En la primera sección las casillas representan motivos de denegación, no criterios positivos.
+Transcripción con formato Markdown e identificadores de seguimiento añadidos. Las casillas conservan el formato de la rúbrica. La evidencia de la revisión técnica se registra al final de esta página. En la primera sección las casillas representan motivos de denegación.
 
 ## Criterios para denegar la revisión del proyecto
 
@@ -66,3 +66,16 @@ Cada punto de esta sección vale 1.67 puntos.
 - [ ] E2-R01 — Tras cada acción la interfaz avisa de lo que ocurrió, no solo cuando algo falla.
 - [ ] E2-R02 — El código está formateado de forma uniforme, con nombres descriptivos y sin código muerto ni comentado.
 - [ ] E2-R03 — Los mensajes de los commits describen lo que hace cada cambio.
+
+## Evidencia de entrega al 30 de noviembre de 2026
+
+| Criterios | Evidencia y estado |
+| --- | --- |
+| E2-D02, C02, M12 | En la copia limpia de 07-12A.1 pasaron la instalación, `npm run dev`, build y lint. |
+| E2-D03, C07, C08, C10, C16, C20–C22, C25 | 07-11D verificó en público el registro, login, perfil, logout, redirección protegida, CRUD de tarjetas embebidas y CORS. Con dos cuentas QA se confirmó la persistencia tras recarga y el rechazo de una eliminación cruzada con 403. |
+| E2-C09, C14, M05, M06, M10 | 07-11D observó 401 sin token o con token inválido, 403, 404, 409 y 429 en ambas rutas de Auth desde una conexión. También comprobó el healthz público 200, carga durante login y recuperación de Health. La cobertura de respuestas y rutas corresponde a los casos probados. |
+| E2-D04, C23–C24 | Vercel y Render respondieron por HTTPS y la API mostró persistencia. El [README](../README.md) incorpora ambas URLs en 07-12B. Queda pendiente acreditar directamente la configuración de Atlas. |
+| E2-M03 | El código contempla la confianza en el proxy de Render bajo configuración explícita. La configuración efectiva, el control de cabeceras y la separación de límites desde dos IP reales siguen pendientes de comprobación. |
+| E2-D01, D05, R02 | Falta la entrega del PR de E2 y registrar el feedback aplicable, si lo hay. `format:check` ya señalaba 38 archivos fuente en 07-12A.1. |
+
+La aprobación académica de E1 fue confirmada por el propietario y el PR #8 quedó integrado en `main`. E2 tiene su propia revisión académica.
