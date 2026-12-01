@@ -134,9 +134,12 @@ export default function Life() {
             aria-live="polite"
           >
             {quote.value ? (
-              <blockquote>
-                <p>{quote.value.text}</p>
-              </blockquote>
+              <figure className="life__quote-content">
+                <blockquote>
+                  <p>{quote.value.text}</p>
+                </blockquote>
+                <figcaption>{quote.value.author}</figcaption>
+              </figure>
             ) : (
               <>
                 <h2 className="ladder-card__title">

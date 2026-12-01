@@ -10,7 +10,10 @@ import { useAuth } from './useAuth'
 
 const readFailure = 'Could not refresh your progress. Try again.'
 
-export function useProgress(route: string | null) {
+export function useProgress(
+  route: string | null,
+  onWriteSuccess: (change: CardChange) => void,
+) {
   const { requestAuthenticated } = useAuth()
   const [snapshot, setSnapshot] = useState<ProgressSnapshot | null>(null)
   const [readError, setReadError] = useState<string | null>(null)
@@ -131,6 +134,7 @@ export function useProgress(route: string | null) {
       if (signal.aborted) return false
       accept(confirmed)
       setReadError(null)
+      onWriteSuccess(change)
       return true
     } catch (error) {
       if (

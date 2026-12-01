@@ -26,3 +26,22 @@
   font-family: var(--font-body);
   text-align: center;
 }
+
+.private-route__confirmation {
+  position: fixed;
+  z-index: 3;
+  inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+  inset-block-end: calc(0.75rem + env(safe-area-inset-bottom));
+  max-inline-size: calc(100% - 1.5rem);
+  border-radius: 0.75rem;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.private-route__confirmation:not(:empty) {
+  padding: 0.5rem 0.9rem;
+}

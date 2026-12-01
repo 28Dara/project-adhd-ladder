@@ -19,6 +19,7 @@ export function useDailyResource<
   route: string | null,
   progress: Pick<ProgressSnapshot, 'activeDate' | 'dayToken'> | null,
   refreshProgress: () => Promise<ProgressSnapshot | null>,
+  onWriteSuccess?: () => void,
 ) {
   const { requestAuthenticated } = useAuth()
   const date = progress?.activeDate
@@ -148,6 +149,7 @@ export function useDailyResource<
         throw new AuthApiError(409, 'DAY_CHANGED')
       setConfirmed({ token, value })
       setReadError(undefined)
+      onWriteSuccess?.()
       void refreshProgress()
     } catch (error) {
       if (signal.aborted) return

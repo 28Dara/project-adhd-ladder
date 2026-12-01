@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   Navigate,
   Outlet,
@@ -61,6 +61,14 @@ type LogoutState =
 
 interface AccountLadderState {
   ladderSession: LadderSession
+  confirmation: string | undefined
+  confirmAction: (message: string) => void
+}
+
+const cardConfirmations = {
+  create: 'Card created.',
+  rename: 'Card renamed.',
+  delete: 'Card deleted.',
 }
 
 interface LadderRouteContext {
@@ -138,16 +146,41 @@ function AccountLadderSession({ context }: { context: LadderRouteContext }) {
   const isLifePath = useMatch('/life') !== null
   const isLife = isHome || isLifePath
   const isHealth = useMatch('/health') !== null
+  const [confirmation, setConfirmation] = useState<{ message: string }>()
+
+  useEffect(() => {
+    if (!confirmation) return
+    const timer = window.setTimeout(() => {
+      setConfirmation((current) =>
+        current === confirmation ? undefined : current,
+      )
+    }, 3000)
+    return () => window.clearTimeout(timer)
+  }, [confirmation])
+
+  function confirmAction(message: string) {
+    setConfirmation({ message })
+  }
+
   const progress = useProgress(
     isLife || isHealth || /^\/(?:activities|learning)\/?$/iu.test(pathname)
       ? pathname
       : null,
+    (change) =>
+      confirmAction(
+        change.kind === 'check'
+          ? change.checked
+            ? 'Card marked complete.'
+            : 'Card marked incomplete.'
+          : cardConfirmations[change.kind],
+      ),
   )
   const health = useDailyResource(
     healthResource,
     isLife || isHealth ? pathname : null,
     progress.snapshot,
     progress.refresh,
+    () => confirmAction('Health goal updated.'),
   )
   const quote = useDailyResource(
     quoteResource,
@@ -170,14 +203,18 @@ function AccountLadderSession({ context }: { context: LadderRouteContext }) {
     <Outlet
       context={{
         ...context,
-        account: { ladderSession },
+        account: {
+          ladderSession,
+          confirmation: confirmation?.message,
+          confirmAction,
+        },
       }}
     />
   )
 }
 
 function PrivateLayout({
-  account: { ladderSession },
+  account: { ladderSession, confirmation, confirmAction },
   logout,
   onLogout,
 }: {
@@ -191,11 +228,17 @@ function PrivateLayout({
   const { pathname } = useLocation()
   const isSigningOut = logout.status === 'pending'
 
+  async function saveDisplayName(name: string) {
+    const error = await updateDisplayName(name)
+    if (error === null) confirmAction('Name updated.')
+    return error
+  }
+
   return (
     <div className="private-route">
       <Header
         sectionNavigation={<LadderSelector />}
-        onDisplayNameChange={updateDisplayName}
+        onDisplayNameChange={saveDisplayName}
         navigation={
           <button
             className="site-header__control site-header__control--filled private-route__logout"
@@ -247,6 +290,9 @@ function PrivateLayout({
           <Outlet context={ladderSession} />
         </>
       )}
+      <div className="private-route__confirmation" role="status">
+        {confirmation}
+      </div>
     </div>
   )
 }
