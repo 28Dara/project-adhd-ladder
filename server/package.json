@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "node --watch --import tsx src/app.ts",
     "build": "tsc -p tsconfig.json",
+    "pretest": "npm run build",
+    "test": "node --test",
     "start": "node dist/app.js",
     "db:provision": "node dist/db/provision.js",
     "lint": "eslint .",

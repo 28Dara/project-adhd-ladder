@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { closeProgress } from '../src/utils/close-progress.ts'
+import { closeProgress } from '../dist/utils/close-progress.js'
 
 const date = '2026-03-07'
 const nextDate = '2026-03-08'
