@@ -1,49 +1,129 @@
 # ADHD Ladder
 
-ADHD Ladder es una aplicación web para organizar actividades, practicar habilidades y registrar hábitos mediante metas pequeñas. Surgió de dificultades de organización y constancia asociadas al TDAH. El proyecto de portafolio reúne una interfaz React, una API propia y persistencia por cuenta.
+![ADHD Ladder. Small steps. Meaningful progress. A character stands beside an illustrated green staircase.](client/public/portfolio-banner.png)
 
-- [Abrir la aplicación](https://project-adhd-ladder-client.vercel.app)
-- [API pública en Render](https://adhd-ladder-api.onrender.com/api) · [Comprobar disponibilidad](https://adhd-ladder-api.onrender.com/api/healthz)
+Build habits, organize daily activities and develop new skills, one step at a time.
 
-`/api` es el prefijo de las rutas. La comprobación de disponibilidad se hace en `/api/healthz`.
+**[Open the live app](https://project-adhd-ladder-client.vercel.app)** · [API base URL](https://adhd-ladder-api.onrender.com/api) · [API health check](https://adhd-ladder-api.onrender.com/api/healthz)
 
-| Escalera       | Qué permite hacer                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Life**       | Consultar los pasos de hoy y el total de días cerrados, el nivel de Health y la racha. También permite revelar una frase del día obtenida de DummyJSON. |
-| **Activities** | Crear, renombrar, marcar, desmarcar y eliminar tarjetas de actividades cotidianas.                                                                      |
-| **Learning**   | Organizar prácticas de aprendizaje con las mismas operaciones, en una lista independiente.                                                              |
-| **Health**     | Registrar nutrición, sueño y movimiento. Los checks determinan el nivel de bienestar y pueden influir en la racha. Health aporta cero pasos.            |
+[![CI](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml/badge.svg?branch=stage-fullstack)](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml)
+![Client: React and TypeScript](https://img.shields.io/badge/client-React%20%2B%20TypeScript-005c3c)
+![Server: Node.js 24 and Express](https://img.shields.io/badge/server-Node.js%2024%20%2B%20Express-296a4a)
 
-La aplicación permite registrarse, iniciar y cerrar sesión y editar el nombre visible. Los datos propios se conservan al recargar y al iniciar sesión en otro dispositivo.
+## The idea behind ADHD Ladder
 
-## Arquitectura MERN
+When several routines compete for attention, deciding what to do next can take as much effort as doing it. ADHD Ladder grew out of the challenge of organizing everyday tasks and keeping up with them. Each ladder keeps the next steps visible and gives completed work a place to accumulate over time. The illustrated staircase, warm palette, and handwritten type make that idea visible throughout the app.
 
-- [Cliente](client/) · React, React Router, Vite y TypeScript. La interfaz consume la API con Fetch y restaura la sesión a través del perfil autenticado.
-- [Servidor](server/) · Node.js 24, Express y TypeScript. La API valida entradas, comprueba identidad y propiedad y coordina las escrituras. Mongoose conecta con MongoDB Atlas.
-- **Despliegue** · Vercel sirve el frontend y aplica el [rewrite para rutas internas](client/vercel.json). Render ejecuta la API. Atlas almacena los datos persistentes. npm Workspaces comparte el lockfile y los comandos de desarrollo.
+![Landing page with the staircase illustration and sign-up and log-in links](docs/portfolio/landing.webp)
 
-## Instalación y ejecución
+## Meet the four ladders
 
-Se requiere **Node.js 24.x**, npm y acceso a un despliegue MongoDB que admita transacciones, como un clúster de Atlas. Desde la raíz del repositorio:
+### Life
+
+See today's steps, the total from closed days, the current streak and Health status in one place. Reveal a quote of the day when you want one.
+
+![Life dashboard showing daily steps, total steps, ladder summaries and a revealed quote](docs/portfolio/life.webp)
+
+### Health
+
+Check in on nutrition, sleep and movement. The four-level status appears here and in Life. Health can affect the streak and contributes zero steps.
+
+![Health ladder showing four status levels and three checked goals](docs/portfolio/health.webp)
+
+### Activities
+
+Create, rename, check, uncheck and remove cards for everyday tasks. Today's tally reflects completed cards in the active list.
+
+![Activities ladder with three cards and one completed step](docs/portfolio/activities.webp)
+
+### Learning
+
+Keep a separate list for skills and practice. Use the same card controls to adjust what you are working on and record each completed step.
+
+![Learning ladder showing four cards, two completed steps and an open card menu](docs/portfolio/learning.webp)
+
+## Engineering highlights
+
+- **Atomic writes and bounded documents.** Registration creates the account and its initial progress in one transaction. Each activity and learning ladder holds one to four active cards embedded in a single `Progress` document. An atomic update can enforce ownership, the active day and card limits with stable card IDs. Deleting a card removes its current check and preserves closed-day totals.
+- **Account-local days and concurrent writes.** The server uses the time zone saved at registration. It closes elapsed days on demand, folds their checks into totals, resets checks and updates the streak. A day token guards against stale writes, and a revision orders progress snapshots. Health and quotes have separate storage and expiry rules.
+- **Account-scoped sessions.** The client stores an expiring JWT in `localStorage` and restores the session through the authenticated profile endpoint. Logout removes the token. The API hashes passwords with bcrypt, validates inputs, limits signup and signin requests, authorizes resources by account and restricts browser origins with CORS.
+- **Loading, errors and retries.** Shared account state lets signed-in users open ladders directly. The UI shows loading and errors, supports retry on failed reads and preserves drafts when a mutation fails.
+- **Tests and CI.** Node tests cover daily closure, streak and Health level calculations. GitHub Actions runs the project checks on pushes and pull requests targeting the configured branches.
+
+## Architecture
+
+### System overview
+
+```mermaid
+flowchart TD
+    Browser["Browser · React Router and Fetch"]
+    Web["Vercel · React and Vite client"]
+    API["Render · Node.js and Express API"]
+    DB[("MongoDB Atlas")]
+    Quotes["DummyJSON · random quote"]
+    Web -->|Serves the app and SPA rewrites| Browser
+    Browser -->|HTTPS JSON requests| API
+    API -->|Mongoose| DB
+    API -->|Fetches when a new quote is needed| Quotes
+```
+
+The [client](client/) and [server](server/) share a lockfile through npm Workspaces. The [Vercel rewrite](client/vercel.json) serves client routes on a direct visit or refresh.
+
+### Registration and automatic sign-in
+
+```mermaid
+flowchart TD
+    Form["Client sends signup details and browser time zone"]
+    Signup["POST /signup validates input and hashes the password"]
+    Save["MongoDB transaction creates User and initial Progress"]
+    Signin["Client calls POST /signin with the same credentials"]
+    Token["API checks the password and issues an expiring JWT"]
+    Profile["Client requests GET /users/me with the token"]
+    Life["AuthProvider stores the session and routing opens Life"]
+    Form --> Signup --> Save --> Signin --> Token --> Profile --> Life
+```
+
+### Daily progress lifecycle
+
+```mermaid
+flowchart TD
+    Request["Progress access · resolve today in the account time zone"]
+    Day{"Is the stored day current?"}
+    Close["Close elapsed days in a transaction using the stored revision"]
+    Open["Reset checks, rotate dayToken and advance revision"]
+    Snapshot["Return current snapshot with dayToken and revision"]
+    Write["Client sends X-Day-Token with a mutation"]
+    Match{"Is the write for the active day?"}
+    Stale["Reject the stale write"]
+    Apply["Apply the update · effective card changes advance revision"]
+    Request --> Day
+    Day -->|No| Close --> Open --> Snapshot
+    Day -->|Yes| Snapshot
+    Snapshot --> Write --> Match
+    Match -->|No| Stale
+    Match -->|Yes| Apply
+```
+
+The client uses the shared Progress snapshot to discard older revisions. The server also coordinates Health writes with closure so streak calculations use the appropriate day.
+
+## Getting started
+
+Use **Node.js 24.x**, npm and a MongoDB deployment that supports transactions. From the repository root, install the pinned workspace dependencies.
 
 ```sh
 npm ci
 ```
 
-Copia [client/.env.example](client/.env.example) como `client/.env.local` y [server/.env.example](server/.env.example) como `server/.env`. Completa los valores de tu entorno local.
+Copy [client/.env.example](client/.env.example) to `client/.env.local` and [server/.env.example](server/.env.example) to `server/.env`.
 
-| Variable                  | Uso                                                                                                                                                                         |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_API_URL`            | Base pública de la API. En desarrollo, `/api` usa el proxy de Vite. Para el frontend desplegado, usa `https://adhd-ladder-api.onrender.com/api`.                            |
-| `PORT` y `HOST`           | Puerto y dirección de escucha de Express. En local, `3000` y `127.0.0.1`. En Render, usa el puerto asignado por la plataforma y `HOST=0.0.0.0`.                             |
-| `MONGODB_URI`             | URI privada de la base autorizada. Incluye el nombre de la base de destino.                                                                                                 |
-| `JWT_SECRET`              | Secreto privado de HS256. Genera al menos 32 bytes aleatorios y codifícalos como texto.                                                                                     |
-| `CLIENT_ORIGIN`           | Orígenes exactos permitidos, separados por comas. El proxy local permite dejarlo vacío. Para la demo pública, el origen es `https://project-adhd-ladder-client.vercel.app`. |
-| `TRUST_RENDER_FREE_PROXY` | Conserva `false` por defecto. Actívalo únicamente en el entorno Render Free con el ingreso público de Cloudflare previsto por el servidor.                                  |
+- `VITE_API_URL` is public. Use `/api` locally through Vite's proxy or the Render API base URL for the deployed frontend.
+- `MONGODB_URI` is private. Include the database name in the connection string.
+- `JWT_SECRET` is private. Generate at least 32 random bytes and encode them as text for the HS256 secret.
+- `PORT` and `HOST` default locally to `3000` and `127.0.0.1`. On Render, use its assigned port and bind to `0.0.0.0`.
+- `CLIENT_ORIGIN` accepts comma-separated exact origins. The local proxy works with it unset. Use `https://project-adhd-ladder-client.vercel.app` for the public demo.
+- `TRUST_RENDER_FREE_PROXY` stays `false` by default. Enable it only for the supported Render Free deployment behind Cloudflare.
 
-Los secretos pertenecen al servidor. Las variables `VITE_` son públicas.
-
-Para una base nueva, compila el servidor y ejecuta el aprovisionamiento sobre la base destinada al proyecto. El comando crea las colecciones y sus índices de unicidad, búsqueda y caducidad.
+For a fresh project database, build the server and provision the collections and their unique, lookup and TTL indexes. Then start both workspaces.
 
 ```sh
 npm run build --workspace server
@@ -51,51 +131,61 @@ npm run db:provision --workspace server
 npm run dev
 ```
 
-Abre la URL que muestra Vite, normalmente `http://localhost:5173`. La API local suele escuchar en `http://127.0.0.1:3000/api`. `GET /api/healthz` puede responder aunque MongoDB no esté disponible.
+Open the URL printed by Vite, usually `http://localhost:5173`. The local API usually listens at `http://127.0.0.1:3000/api`. The process health check can respond even when MongoDB is unavailable.
 
-| Comando                                                | Uso                                                                   |
-| ------------------------------------------------------ | --------------------------------------------------------------------- |
-| `npm run dev:client` / `npm run dev:server`            | Ejecutar cada workspace en desarrollo.                                |
-| `npm run build`                                        | Compilar cliente y servidor.                                          |
-| `npm run start --workspace server` / `npm run preview` | Ejecutar el servidor compilado o previsualizar el frontend compilado. |
-| `npm run lint` / `npm run format:check`                | Revisar código y formato.                                             |
-| `node --test server/test/close-progress.test.mjs`      | Ejecutar las pruebas de cierre diario y racha.                        |
+Use `npm run dev:client` or `npm run dev:server` to run a single workspace. After building, use `npm run preview` to serve the built client or `npm run start --workspace server` to start the compiled API.
 
-## API y datos
+## API reference
 
-Las rutas siguientes son relativas a `/api`. Las privadas requieren `Authorization: Bearer <token>`. Las escrituras de tarjetas, Health y frases incluyen `X-Day-Token`.
+Paths are relative to `/api`. Private endpoints require `Authorization: Bearer <token>`. Card, Health and quote mutations also require `X-Day-Token`.
 
-| Método y ruta                                                              | Operación                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `GET /healthz`                                                             | Estado público del proceso.                              |
-| `POST /signup` · `POST /signin`                                            | Registro e inicio de sesión.                             |
-| `GET /users/me` · `PATCH /users/me`                                        | Consultar el perfil propio y editar el nombre visible.   |
-| `GET /progress`                                                            | Leer las tarjetas y el resumen de progreso de la cuenta. |
-| `POST /progress/:ladder/cards`                                             | Crear una tarjeta en `activities` o `learning`.          |
-| `PATCH /progress/:ladder/cards/:id` · `DELETE /progress/:ladder/cards/:id` | Renombrar o eliminar una tarjeta propia.                 |
-| `PUT /progress/:ladder/cards/:id/check`                                    | Guardar el valor deseado del check.                      |
-| `GET /health/today` · `PATCH /health/today`                                | Consultar Health y actualizar el valor de una meta.      |
-| `GET /quotes/today` · `POST /quotes/today`                                 | Consultar o revelar la frase vigente.                    |
+| Method and path | Purpose |
+| --- | --- |
+| `GET /healthz` | Public process health check |
+| `POST /signup` · `POST /signin` | Register an account or obtain a JWT |
+| `GET /users/me` · `PATCH /users/me` | Read the signed-in profile or edit its display name |
+| `GET /progress` | Read the account's cards and progress snapshot |
+| `POST /progress/:ladder/cards` | Create a card in `activities` or `learning` |
+| `PATCH /progress/:ladder/cards/:id` · `DELETE /progress/:ladder/cards/:id` | Rename or remove an owned card |
+| `PUT /progress/:ladder/cards/:id/check` | Set the desired checked state |
+| `GET /health/today` · `PATCH /health/today` | Read today's Health or update a goal |
+| `GET /quotes/today` · `POST /quotes/today` | Read or reveal today's quote |
 
-**Modelo.** `User` contiene la identidad, el hash de contraseña y la zona horaria. `Progress` contiene las tarjetas embebidas de Activities y Learning, el día activo, los acumulados y la racha. `Health` conserva los checks por cuenta y fecha durante siete días de calendario. `DailyQuote` almacena una frase vigente por cuenta, con caducidad al comenzar el siguiente día de esa cuenta.
+`User` stores identity, password hash and time zone. `Progress` stores embedded cards, the active day, totals and streak. `Health` stores account-day checks for seven calendar days. `DailyQuote` stores one current quote per account, which expires logically at the next account-day boundary.
 
-**Por qué las tarjetas están embebidas.** Cada escalera tiene de una a cuatro tarjetas y se consulta como parte del progreso de la cuenta. Embebidas en `Progress`, las operaciones sobre tarjetas con ID estable pueden validar propiedad, límites y día activo y aplicar el cambio en una actualización atómica del documento. La eliminación retira físicamente la tarjeta y su marca actual. Los totales de días cerrados se conservan. Health y frases tienen almacenamiento separado por su ciclo de vida y caducidad propios.
+## Testing and code quality
 
-**Cierre diario.** El servidor calcula el día con la zona horaria guardada al registrarse. Al acceder tras un cambio de día, consolida el día abierto, limpia las marcas para el nuevo día y recalcula la racha con los días cerrados. `dayToken` vincula la acción al día que vio la persona. `revision` coordina escrituras concurrentes y permite al cliente descartar snapshots atrasados.
+Run these commands from the repository root.
 
-**Seguridad.** La API usa bcrypt, JWT con expiración, autorización por cuenta, validación de entradas, CORS por origen permitido y límites de registro e inicio de sesión. El navegador guarda el token en `localStorage` y lo retira al cerrar sesión. Los servicios públicos usan HTTPS.
+```sh
+npm test
+npm run lint
+npm run format:check
+npm run build
+```
 
-## Limitaciones y mantenimiento de la demo
+`npm test` builds the server and runs Node's test runner. The suites cover [day closure and streaks](server/test/close-progress.test.mjs) and [Health level calculations](server/test/health-levels.test.mjs). The [GitHub Actions workflow](.github/workflows/ci.yml) installs from the lockfile and runs lint, format, build and tests on `main` and `stage-fullstack`.
 
-- **QA-02.** En iPhone físico se observaron fallos al confirmar el alta, la edición y el borrado de tarjetas en Safari, Chrome y Edge. La causa y la verificación en E2 siguen pendientes.
-- **Arranque en frío de Render.** La instancia gratuita se suspende tras 15 minutos sin tráfico entrante. La primera petición puede tardar alrededor de un minuto mientras se reactiva. Si falla durante el arranque, espera a que responda [la comprobación de disponibilidad](https://adhd-ladder-api.onrender.com/api/healthz) y vuelve a intentar la acción. [Documentación de Render Free](https://render.com/docs/free#spinning-down-on-idle)
+## Deployment and maintenance
 
-Cuotas y condiciones consultadas el **30 de noviembre de 2026**. Son límites de los planes publicados y pueden cambiar.
+Use the public links at the top of this README to verify the demo. For academic review, follow the [TripleTen Stage 2 checklist](docs/Etapa_2_checklist.md) and submit the pull request from `stage-fullstack` to `main`.
 
-| Servicio                | Condiciones y mantenimiento                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Vercel Hobby**        | Uso personal y no comercial. Incluye 100 GB de transferencia rápida y un millón de solicitudes CDN al mes. Consulta el consumo antes de publicar una nueva versión. [Plan Hobby](https://vercel.com/docs/plans/hobby) · [Planes y condiciones de uso](https://vercel.com/pricing)                                                                                                                                                                      |
-| **Render Free + Hobby** | 750 horas mensuales de instancia gratuita por workspace. El plan Hobby vigente incluye 5 GB de salida y 500 minutos de compilación al mes. Vigila las cuotas en Billing. Al agotarlas puede haber cargos si hay un medio de pago o restricciones de servicio y compilación. [Instancias gratuitas](https://render.com/docs/free) · [Transferencia](https://render.com/docs/outbound-bandwidth) · [Compilación](https://render.com/docs/build-pipeline) |
-| **MongoDB Atlas Free**  | Un clúster gratuito por proyecto, 0,5 GB de almacenamiento, 500 conexiones y 100 operaciones por segundo. Atlas puede pausarlo tras 30 días sin conexiones. Revisa el almacenamiento y conserva copias cuando necesites recuperar datos. Las copias gestionadas de Free están en vista previa privada. [Límites de Atlas Free](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/)                                                  |
+<details>
+<summary>Hosting plans, quotas and maintenance</summary>
 
-**Autor** · Dara Rangel · [GitHub](https://github.com/28Dara).
+Plan details were checked on **November 30, 2026** and may change.
+
+- **Vercel Hobby.** Intended for personal, non-commercial use. Includes 100 GB of fast data transfer and one million CDN requests per month. Check usage before publishing. [Hobby plan](https://vercel.com/docs/plans/hobby) · [Plans and terms](https://vercel.com/pricing)
+- **Render Free and Hobby.** Free instances share 750 hours per workspace each month. Hobby includes 5 GB of outbound bandwidth and 500 build minutes per month. Check Billing for usage and any charges or build restrictions when quotas are exhausted. [Free instances](https://render.com/docs/free#spinning-down-on-idle) · [Outbound bandwidth](https://render.com/docs/outbound-bandwidth) · [Build pipeline](https://render.com/docs/build-pipeline)
+- **MongoDB Atlas Free.** One free cluster per project, 0.5 GB of storage, 500 connections and 100 operations per second. Atlas can pause a cluster after 30 days without connections. Monitor storage and keep copies when recovery matters. Managed backups for Free were in private preview at the time of review. [Atlas Free limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/)
+
+</details>
+
+## Known limitations
+
+- **QA-02.** On a physical iPhone, confirming card creation, renaming and deletion failed in Safari, Chrome and Edge. The cause and Stage 2 verification remain open.
+- **Render cold starts.** The free instance sleeps after 15 minutes without inbound traffic. The first request can take about a minute while the instance wakes. If a request fails during startup, wait for the [health check](https://adhd-ladder-api.onrender.com/api/healthz) to respond and try again. [Render Free documentation](https://render.com/docs/free#spinning-down-on-idle)
+
+## About the developer
+
+Built by [Dara Rangel](https://github.com/28Dara).
