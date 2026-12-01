@@ -33,6 +33,10 @@ export interface AuthResult {
   error: string | null
 }
 
+export interface SignUpResult extends AuthResult {
+  accountCreated: boolean
+}
+
 interface AuthContextValue {
   session: Session | null
   user: UserProfile | null
@@ -42,7 +46,7 @@ interface AuthContextValue {
   signUp: (
     credentials: SignUpCredentials,
     signal: AbortSignal,
-  ) => Promise<AuthResult>
+  ) => Promise<SignUpResult>
   signInWithPassword: (
     credentials: AuthCredentials,
     signal: AbortSignal,

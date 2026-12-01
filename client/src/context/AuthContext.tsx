@@ -7,6 +7,7 @@ import {
   type AuthResult,
   type Session,
   type SignUpCredentials,
+  type SignUpResult,
 } from './authContextValue'
 
 const tokenKey = 'adhd-ladder:access-token'
@@ -192,24 +193,44 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signUp(
     credentials: SignUpCredentials,
     viewSignal: AbortSignal,
-  ): Promise<AuthResult> {
+  ): Promise<SignUpResult> {
+    const previousToken = storedToken()
     const signal = AbortSignal.any([beginRequest(), viewSignal])
     try {
       await api.signUp(credentials, signal)
-      return signal.aborted ? interrupted : { session: null, error: null }
     } catch (error) {
-      return signal.aborted
-        ? interrupted
-        : { session: null, error: authErrorMessage(error) }
+      const result =
+        signal.aborted || storedToken() !== previousToken
+          ? interrupted
+          : { session: null, error: authErrorMessage(error) }
+      return { ...result, accountCreated: false }
     }
+
+    const { email, password } = credentials
+    const result = await authenticate(
+      { email, password },
+      signal,
+      previousToken,
+    )
+    return { ...result, accountCreated: true }
   }
 
-  async function signInWithPassword(
+  function signInWithPassword(
     credentials: AuthCredentials,
     viewSignal: AbortSignal,
   ): Promise<AuthResult> {
     const previousToken = storedToken()
     const signal = AbortSignal.any([beginRequest(), viewSignal])
+    return authenticate(credentials, signal, previousToken, true)
+  }
+
+  async function authenticate(
+    credentials: AuthCredentials,
+    signal: AbortSignal,
+    previousToken: string | null,
+    recoverUnverifiedSession = false,
+  ): Promise<AuthResult> {
+    if (signal.aborted || storedToken() !== previousToken) return interrupted
     let token: string | undefined
     try {
       token = await api.signIn(credentials, signal)
@@ -220,7 +241,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { session: { user: session.user }, error: null }
     } catch (error) {
       if (signal.aborted || storedToken() !== previousToken) return interrupted
-      if (token && !isUnauthorized(error) && tokenExpiry(token) > Date.now()) {
+      if (
+        recoverUnverifiedSession &&
+        token &&
+        !isUnauthorized(error) &&
+        tokenExpiry(token) > Date.now()
+      ) {
         try {
           window.localStorage.setItem(tokenKey, token)
           setState({ ...signedOut, sessionError: unavailableMessage })

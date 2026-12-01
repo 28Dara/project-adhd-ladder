@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type SubmitEvent,
-} from 'react'
+import { useLayoutEffect, useRef, useState, type SubmitEvent } from 'react'
 import { Link } from 'react-router'
 import { DISPLAY_NAME_MAX_LENGTH } from '../../config/displayName'
 import { useAuth } from '../../hooks/useAuth'
@@ -67,14 +61,16 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
     error: boolean
     text: string
     field?: 'displayName' | 'passwordConfirmation'
+    accountCreated?: true
   } | null>(null)
   const displayNameInput = useRef<HTMLInputElement>(null)
   const confirmationInput = useRef<HTMLInputElement>(null)
   const mounted = useRef(false)
   const pending = useRef<AbortController | null>(null)
   const isSignUp = mode === 'signup'
+  const accountCreated = feedback?.accountCreated === true
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     mounted.current = true
     return () => {
       mounted.current = false
@@ -92,10 +88,11 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (isSubmitting) return
+    if (pending.current || accountCreated) return
 
+    const form = event.currentTarget
     try {
-      const fields = new FormData(event.currentTarget)
+      const fields = new FormData(form)
       const credentials = {
         email: String(fields.get('email')).trim(),
         password: String(fields.get('password')),
@@ -143,19 +140,25 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
       const controller = new AbortController()
       pending.current = controller
 
-      const { session, error } = isSignUp
+      const result = isSignUp
         ? await signUp({ ...credentials, displayName }, controller.signal)
         : await signInWithPassword(credentials, controller.signal)
       if (!mounted.current) return
 
-      if (error) {
+      const { session, error } = result
+      if (!session && 'accountCreated' in result && result.accountCreated) {
+        form.reset()
+        setFeedback({
+          error: true,
+          text: 'Your account was created, but we couldn’t log you in automatically. Please log in to continue.',
+          accountCreated: true,
+        })
+      } else if (error) {
         setFeedback({ error: true, text: error })
       } else if (!session) {
         setFeedback({
-          error: !isSignUp,
-          text: isSignUp
-            ? 'Your registration was received. Try logging in to start a session.'
-            : 'We could not start a session. Please try again.',
+          error: true,
+          text: 'We could not start a session. Please try again.',
         })
       }
     } catch {
@@ -166,6 +169,7 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
         })
       }
     } finally {
+      pending.current = null
       if (mounted.current) setIsSubmitting(false)
     }
   }
@@ -196,7 +200,11 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
           </h1>
 
           <form onSubmit={handleSubmit}>
-            <fieldset className="auth-page__fields" disabled={isSubmitting}>
+            <fieldset
+              className="auth-page__fields"
+              disabled={isSubmitting || accountCreated}
+              hidden={accountCreated}
+            >
               <div className="auth-page__field">
                 <label htmlFor="auth-email">
                   {isSignUp ? 'First enter your email!' : 'Enter your email!'}
@@ -331,7 +339,8 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
             <button
               className="auth-page__submit"
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || accountCreated}
+              hidden={accountCreated}
             >
               {isSubmitting
                 ? isSignUp
@@ -342,7 +351,10 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
           </form>
 
           <p className="auth-page__switch">
-            {isSignUp ? 'Already have an account?' : 'Don’t have an account?'}{' '}
+            {!accountCreated &&
+              (isSignUp
+                ? 'Already have an account? '
+                : 'Don’t have an account? ')}
             <Link to={isSignUp ? '/login' : '/signup'}>
               {isSignUp ? 'Log in' : 'Sign up'}
             </Link>

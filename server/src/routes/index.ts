@@ -17,7 +17,7 @@ export function createApiRouter(jwtSecret: string | undefined) {
   const router = Router()
   router.post(
     '/signup',
-    limitByIp(5, 60 * minuteMs, 'Too many signup attempts. Try again later.'),
+    limitByIp(15, 60 * minuteMs, 'Too many signup attempts. Try again later.'),
   )
   router.post(
     '/signin',
