@@ -4,6 +4,7 @@ import {
   rejectAuthentication,
   requireAuth,
 } from '../middleware/require-auth.js'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { User } from '../models/user.js'
 import { readAuthBody } from '../utils/credentials.js'
 import { HttpError } from '../utils/errors.js'
@@ -20,7 +21,7 @@ const getProfile: AuthenticatedHandler = (_request, response) => {
 const updateProfile: AuthenticatedHandler = async (request, response) => {
   const body = readAuthBody(request.body)
   if (Object.keys(body).length !== 1 || !Object.hasOwn(body, 'displayName')) {
-    throw new HttpError(400, 'Only displayName can be updated.')
+    throw new HttpError(400, ERROR_MESSAGES.PROFILE_FIELDS)
   }
 
   const displayName = readDisplayName(body.displayName)

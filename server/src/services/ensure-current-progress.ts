@@ -1,5 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { type ClientSession, Types } from 'mongoose'
+import {
+  ERROR_MESSAGES,
+  PROGRESS_MISSING_MESSAGE,
+} from '../config/error-messages.js'
 import { runProgressTransaction } from '../db/progress-transaction.js'
 import { Progress } from '../models/progress.js'
 import { accountCalendar } from '../models/user.js'
@@ -22,8 +26,7 @@ async function readProgress(
   session: ClientSession | null = null,
 ) {
   const progress = await Progress.findOne({ owner }).session(session).lean()
-  if (!progress)
-    throw new Error('Progress is missing for the authenticated account.')
+  if (!progress) throw new Error(PROGRESS_MISSING_MESSAGE)
   return progress
 }
 
@@ -78,7 +81,7 @@ export async function ensureCurrentProgress(
         { session, returnDocument: 'after', updatePipeline: true },
       ).lean()
     },
-    'Progress closure is temporarily unavailable.',
+    ERROR_MESSAGES.CLOSURE_UNAVAILABLE,
     (saved) => saved.activeDate === today(),
   )
 }

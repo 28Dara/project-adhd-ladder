@@ -1,4 +1,9 @@
 import { Types } from 'mongoose'
+import { MAX_LADDER_CARDS, MIN_LADDER_CARDS } from '../config/constants.js'
+import {
+  ERROR_MESSAGES,
+  PROGRESS_MISSING_MESSAGE,
+} from '../config/error-messages.js'
 import { Progress } from '../models/progress.js'
 import { databaseAccountDate } from '../utils/account-date.js'
 import { dayChangedError } from '../utils/day-token.js'
@@ -23,7 +28,7 @@ function updatedCards(cards: string, change: CardChange) {
     const card = { _id: change.id, title: change.title, checked: false }
     return {
       $cond: [
-        { $lt: [{ $size: cards }, 4] },
+        { $lt: [{ $size: cards }, MAX_LADDER_CARDS] },
         { $concatArrays: [cards, { $literal: [card] }] },
         cards,
       ],
@@ -34,7 +39,7 @@ function updatedCards(cards: string, change: CardChange) {
   if (change.kind === 'delete') {
     return {
       $cond: [
-        { $gt: [{ $size: cards }, 1] },
+        { $gt: [{ $size: cards }, MIN_LADDER_CARDS] },
         { $filter: { input: cards, as: 'card', cond: { $not: [isTarget] } } },
         cards,
       ],
@@ -72,7 +77,7 @@ async function explainUnmatchedWrite(
 ): Promise<never> {
   if (change.kind === 'create') {
     if (!(await Progress.exists({ owner }))) {
-      throw new Error('Progress is missing for the authenticated account.')
+      throw new Error(PROGRESS_MISSING_MESSAGE)
     }
   } else {
     // Both indexed paths are needed to distinguish a missing card from a foreign card.
@@ -85,10 +90,10 @@ async function explainUnmatchedWrite(
       .select('owner activities.cards._id learning.cards._id -_id')
       .lean()
     if (cardOwner && !cardOwner.owner.equals(owner)) {
-      throw new HttpError(403, 'Access to this card is forbidden.')
+      throw new HttpError(403, ERROR_MESSAGES.CARD_FORBIDDEN)
     }
     if (!cardOwner?.[ladder].cards.some((card) => card._id.equals(change.id))) {
-      throw new HttpError(404, 'Card not found.')
+      throw new HttpError(404, ERROR_MESSAGES.CARD_NOT_FOUND)
     }
   }
 
@@ -149,10 +154,10 @@ export async function mutateProgressCard(
       card._id.equals(change.id),
     )
     if (change.kind === 'create' && !cardExists) {
-      throw new HttpError(409, 'A ladder can contain at most four cards.')
+      throw new HttpError(409, ERROR_MESSAGES.CARD_LIMIT_REACHED)
     }
     if (change.kind === 'delete' && cardExists) {
-      throw new HttpError(409, 'A ladder must keep at least one card.')
+      throw new HttpError(409, ERROR_MESSAGES.LAST_CARD)
     }
   }
 

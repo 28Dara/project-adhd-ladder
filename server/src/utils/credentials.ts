@@ -1,11 +1,14 @@
+import {
+  MAX_PASSWORD_BYTES,
+  MIN_PASSWORD_CHARACTERS,
+} from '../config/constants.js'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { emailMaxLength, emailPattern } from '../models/user.js'
 import { HttpError } from './errors.js'
 
-export const bcryptCost = 10
-
 export function readAuthBody(body: unknown): Record<string, unknown> {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) {
-    throw new HttpError(400, 'A JSON object is required.')
+    throw new HttpError(400, ERROR_MESSAGES.JSON_OBJECT_REQUIRED)
   }
   return body as Record<string, unknown>
 }
@@ -17,17 +20,14 @@ export function readCredentials({ email, password }: Record<string, unknown>) {
     normalizedEmail.length > emailMaxLength ||
     !emailPattern.test(normalizedEmail)
   ) {
-    throw new HttpError(400, 'A valid email is required.')
+    throw new HttpError(400, ERROR_MESSAGES.INVALID_EMAIL)
   }
   if (
     typeof password !== 'string' ||
-    Buffer.byteLength(password, 'utf8') > 72 ||
-    [...password].length < 6
+    Buffer.byteLength(password, 'utf8') > MAX_PASSWORD_BYTES ||
+    [...password].length < MIN_PASSWORD_CHARACTERS
   ) {
-    throw new HttpError(
-      400,
-      'Password must have at least 6 characters and at most 72 UTF-8 bytes.',
-    )
+    throw new HttpError(400, ERROR_MESSAGES.INVALID_PASSWORD)
   }
   return { email: normalizedEmail, password }
 }

@@ -7,12 +7,44 @@ import type {
 export class AuthApiError extends Error {
   readonly status: number
   readonly code?: string
+  readonly publicMessage?: string
 
-  constructor(status: number, code?: string) {
+  constructor(status: number, code?: string, publicMessage?: string) {
     super('API request failed.')
     this.status = status
     this.code = code
+    this.publicMessage = publicMessage
   }
+}
+
+const credentialMessages = [
+  'A JSON object is required.',
+  'A valid email is required.',
+  'Password must have at least 6 characters and at most 72 UTF-8 bytes.',
+]
+
+// The API message is displayed only when it matches the public contract for the request.
+const publicAuthMessages: Record<string, Partial<Record<number, string[]>>> = {
+  'POST /signup': {
+    400: [
+      ...credentialMessages,
+      'Display name must contain 1 to 15 characters.',
+      'A valid time zone is required.',
+    ],
+    409: ['An account with this email already exists.'],
+    429: ['Too many signup attempts. Try again later.'],
+  },
+  'POST /signin': {
+    400: credentialMessages,
+    401: ['Invalid email or password.'],
+    429: ['Too many sign-in attempts. Try again later.'],
+  },
+  'PATCH /users/me': {
+    400: [
+      'Only displayName can be updated.',
+      'Display name must contain 1 to 15 characters.',
+    ],
+  },
 }
 
 const apiBase = (import.meta.env.VITE_API_URL?.trim() || '/api').replace(
@@ -48,16 +80,22 @@ export async function request(
     redirect: 'error',
   })
   if (!response.ok) {
+    const { status } = response
+    const allowed = publicAuthMessages[`${method} ${path}`]?.[status]
     const error: unknown =
-      response.status === 409 ? await response.json().catch(() => null) : null
+      allowed || status === 409 ? await response.json().catch(() => null) : null
+    if (typeof error !== 'object' || error === null)
+      throw new AuthApiError(status)
     const code =
-      error &&
-      typeof error === 'object' &&
-      'code' in error &&
-      typeof error.code === 'string'
+      status === 409 && 'code' in error && typeof error.code === 'string'
         ? error.code
         : undefined
-    throw new AuthApiError(response.status, code)
+    const message = 'message' in error ? error.message : undefined
+    const publicMessage =
+      typeof message === 'string' && allowed?.includes(message)
+        ? message
+        : undefined
+    throw new AuthApiError(status, code, publicMessage)
   }
   return response.json()
 }

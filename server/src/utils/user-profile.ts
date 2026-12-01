@@ -1,4 +1,5 @@
 import type { Types } from 'mongoose'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { displayNameMaxLength } from '../models/user.js'
 import { HttpError } from './errors.js'
 
@@ -27,7 +28,7 @@ export function readDisplayName(value: unknown): string {
   if (!displayName || displayName.length > displayNameMaxLength) {
     throw new HttpError(
       400,
-      `Display name must contain 1 to ${displayNameMaxLength} characters.`,
+      ERROR_MESSAGES.INVALID_DISPLAY_NAME(displayNameMaxLength),
     )
   }
   return displayName

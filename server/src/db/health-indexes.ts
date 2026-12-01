@@ -1,6 +1,7 @@
 import { mongo } from 'mongoose'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { Health } from '../models/health.js'
-import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
+import { HttpError } from '../utils/errors.js'
 
 export async function requireHealthIndexes(): Promise<void> {
   try {
@@ -30,5 +31,5 @@ export async function requireHealthIndexes(): Promise<void> {
       throw error
     }
   }
-  throw new HttpError(503, databaseUnavailableMessage)
+  throw new HttpError(503, ERROR_MESSAGES.DATABASE_UNAVAILABLE)
 }

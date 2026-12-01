@@ -2,6 +2,7 @@ import {
   maxQuoteAuthorLength,
   maxQuoteTextLength,
 } from '../models/daily-quote.js'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { HttpError } from '../utils/errors.js'
 
 const quoteUrl = 'https://dummyjson.com/quotes/random'
@@ -54,6 +55,6 @@ export async function fetchRandomQuote() {
     }
     return { providerId: data.id, text, author }
   } catch {
-    throw new HttpError(502, 'Quote provider is temporarily unavailable.')
+    throw new HttpError(502, ERROR_MESSAGES.QUOTE_PROVIDER_UNAVAILABLE)
   }
 }

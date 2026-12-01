@@ -1,4 +1,5 @@
 import { type ClientSession, mongo } from 'mongoose'
+import { MAX_PROGRESS_TRANSACTION_ATTEMPTS } from '../config/constants.js'
 import { Progress } from '../models/progress.js'
 import { HttpError } from '../utils/errors.js'
 
@@ -9,7 +10,11 @@ export async function runProgressTransaction<T>(
 ): Promise<T> {
   const session = await Progress.startSession()
   try {
-    for (let attempt = 0; attempt < 5; attempt += 1) {
+    for (
+      let attempt = 0;
+      attempt < MAX_PROGRESS_TRANSACTION_ATTEMPTS;
+      attempt += 1
+    ) {
       session.startTransaction({
         readConcern: { level: 'snapshot' },
         writeConcern: { w: 'majority' },

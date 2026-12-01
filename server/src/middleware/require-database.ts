@@ -1,10 +1,11 @@
 import type { RequestHandler } from 'express'
 import mongoose from 'mongoose'
-import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
+import { HttpError } from '../utils/errors.js'
 
 export function assertDatabaseAvailable(): void {
   if (mongoose.connection.readyState !== mongoose.STATES.connected) {
-    throw new HttpError(503, databaseUnavailableMessage)
+    throw new HttpError(503, ERROR_MESSAGES.DATABASE_UNAVAILABLE)
   }
 }
 

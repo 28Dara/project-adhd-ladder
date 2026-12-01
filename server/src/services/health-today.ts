@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { requireHealthIndexes } from '../db/health-indexes.js'
 import { runProgressTransaction } from '../db/progress-transaction.js'
 import { Health, type HealthChecks, type HealthGoal } from '../models/health.js'
@@ -116,5 +117,5 @@ export async function setHealthGoal(
       .lean()
       .orFail()
     return healthSnapshot(current, registeredOn, [saved])
-  }, 'Health is temporarily unavailable.')
+  }, ERROR_MESSAGES.HEALTH_UNAVAILABLE)
 }

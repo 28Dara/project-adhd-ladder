@@ -1,10 +1,11 @@
 import bcrypt from 'bcrypt'
 import mongoose from 'mongoose'
+import { BCRYPT_COST } from '../config/constants.js'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { requireSignupIndexes } from '../db/signup-indexes.js'
 import { User } from '../models/user.js'
 import { accountDateKey } from '../utils/account-date.js'
-import { bcryptCost } from '../utils/credentials.js'
-import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
+import { HttpError } from '../utils/errors.js'
 import { toUserProfile } from '../utils/user-profile.js'
 import { initializeProgress } from './initialize-progress.js'
 
@@ -22,13 +23,13 @@ export async function registerUser({
   calendar,
 }: SignupInput) {
   await requireSignupIndexes()
-  const passwordHash = await bcrypt.hash(password, bcryptCost)
+  const passwordHash = await bcrypt.hash(password, BCRYPT_COST)
   const createdAt = new Date()
   const timeZone = calendar.resolvedOptions().timeZone
   const activeDate = accountDateKey(calendar, createdAt)
 
   if (User.db.readyState !== mongoose.STATES.connected) {
-    throw new HttpError(503, databaseUnavailableMessage)
+    throw new HttpError(503, ERROR_MESSAGES.DATABASE_UNAVAILABLE)
   }
   return User.db.transaction(async (session) => {
     const user = new User({
@@ -46,7 +47,7 @@ export async function registerUser({
         error.code === 11000 &&
         error.keyPattern?.email === 1
       ) {
-        throw new HttpError(409, 'An account with this email already exists.')
+        throw new HttpError(409, ERROR_MESSAGES.ACCOUNT_EXISTS)
       }
       throw error
     }

@@ -77,6 +77,7 @@ function isUnauthorized(error: unknown) {
 
 function authErrorMessage(error: unknown) {
   if (!(error instanceof api.AuthApiError)) return unavailableMessage
+  if (error.publicMessage) return error.publicMessage
   switch (error.status) {
     case 400:
       return 'Check your email, password and other required fields.'
@@ -114,13 +115,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState(signedOut)
   }, [])
 
-  const token = state.session?.token
+  const verifiedToken = state.session?.token
   const requestAuthenticated = useCallback<AuthenticatedRequest>(
     async (path, signal, options) => {
+      const token = storedToken()
       const sessionSignal = pending.current?.signal
       if (
         !token ||
-        storedToken() !== token ||
+        token !== verifiedToken ||
         !sessionSignal ||
         sessionSignal.aborted
       ) {
@@ -138,7 +140,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw error
       }
     },
-    [token, discardToken],
+    [verifiedToken, discardToken],
   )
 
   const retrySession = useCallback(async () => {
@@ -271,28 +273,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function updateDisplayName(displayName: string) {
     const session = state.session
+    const token = storedToken()
     const signal = pending.current?.signal
-    if (
-      !session ||
-      !signal ||
-      signal.aborted ||
-      storedToken() !== session.token
-    ) {
+    if (!session || !signal || signal.aborted || token !== session.token) {
       return 'Your session has changed. Please try again.'
     }
     if (savingProfile.current === signal)
       return 'A profile update is already in progress.'
     savingProfile.current = signal
     try {
-      const user = await api.patchProfile(session.token, displayName, signal)
-      if (signal.aborted || storedToken() !== session.token)
+      const user = await api.patchProfile(token, displayName, signal)
+      if (signal.aborted || storedToken() !== token)
         return 'Your session has changed.'
       if (user.id !== session.user.id)
         return 'Could not update your username. Please try again.'
       setState({ ...signedOut, session: { ...session, user } })
       return null
     } catch (error) {
-      if (!signal.aborted && isUnauthorized(error)) discardToken(session.token)
+      if (!signal.aborted && isUnauthorized(error)) discardToken(token)
+      if (error instanceof api.AuthApiError && error.publicMessage)
+        return error.publicMessage
       return 'Could not update your username. Please try again.'
     } finally {
       if (savingProfile.current === signal) savingProfile.current = null

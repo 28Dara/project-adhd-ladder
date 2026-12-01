@@ -1,4 +1,5 @@
 import { Schema, model } from 'mongoose'
+import { MAX_LADDER_CARDS, MIN_LADDER_CARDS } from '../config/constants.js'
 import { normalizeCardTitle } from '../utils/card-title.js'
 
 const nonnegativeInteger = {
@@ -35,7 +36,9 @@ const ladderSchema = new Schema(
       castNonArrays: false,
       validate: {
         validator: (cards: unknown[]) =>
-          cards.length >= 1 && cards.length <= 4 && cards.every(Boolean),
+          cards.length >= MIN_LADDER_CARDS &&
+          cards.length <= MAX_LADDER_CARDS &&
+          cards.every(Boolean),
         message: 'A ladder must contain one to four non-null cards.',
       },
     },

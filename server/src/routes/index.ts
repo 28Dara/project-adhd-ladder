@@ -1,4 +1,12 @@
 import { json, Router } from 'express'
+import {
+  JSON_BODY_LIMIT,
+  SIGNIN_ATTEMPT_LIMIT,
+  SIGNIN_WINDOW_MS,
+  SIGNUP_ATTEMPT_LIMIT,
+  SIGNUP_WINDOW_MS,
+} from '../config/constants.js'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { limitByIp } from '../middleware/rate-limit.js'
 import { requireAuth } from '../middleware/require-auth.js'
 import { requireDatabase } from '../middleware/require-database.js'
@@ -11,19 +19,25 @@ import { createSignin } from './signin.js'
 import { signup } from './signup.js'
 import { createUsersRouter } from './users.js'
 
-const minuteMs = 60_000
-
 export function createApiRouter(jwtSecret: string | undefined) {
   const router = Router()
   router.post(
     '/signup',
-    limitByIp(15, 60 * minuteMs, 'Too many signup attempts. Try again later.'),
+    limitByIp(
+      SIGNUP_ATTEMPT_LIMIT,
+      SIGNUP_WINDOW_MS,
+      ERROR_MESSAGES.SIGNUP_RATE_LIMIT,
+    ),
   )
   router.post(
     '/signin',
-    limitByIp(10, 15 * minuteMs, 'Too many sign-in attempts. Try again later.'),
+    limitByIp(
+      SIGNIN_ATTEMPT_LIMIT,
+      SIGNIN_WINDOW_MS,
+      ERROR_MESSAGES.SIGNIN_RATE_LIMIT,
+    ),
   )
-  router.use(json({ limit: '16kb' }))
+  router.use(json({ limit: JSON_BODY_LIMIT }))
   router.post('/signup', requireDatabase, signup)
   router.post('/signin', requireDatabase, createSignin(jwtSecret))
 
@@ -60,7 +74,7 @@ export function createApiRouter(jwtSecret: string | undefined) {
   )
 
   router.use((_request, _response, next) => {
-    next(new HttpError(404, 'API route not found.'))
+    next(new HttpError(404, ERROR_MESSAGES.ROUTE_NOT_FOUND))
   })
 
   return router

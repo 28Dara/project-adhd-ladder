@@ -1,3 +1,4 @@
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import type { AuthenticatedHandler } from '../middleware/require-auth.js'
 import { healthGoals, type HealthGoal } from '../models/health.js'
 import { getHealthToday, setHealthGoal } from '../services/health-today.js'
@@ -24,10 +25,7 @@ export const patchHealth: AuthenticatedHandler = async (request, response) => {
     !isHealthGoal(goal) ||
     typeof checked !== 'boolean'
   ) {
-    throw new HttpError(
-      400,
-      'Expected a Health goal and a boolean checked value.',
-    )
+    throw new HttpError(400, ERROR_MESSAGES.HEALTH_FIELDS)
   }
   response.json(
     await setHealthGoal(response.locals.currentUser, token, goal, checked),

@@ -1,4 +1,5 @@
 import { type ClientSession, Types } from 'mongoose'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { runProgressTransaction } from '../db/progress-transaction.js'
 import { requireQuoteIndexes } from '../db/quote-indexes.js'
 import { DailyQuote } from '../models/daily-quote.js'
@@ -130,7 +131,7 @@ export async function revealQuoteToday(account: Account, dayToken: string) {
       .orFail()
     assertSameDay()
     return saved
-  }, 'Daily quotes are temporarily unavailable.')
+  }, ERROR_MESSAGES.QUOTES_UNAVAILABLE)
 
   assertSameDay()
   return quoteSnapshot(quote)

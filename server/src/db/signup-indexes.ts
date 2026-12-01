@@ -1,7 +1,8 @@
 import mongoose, { type mongo } from 'mongoose'
+import { ERROR_MESSAGES } from '../config/error-messages.js'
 import { Progress } from '../models/progress.js'
 import { User } from '../models/user.js'
-import { databaseUnavailableMessage, HttpError } from '../utils/errors.js'
+import { HttpError } from '../utils/errors.js'
 
 function hasIndex(
   indexes: mongo.IndexDescriptionInfo[],
@@ -39,5 +40,5 @@ export async function requireSignupIndexes(): Promise<void> {
     ))
       throw error
   }
-  throw new HttpError(503, databaseUnavailableMessage)
+  throw new HttpError(503, ERROR_MESSAGES.DATABASE_UNAVAILABLE)
 }
