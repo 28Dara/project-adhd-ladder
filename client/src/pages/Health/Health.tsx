@@ -18,12 +18,13 @@ export default function Health() {
       <RoutePanel
         title={health.readError ? 'Could not load Health' : 'Loading Health…'}
         busy={!health.readError}
+        progressive
       >
         {health.readError && (
           <button
             className="route-panel__retry"
             type="button"
-            onClick={health.refresh}
+            onClick={health.retryRead}
           >
             Try again
           </button>

@@ -188,6 +188,11 @@ export function useDailyResource<
     return () => window.clearTimeout(timer)
   }, [expiresAt, invalidateExpired, refresh, refreshProgress, route])
 
+  function retryRead() {
+    setReadError(undefined)
+    void refresh()
+  }
+
   return {
     value,
     readError,
@@ -196,6 +201,7 @@ export function useDailyResource<
       pending && pending.token === token && pending.route === route,
     ),
     refresh,
+    retryRead,
     mutate,
   }
 }

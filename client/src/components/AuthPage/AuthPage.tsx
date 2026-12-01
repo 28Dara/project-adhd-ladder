@@ -9,6 +9,7 @@ import { Link } from 'react-router'
 import { DISPLAY_NAME_MAX_LENGTH } from '../../config/displayName'
 import { useAuth } from '../../hooks/useAuth'
 import Header from '../Header/Header'
+import LoadingMessage from '../LoadingMessage/LoadingMessage'
 import './AuthPage.css'
 
 const stairs = [
@@ -312,6 +313,11 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
               )}
             </fieldset>
 
+            <div role="status">
+              {isSubmitting && (
+                <LoadingMessage className="auth-page__message" />
+              )}
+            </div>
             {feedback && (
               <p
                 id="auth-feedback"

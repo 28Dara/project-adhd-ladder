@@ -20,19 +20,29 @@ export function AuthSessionBoundary() {
   const { isLoading, sessionError, retrySession } = useAuth()
   const context = useOutletContext<LadderRouteContext>()
 
-  if (isLoading) return <RoutePanel title="Checking your session…" busy />
-
-  if (sessionError) {
+  if (isLoading || sessionError) {
     return (
-      <RoutePanel title="Could not restore your session">
-        <p role="alert">{sessionError}</p>
-        <button
-          className="route-panel__retry"
-          type="button"
-          onClick={retrySession}
-        >
-          Try again
-        </button>
+      <RoutePanel
+        title={
+          isLoading
+            ? 'Checking your session…'
+            : 'Could not restore your session'
+        }
+        busy={isLoading}
+        progressive
+      >
+        {sessionError && (
+          <>
+            <p role="alert">{sessionError}</p>
+            <button
+              className="route-panel__retry"
+              type="button"
+              onClick={retrySession}
+            >
+              Try again
+            </button>
+          </>
+        )}
       </RoutePanel>
     )
   }
@@ -176,7 +186,9 @@ function PrivateLayout({
   onLogout: () => void
 }) {
   const { updateDisplayName } = useAuth()
-  const { snapshot, readError, notice, refresh } = ladderSession.progress
+  const { snapshot, readError, notice, refresh, retryRead } =
+    ladderSession.progress
+  const { pathname } = useLocation()
   const isSigningOut = logout.status === 'pending'
 
   return (
@@ -202,14 +214,16 @@ function PrivateLayout({
       )}
       {!snapshot ? (
         <RoutePanel
+          key={pathname}
           title={readError ? 'Could not load progress' : 'Loading progress…'}
           busy={!readError}
+          progressive
         >
           {readError && (
             <button
               className="route-panel__retry"
               type="button"
-              onClick={refresh}
+              onClick={retryRead}
             >
               Try again
             </button>

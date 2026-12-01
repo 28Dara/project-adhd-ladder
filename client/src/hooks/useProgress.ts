@@ -174,5 +174,10 @@ export function useProgress(route: string | null) {
     }
   }
 
-  return { snapshot, readError, notice, isSaving, refresh, mutate }
+  function retryRead() {
+    setReadError(null)
+    void refresh()
+  }
+
+  return { snapshot, readError, notice, isSaving, refresh, retryRead, mutate }
 }
