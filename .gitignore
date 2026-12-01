@@ -27,17 +27,21 @@ dist-ssr
 *.sw?
 
 # Internal project records and historical resources
+/AGENTS.md
 /.ua/
 /supabase/
 /docs/Architect.md
 /docs/dossier.md
 /docs/plan-de-trabajo.md
 /docs/07-AUD-cumplimiento-academico.md
+/docs/Etapa_2_checklist.md
 /docs/Etapa-1.2-Conectar-una-API-third-party.txt
+/docs/design/ADHD-Ladder-Paleta-v1.pdf
 
 # Optional local development resources
 /docs/design/mockups/
-/.agents/skills/
+/.agents/
+/screenshots/
 /skills-lock.json
 /.impeccable/
 /client/src/images/stairs-only.webp

@@ -168,7 +168,7 @@ npm run build
 
 ## Deployment and maintenance
 
-Use the public links at the top of this README to verify the demo. For academic review, follow the [TripleTen Stage 2 checklist](docs/Etapa_2_checklist.md) and submit the pull request from `stage-fullstack` to `main`.
+Use the public links at the top of this README to verify the demo. For TripleTen Stage 2 review, submit the pull request from `stage-fullstack` to `main`.
 
 <details>
 <summary>Hosting plans, quotas and maintenance</summary>
