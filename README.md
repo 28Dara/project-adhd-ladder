@@ -170,6 +170,8 @@ npm run build
 
 `npm test` builds the server and runs 15 tests with Node's test runner. The suites cover [day closure and streaks](server/test/close-progress.test.mjs), [Health level calculations](server/test/health-levels.test.mjs) and [credential validation](server/test/credentials.test.mjs). The [GitHub Actions workflow](.github/workflows/ci.yml) installs from the lockfile and runs lint, format, build and tests on `main` and `stage-fullstack`.
 
+**iPhone Safari (QA-02).** The card interaction issue is resolved. Creating, renaming and deleting cards were verified in development and production using Safari on the physical iPhone running iOS 27.2.1.
+
 ## Deployment and maintenance
 
 Use the public links at the top of this README to verify the demo. TripleTen approved the Stage 2 submission. The review pull request targets `main` from `stage-fullstack`.
@@ -187,7 +189,6 @@ Plan details were checked on **November 30, 2026** and may change.
 
 ## Known limitations
 
-- **iPhone Safari (QA-02).** Creating, renaming and deleting cards worked in local development on the physical iPhone tested with Safari on iOS 27.2.1. Production verification of the fix is pending.
 - **Render cold starts.** The free instance sleeps after 15 minutes without inbound traffic. The first request can take about a minute while the instance wakes. If a request fails during startup, wait for the [health check](https://adhd-ladder-api.onrender.com/api/healthz) to respond and try again. [Render Free documentation](https://render.com/docs/free#spinning-down-on-idle)
 
 ## About the developer
