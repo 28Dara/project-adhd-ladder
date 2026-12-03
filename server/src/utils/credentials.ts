@@ -13,7 +13,10 @@ export function readAuthBody(body: unknown): Record<string, unknown> {
   return body as Record<string, unknown>
 }
 
-export function readCredentials({ email, password }: Record<string, unknown>) {
+export function readCredentials(
+  { email, password }: Record<string, unknown>,
+  operation: keyof typeof MIN_PASSWORD_CHARACTERS,
+) {
   const normalizedEmail =
     typeof email === 'string' ? email.trim().toLowerCase() : ''
   if (
@@ -22,12 +25,17 @@ export function readCredentials({ email, password }: Record<string, unknown>) {
   ) {
     throw new HttpError(400, ERROR_MESSAGES.INVALID_EMAIL)
   }
+  const minimum = MIN_PASSWORD_CHARACTERS[operation]
   if (
     typeof password !== 'string' ||
     Buffer.byteLength(password, 'utf8') > MAX_PASSWORD_BYTES ||
-    [...password].length < MIN_PASSWORD_CHARACTERS
+    [...password].length < minimum
   ) {
-    throw new HttpError(400, ERROR_MESSAGES.INVALID_PASSWORD)
+    throw new HttpError(
+      400,
+      ERROR_MESSAGES.INVALID_PASSWORD(minimum),
+      'INVALID_PASSWORD',
+    )
   }
   return { email: normalizedEmail, password }
 }

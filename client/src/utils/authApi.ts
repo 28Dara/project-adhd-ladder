@@ -20,8 +20,9 @@ export class AuthApiError extends Error {
 const credentialMessages = [
   'A JSON object is required.',
   'A valid email is required.',
-  'Password must have at least 6 characters and at most 72 UTF-8 bytes.',
 ]
+const invalidPasswordMessage =
+  /^Password must have at least [1-9]\d{0,2} characters and at most [1-9]\d{0,2} UTF-8 bytes\.$/u
 
 // The API message is displayed only when it matches the public contract for the request.
 const publicAuthMessages: Record<string, Partial<Record<number, string[]>>> = {
@@ -81,21 +82,36 @@ export async function request(
   })
   if (!response.ok) {
     const { status } = response
-    const allowed = publicAuthMessages[`${method} ${path}`]?.[status]
+    const requestKey = `${method} ${path}`
+    const allowed = publicAuthMessages[requestKey]?.[status]
     const error: unknown =
       allowed || status === 409 ? await response.json().catch(() => null) : null
     if (typeof error !== 'object' || error === null)
       throw new AuthApiError(status)
     const code =
-      status === 409 && 'code' in error && typeof error.code === 'string'
-        ? error.code
-        : undefined
+      'code' in error && typeof error.code === 'string' ? error.code : undefined
     const message = 'message' in error ? error.message : undefined
+    if (code === 'INVALID_PASSWORD') {
+      if (
+        status === 400 &&
+        (requestKey === 'POST /signup' || requestKey === 'POST /signin') &&
+        typeof message === 'string' &&
+        invalidPasswordMessage.test(message)
+      ) {
+        throw new AuthApiError(status, code, message)
+      }
+      throw new AuthApiError(status)
+    }
+
     const publicMessage =
       typeof message === 'string' && allowed?.includes(message)
         ? message
         : undefined
-    throw new AuthApiError(status, code, publicMessage)
+    throw new AuthApiError(
+      status,
+      status === 409 ? code : undefined,
+      publicMessage,
+    )
   }
   return response.json()
 }

@@ -101,17 +101,6 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
       const displayName = rawName.trim()
 
       if (
-        [...credentials.password].length < 6 ||
-        new TextEncoder().encode(credentials.password).length > 72
-      ) {
-        setFeedback({
-          error: true,
-          text: 'Enter a password of at least 6 characters and at most 72 UTF-8 bytes.',
-        })
-        return
-      }
-
-      if (
         isSignUp &&
         (!displayName || rawName.length > DISPLAY_NAME_MAX_LENGTH)
       ) {
@@ -272,7 +261,6 @@ export default function AuthPage({ mode }: { mode: 'signup' | 'login' }) {
                       isSignUp ? 'new-password' : 'current-password'
                     }
                     required
-                    minLength={isSignUp ? 6 : undefined}
                     placeholder="••••••••"
                   />
                   <PasswordVisibilityButton

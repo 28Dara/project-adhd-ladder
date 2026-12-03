@@ -8,7 +8,7 @@ import { readDisplayName } from '../utils/user-profile.js'
 
 export const signup: RequestHandler = async (request, response) => {
   const body = readAuthBody(request.body)
-  const credentials = readCredentials(body)
+  const credentials = readCredentials(body, 'signup')
   const displayName = readDisplayName(body.displayName)
   const { timeZone } = body
   if (typeof timeZone !== 'string')

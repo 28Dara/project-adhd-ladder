@@ -1,8 +1,4 @@
-import {
-  MAX_CARD_TITLE_LENGTH,
-  MAX_PASSWORD_BYTES,
-  MIN_PASSWORD_CHARACTERS,
-} from './constants.js'
+import { MAX_CARD_TITLE_LENGTH, MAX_PASSWORD_BYTES } from './constants.js'
 
 export const ERROR_MESSAGES = {
   AUTH_REQUIRED: 'Authentication required.',
@@ -10,7 +6,8 @@ export const ERROR_MESSAGES = {
   SIGNIN_UNAVAILABLE: 'Sign-in temporarily unavailable.',
   INVALID_CREDENTIALS: 'Invalid email or password.',
   INVALID_EMAIL: 'A valid email is required.',
-  INVALID_PASSWORD: `Password must have at least ${MIN_PASSWORD_CHARACTERS} characters and at most ${MAX_PASSWORD_BYTES} UTF-8 bytes.`,
+  INVALID_PASSWORD: (minimum: number) =>
+    `Password must have at least ${minimum} characters and at most ${MAX_PASSWORD_BYTES} UTF-8 bytes.`,
   INVALID_TIME_ZONE: 'A valid time zone is required.',
   ACCOUNT_EXISTS: 'An account with this email already exists.',
   SIGNUP_RATE_LIMIT: 'Too many signup attempts. Try again later.',

@@ -9,7 +9,7 @@ export const JSON_BODY_LIMIT = '16kb'
 export const JWT_ALGORITHM = 'HS256'
 export const JWT_EXPIRY = '7d'
 export const BCRYPT_COST = 10
-export const MIN_PASSWORD_CHARACTERS = 6
+export const MIN_PASSWORD_CHARACTERS = { signup: 8, signin: 6 } as const
 export const MAX_PASSWORD_BYTES = 72
 
 export const MIN_LADDER_CARDS = 1

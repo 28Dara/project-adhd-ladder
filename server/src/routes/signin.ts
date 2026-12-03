@@ -22,7 +22,10 @@ export function createSignin(jwtSecret: string | undefined): RequestHandler {
   )
 
   return async (request, response) => {
-    const { email, password } = readCredentials(readAuthBody(request.body))
+    const { email, password } = readCredentials(
+      readAuthBody(request.body),
+      'signin',
+    )
     const user = await User.findOne({ email }).select('+passwordHash').lean()
     const matches = await bcrypt.compare(
       password,
