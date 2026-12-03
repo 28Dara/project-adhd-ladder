@@ -1,10 +1,5 @@
 .health__layout {
-  grid-template-areas: 'status' 'goals' 'streak' 'legend' 'artwork' 'back';
-  gap: var(--ladder-view-gap);
-}
-
-.health__layout > .ladder-artwork {
-  margin-block-start: 0;
+  grid-template-areas: 'status' 'goals' 'streak' 'legend' 'back' 'artwork';
 }
 
 .health__status {
@@ -198,9 +193,10 @@
     grid-template-areas:
       'status goals'
       'legend goals'
-      'streak back'
+      'streak .'
+      '. back'
       'artwork artwork';
-    grid-template-rows: auto 1fr auto auto;
+    grid-template-rows: auto 1fr auto auto auto;
   }
 
   .health__streak {

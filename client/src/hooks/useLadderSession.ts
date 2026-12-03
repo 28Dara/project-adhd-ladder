@@ -1,24 +1,21 @@
 import { useOutletContext } from 'react-router'
-import type { HealthCheck, HealthGoalId } from '../types/health'
-import type { DailyQuoteState } from '../types/quote'
-import type { TaskData, TaskLadder } from '../types/task'
+import type { TaskLadder } from '../types/task'
+import type {
+  HealthToday,
+  HealthGoalChange,
+  QuoteToday,
+} from '../utils/dailyLadderApi'
+import type { useDailyResource } from './useDailyResource'
+import type { useProgress } from './useProgress'
 
 type TaskDraftKey = `create:${TaskLadder}` | `rename:${string}`
 
 export interface LadderSession {
-  today: string
-  sessionStartedOn: string
-  taskData: TaskData
-  createTask: (ladder: TaskLadder, title: string) => void
-  renameTask: (taskId: string, title: string) => void
-  archiveTask: (taskId: string) => void
-  toggleTaskCompleted: (taskId: string) => void
+  progress: ReturnType<typeof useProgress>
   taskDrafts: Partial<Record<TaskDraftKey, string>>
   setTaskDraft: (key: TaskDraftKey, draft: string | undefined) => void
-  healthChecks: readonly HealthCheck[]
-  toggleHealthGoal: (goalId: HealthGoalId) => void
-  quoteState: DailyQuoteState
-  revealQuote: () => Promise<void>
+  health: ReturnType<typeof useDailyResource<HealthToday, HealthGoalChange>>
+  quote: ReturnType<typeof useDailyResource<QuoteToday | null, void>>
 }
 
 export function useLadderSession() {

@@ -1,44 +1,43 @@
 import { Link } from 'react-router'
 import LadderArtwork from '../../components/LadderArtwork/LadderArtwork'
 import LadderTooltip from '../../components/LadderPopup/LadderTooltip'
+import { HEALTH_STATUSES } from '../../config/healthPreview'
 import { lifePreview } from '../../config/lifePreview'
-import { useHealth } from '../../hooks/useHealth'
 import { useLadderSession } from '../../hooks/useLadderSession'
-import { useTasks } from '../../hooks/useTasks'
+import { useRegistrationDate } from '../../hooks/useRegistrationDate'
 import { getDaysInLadder } from '../../utils/dates'
-import { getLadderProgress, getStreakDays } from '../../utils/progress'
 import '../../styles/ladder-cards.css'
 import './Life.css'
 
 export default function Life() {
-  const { quoteState, revealQuote } = useLadderSession()
   const {
-    today: date,
-    status: healthStatus,
-    joinedOn,
-    healthByDate,
-  } = useHealth()
-  const taskData = useTasks()
-  const isQuoteLoading = quoteState.status === 'loading'
-  const progress = getLadderProgress(taskData, date)
-  const daysInLadder = getDaysInLadder(joinedOn.date, date)
-  const streak = getStreakDays(
-    taskData,
-    healthByDate,
-    date,
-    joinedOn.isSimulated ? undefined : joinedOn.date,
-  )
-  const { todaySteps, totalSteps } = progress.life
+    quote,
+    health,
+    progress: { snapshot },
+  } = useLadderSession()
+  const joinedOn = useRegistrationDate()
+  if (!snapshot) return null
+
+  const quoteError = quote.notice ?? quote.readError
+  const isQuoteLoading =
+    quote.isSaving || (quote.value === undefined && !quote.readError)
+  const healthStatus = health.value
+    ? HEALTH_STATUSES[health.value.level]
+    : undefined
+  const daysInLadder = getDaysInLadder(joinedOn.date, snapshot.activeDate)
+  const { todaySteps, totalSteps, streakDays } = snapshot.life
   const ladders = lifePreview.ladders.map((section) => {
     if ('path' in section) {
       return {
         ...section,
-        tone: healthStatus.tone,
-        caption: healthStatus.message,
+        tone: healthStatus?.tone,
+        caption:
+          healthStatus?.message ??
+          (health.readError ? 'Health status unavailable' : 'Loading Health…'),
       }
     }
 
-    const steps = progress[section.ladder].todaySteps
+    const steps = snapshot[section.ladder].todaySteps
     return {
       path: `/${section.ladder}`,
       label: section.label,
@@ -67,7 +66,9 @@ export default function Life() {
                 <path d="M9 16 27 5M17 32h20M13 48l15 11" />
               </svg>
             </p>
-            <p className="ladder-card__pill">You have a {streak}-day streak</p>
+            <p className="ladder-card__pill">
+              You have a {streakDays}-day streak
+            </p>
           </section>
 
           <section
@@ -102,7 +103,7 @@ export default function Life() {
                     >
                       {'tone' in ladder ? (
                         <span
-                          className={`life__ladder-badge life__health-badge ladder-health-tone--${ladder.tone}`}
+                          className={`life__ladder-badge life__health-badge${ladder.tone ? ` ladder-health-tone--${ladder.tone}` : ''}`}
                           aria-hidden="true"
                         />
                       ) : (
@@ -132,25 +133,30 @@ export default function Life() {
             aria-label="Motivational quote"
             aria-live="polite"
           >
-            {quoteState.status === 'success' ? (
-              <blockquote>
-                <p>{quoteState.quote.text}</p>
-              </blockquote>
+            {quote.value ? (
+              <figure className="life__quote-content">
+                <blockquote>
+                  <p>{quote.value.text}</p>
+                </blockquote>
+                <figcaption>{quote.value.author}</figcaption>
+              </figure>
             ) : (
               <>
                 <h2 className="ladder-card__title">
                   Today's quote for you is...
                 </h2>
-                {quoteState.status === 'error' && <p>{quoteState.message}</p>}
+                {quoteError && <p>{quoteError}</p>}
                 <button
                   className="life__quote-reveal"
                   type="button"
                   disabled={isQuoteLoading}
-                  onClick={revealQuote}
+                  onClick={
+                    quote.readError ? quote.refresh : () => void quote.mutate()
+                  }
                 >
                   {isQuoteLoading
                     ? 'Loading quote...'
-                    : quoteState.status === 'error'
+                    : quoteError
                       ? 'Retry'
                       : 'Click to reveal'}
                 </button>

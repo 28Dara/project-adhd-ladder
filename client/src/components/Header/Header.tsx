@@ -43,20 +43,20 @@ export default function Header({
   showBackLink = false,
   sectionNavigation,
   navigation,
-  displayName,
   onDisplayNameChange,
 }: {
   showBackLink?: boolean
   sectionNavigation?: ReactNode
   navigation?: ReactNode
-  displayName?: string
-  onDisplayNameChange?: (name: string) => void
+  onDisplayNameChange?: (name: string) => Promise<string | null>
 }) {
   const { isLoading, session, sessionError, user } = useAuth()
   const editId = useId()
   const editTrigger = useRef<HTMLButtonElement>(null)
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [profileError, setProfileError] = useState<string | null>(null)
   const isMobile = useSyncExternalStore(subscribeToMobileHeader, isMobileHeader)
   const showControls = !isLoading && !sessionError
 
@@ -66,16 +66,27 @@ export default function Header({
 
   function finishEditing() {
     setDraft('')
+    setProfileError(null)
     closeEditor()
+  }
+
+  async function saveDisplayName(name: string) {
+    if (!onDisplayNameChange || isSaving) return
+    setIsSaving(true)
+    setProfileError(null)
+    try {
+      const error = await onDisplayNameChange(name)
+      if (error) setProfileError(error)
+      else finishEditing()
+    } finally {
+      setIsSaving(false)
+    }
   }
 
   const account = session && (
     <div className="site-header__account">
       <span className="site-header__name">
-        {resolveDisplayName(
-          displayName ?? user?.user_metadata?.display_name,
-          user?.email,
-        )}
+        {resolveDisplayName(user?.displayName, user?.email)}
       </span>
       {onDisplayNameChange && (
         <div className="ladder-tooltip__anchor site-header__edit-anchor">
@@ -84,9 +95,12 @@ export default function Header({
             className="site-header__control site-header__edit"
             type="button"
             aria-label="Edit username"
+            aria-disabled={isSaving || undefined}
             aria-expanded={isEditing}
             aria-controls={isEditing ? editId : undefined}
-            onClick={() => setIsEditing((editing) => !editing)}
+            onClick={() => {
+              if (!isSaving) setIsEditing((editing) => !editing)
+            }}
           >
             <svg
               aria-hidden="true"
@@ -113,10 +127,9 @@ export default function Header({
               onDraftChange={setDraft}
               onDismiss={closeEditor}
               onCancel={finishEditing}
-              onSubmit={(name) => {
-                onDisplayNameChange(name)
-                finishEditing()
-              }}
+              onSubmit={saveDisplayName}
+              isSubmitting={isSaving}
+              error={profileError}
             />
           )}
         </div>

@@ -6,6 +6,7 @@ export interface LadderPopupProps {
   trigger: { readonly current: HTMLButtonElement | null }
   onDismiss: () => void
   centerOnMobile?: boolean
+  dismissOnFocusOutside?: boolean
 }
 
 export default function LadderPopup({
@@ -13,6 +14,7 @@ export default function LadderPopup({
   trigger,
   onDismiss,
   centerOnMobile = false,
+  dismissOnFocusOutside = true,
   children,
 }: LadderPopupProps & { children: ReactNode }) {
   const popupRef = useRef<HTMLDivElement>(null)
@@ -73,35 +75,72 @@ export default function LadderPopup({
   useEffect(() => {
     const popup = popupRef.current
     const button = trigger.current
+    let tabFrame: number | null = null
 
-    function dismissOutside(event: Event) {
-      const target = event.target
-      if (
+    function isOutside(target: EventTarget | null) {
+      return (
         target instanceof Node &&
         !popup?.contains(target) &&
         !button?.contains(target)
-      ) {
-        onDismiss()
-      }
+      )
     }
 
-    function dismissOnEscape(event: KeyboardEvent) {
-      if (event.key !== 'Escape' || event.defaultPrevented) return
-      event.preventDefault()
-      button?.focus()
-      onDismiss()
+    function dismissOutside(event: Event) {
+      if (isOutside(event.target)) onDismiss()
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented) return
+
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        button?.focus()
+        onDismiss()
+        return
+      }
+
+      if (
+        event.key !== 'Tab' ||
+        dismissOnFocusOutside ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      ) {
+        return
+      }
+
+      const previousFocus = document.activeElement
+      if (tabFrame !== null) window.cancelAnimationFrame(tabFrame)
+      // Check after the browser has moved focus for Tab or Shift+Tab.
+      tabFrame = window.requestAnimationFrame(() => {
+        tabFrame = null
+        const focus = document.activeElement
+        if (
+          popup?.isConnected &&
+          !event.defaultPrevented &&
+          focus !== previousFocus &&
+          isOutside(focus)
+        ) {
+          onDismiss()
+        }
+      })
     }
 
     document.addEventListener('click', dismissOutside, true)
-    document.addEventListener('focusin', dismissOutside)
-    document.addEventListener('keydown', dismissOnEscape)
+    if (dismissOnFocusOutside) {
+      document.addEventListener('focusin', dismissOutside)
+    }
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
       document.removeEventListener('click', dismissOutside, true)
-      document.removeEventListener('focusin', dismissOutside)
-      document.removeEventListener('keydown', dismissOnEscape)
+      if (dismissOnFocusOutside) {
+        document.removeEventListener('focusin', dismissOutside)
+      }
+      document.removeEventListener('keydown', handleKeyDown)
+      if (tabFrame !== null) window.cancelAnimationFrame(tabFrame)
     }
-  }, [onDismiss, trigger])
+  }, [dismissOnFocusOutside, onDismiss, trigger])
 
   return (
     <div id={id} ref={popupRef} className="ladder-bubble ladder-popup">

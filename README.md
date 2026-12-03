@@ -1,115 +1,196 @@
 # ADHD Ladder
 
-ADHD Ladder es una aplicación web para organizar actividades, practicar habilidades y registrar hábitos mediante pequeñas metas diarias. Está inspirada en las dificultades de organización y constancia que pueden experimentar las personas con TDAH. Es la entrega frontend de Etapa 1 del programa Web Development de TripleTen.
+![ADHD Ladder. Small steps. Meaningful progress. A character stands beside an illustrated green staircase.](client/public/portfolio-banner.png)
 
-## Despliegue en producción
+Build habits, organize daily activities and develop new skills, one step at a time.
 
-- [Abrir ADHD Ladder](https://projectadhdladder.vercel.app)
+**[Open the live app](https://project-adhd-ladder-client.vercel.app)** · [API base URL](https://adhd-ladder-api.onrender.com/api) · [API health check](https://adhd-ladder-api.onrender.com/api/healthz)
 
-## Inicio rápido
+[![CI](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml/badge.svg?branch=stage-fullstack)](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml)
+![Client: React and TypeScript](https://img.shields.io/badge/client-React%20%2B%20TypeScript-005c3c)
+![Server: Node.js 24 and Express](https://img.shields.io/badge/server-Node.js%2024%20%2B%20Express-296a4a)
 
-1. Clona la rama de Etapa 1 e instala las dependencias.
+## The idea behind ADHD Ladder
 
-   ```bash
-   git clone -b stage-frontend --single-branch https://github.com/28Dara/project-adhd-ladder.git
-   cd project-adhd-ladder
-   npm ci
-   ```
+When several routines compete for attention, deciding what to do next can take as much effort as doing it. ADHD Ladder grew out of the challenge of organizing everyday tasks and keeping up with them. Each ladder keeps the next steps visible and gives completed work a place to accumulate over time. The illustrated staircase, warm palette, and handwritten type make that idea visible throughout the app.
 
-2. Copia [client/.env.example](client/.env.example) como `client/.env.local` y completa los valores indicados en [Variables de entorno](#variables-de-entorno).
+![Landing page with the staircase illustration and sign-up and log-in links](docs/portfolio/landing.webp)
 
-   ```bash
-   cp client/.env.example client/.env.local
-   ```
+## Meet the four ladders
 
-3. Arranca el cliente desde la raíz. Todo el recorrido frontend funciona con Express apagado.
+### Life
 
-   ```bash
-   npm run dev:client
-   ```
+See today's steps, the total from closed days, the current streak and Health status in one place. Reveal a quote of the day when you want one.
 
-4. Abre la URL que imprime Vite. Normalmente es `http://localhost:5173`.
+![Life dashboard showing daily steps, total steps, ladder summaries and a revealed quote](docs/portfolio/life.webp)
 
-## Requisitos técnicos
+### Health
 
-- Node.js **24.x**, npm y Git.
-- Acceso a internet desde el navegador para Supabase Auth y DummyJSON.
-- El repositorio usa npm Workspaces. La instalación en la raíz prepara `client/` y `server/` con un solo archivo de bloqueo.
+Check in on nutrition, sleep and movement. The four-level status appears here and in Life. Health can affect the streak and contributes zero steps.
 
-## Variables de entorno
+![Health ladder showing four status levels and three checked goals](docs/portfolio/health.webp)
 
-Completa `client/.env.local` antes de iniciar Vite. La propietaria debe facilitar por separado los valores reales del proyecto Supabase habilitado para la revisión.
+### Activities
 
-| Variable                        | Valor esperado                                 |
-| ------------------------------- | ---------------------------------------------- |
-| `VITE_SUPABASE_URL`             | https://kaejeafgphlqtxcomggb.supabase.co       |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | sb_publishable_Su3SiKPipn5bvsKLq4_94Q_Xse2UF9f |
+Create, rename, check, uncheck and remove cards for everyday tasks. Today's tally reflects completed cards in the active list.
 
-Ambos valores son configuración pública del cliente. Usa exclusivamente la clave publicable y conserva `client/.env.local` fuera de Git. Reinicia Vite si cambias el archivo.
+![Activities ladder with three cards and one completed step](docs/portfolio/activities.webp)
 
-Express usa `HOST=127.0.0.1` y `PORT=3000` por defecto. Para ajustar su configuración local, copia [server/.env.example](server/.env.example) como `server/.env`.
+### Learning
 
-## Guía de evaluación
+Keep a separate list for skills and practice. Use the same card controls to adjust what you are working on and record each completed step.
 
-1. **Landing.** Abre `/` en la URL de Vite. Sin sesión, verás la pantalla de bienvenida.
-2. **About.** Abre **About** en el encabezado o en el pie para conocer el proyecto y su autora. Vuelve a la portada.
-3. **Registro.** Pulsa **Sign up**. Introduce un correo de prueba al que tengas acceso, escribe y confirma la contraseña y pulsa **Continue**.
-4. **Confirmación.** Si Supabase requiere confirmar el correo, abre el enlace que recibas antes de iniciar sesión. Si el registro inicia sesión automáticamente, llegarás a Life.
-5. **Inicio de sesión.** Si aún no tienes sesión, pulsa **Log in**, introduce los datos de la cuenta que registraste y pulsa **Continue**.
-6. **Life.** Revisa **Your steps today**, que suma las marcas de hoy en Activities y Learning, y **Your total steps**, que cuenta las marcas de días anteriores que están en memoria. La vista también muestra los días desde el registro y la racha de días cerrados.
-7. **Activities y Learning.** Usa los enlaces de Life o el selector del encabezado para abrir **Activities Ladder** y **Learning Ladder**. Cada una tiene sus propias tarjetas.
-8. **Marcar y desmarcar.** En cada escalera, alterna una casilla y observa cómo aumenta o disminuye el contador diario. Deja al menos una tarjeta marcada para comprobar el resumen.
-9. **Crear.** Pulsa **+** (**Add task**), escribe un nombre y confirma con **Submit**. Se admiten hasta cuatro tarjetas activas por escalera. El botón desaparece al alcanzar el límite.
-10. **Renombrar.** Abre el engrane de una tarjeta, elige **Change Name**, cambia el nombre y pulsa **Submit**. Un cambio efectivo de nombre retira la marca de hoy si la tarjeta estaba marcada.
-11. **Archivar.** Abre el engrane y elige **Delete Card**. Confirma con **Delete**. La tarjeta sale de la lista activa y pierde su marca de hoy, si la tenía. Los pasos anteriores se conservan en la sesión. Siempre queda al menos una tarjeta activa.
-12. **Volver al resumen.** Pulsa **Go back to the Life Ladder**. Comprueba que **Your steps today** refleja las marcas de ambas escaleras.
-13. **Health.** Abre **Health Ladder** y alterna **Good Nutrition**, **Good Sleep** y **Daily Movement**. El indicador y la leyenda cambian según las metas marcadas. Health influye en la racha y aporta cero pasos.
-14. **Frase real.** Vuelve a Life y pulsa **Click to reveal**. Durante la petición verás **Loading quote...**. La frase procede de `GET https://dummyjson.com/quotes/random`, una solicitud directa del navegador que puedes ver en la pestaña Red de las herramientas de desarrollo. Si aparece un error, pulsa **Retry**.
-15. **Cerrar sesión.** Pulsa **Log out** y comprueba que vuelves a Landing.
-16. **Rutas protegidas.** Sin sesión, abre directamente `/life`, `/activities`, `/learning` o `/health`. La aplicación redirige a `/login`. `/about` sigue siendo pública.
-17. **Recarga.** Vuelve a iniciar sesión, crea una tarjeta o marca una tarea y recarga la página. Supabase Auth puede restaurar la sesión. Las tarjetas de ejemplo vuelven a su estado inicial y se pierden los cambios de la sesión.
+![Learning ladder showing four cards, two completed steps and an open card menu](docs/portfolio/learning.webp)
 
-## Funciones principales
+## Engineering highlights
 
-- **Life** reúne el progreso diario e histórico, los días desde el registro, la racha y la frase motivacional bajo demanda.
-- **Activities y Learning** permiten crear, marcar, renombrar y archivar tarjetas en listas independientes.
-- **Health** presenta cuatro niveles de bienestar según las metas diarias y contribuye al cálculo de la racha.
-- **Cuenta y navegación** incluyen registro, inicio y cierre de sesión, restauración de sesión, rutas protegidas y edición del nombre visible durante la sesión.
+- **Atomic writes and bounded documents.** Registration creates the account and its initial progress in one transaction. Each activity and learning ladder holds one to four active cards embedded in a single `Progress` document. An atomic update can enforce ownership, the active day and card limits with stable card IDs. Deleting a card removes its current check and preserves closed-day totals.
+- **Account-local days and concurrent writes.** The server uses the time zone saved at registration. It closes elapsed days on demand, folds their checks into totals, resets checks and updates the streak. A day token guards against stale writes, and a revision orders progress snapshots. Health and quotes have separate storage and expiry rules.
+- **Account-scoped sessions.** The client stores an expiring JWT in `localStorage` and restores the session through the authenticated profile endpoint. Logout removes the token. The API hashes passwords with bcrypt, validates inputs, limits signup and signin requests, authorizes resources by account and restricts browser origins with CORS.
+- **Loading, errors and retries.** Shared account state lets signed-in users open ladders directly. The UI shows loading and errors, supports retry on failed reads and preserves drafts when a mutation fails.
+- **Tests and CI.** Node tests cover credential validation, daily closure, streaks and Health levels. GitHub Actions runs the project checks on pushes and pull requests targeting the configured branches.
 
-## Tecnologías
+## Architecture
 
-- **Cliente** · React, TypeScript, React Router, Vite, HTML semántico y CSS adaptable.
-- **Autenticación y API externa** · Supabase Auth y Fetch API para DummyJSON.
-- **Base de servidor y herramientas** · Node.js, Express, npm Workspaces, Git, ESLint y Prettier.
+### System overview
 
-## Arquitectura
-
-- [`client/`](client/) contiene la aplicación React. Las rutas públicas y privadas parten de [`App.tsx`](client/src/app/App.tsx). Las escaleras comparten el estado privado de la cuenta y Life deriva sus indicadores de ese estado. La consulta a DummyJSON vive en [`quotesApi.ts`](client/src/utils/quotesApi.ts).
-- [`server/`](server/) contiene la base opcional de Express en TypeScript para Etapa 1. Expone una comprobación de disponibilidad y maneja errores de API. El estado de tareas, completaciones, Health y perfil reside en el cliente.
-
-## Comandos de verificación técnica
-
-Ejecuta estos comandos desde la raíz. Verifican ambos workspaces.
-
-```bash
-npm run build
-npm run lint
-npm run format:check
+```mermaid
+flowchart TD
+    Browser["Browser · React Router and Fetch"]
+    Web["Vercel · React and Vite client"]
+    API["Render · Node.js and Express API"]
+    DB[("MongoDB Atlas")]
+    Quotes["DummyJSON · random quote"]
+    Web -->|Serves the app and SPA rewrites| Browser
+    Browser -->|HTTPS JSON requests| API
+    API -->|Mongoose| DB
+    API -->|Fetches when a new quote is needed| Quotes
 ```
 
-Para probar Express por separado, ejecuta `npm run dev:server`. Abre `http://127.0.0.1:3000/api/healthz` o usa el host y puerto que imprime el servidor. El endpoint `GET /api/healthz` devuelve HTTP 200 con `{"status":"ok"}`. `npm run dev` inicia ambos workspaces juntos.
+The [client](client/) and [server](server/) share a lockfile through npm Workspaces. The [Vercel rewrite](client/vercel.json) serves client routes on a direct visit or refresh.
 
-## Limitaciones actuales y estado del proyecto
+### Registration and automatic sign-in
 
-- En Etapa 1, el uso de Supabase se limita a Auth para la identidad y la autenticación. Las tareas, completaciones, registros de Health, nombre visible editable, borradores e historial de frases viven en memoria privada de la aplicación. Se reinician al recargar, cerrar sesión o cambiar de cuenta. Es una limitación deliberada de Etapa 1.
-- Las [migraciones SQL históricas](supabase/migrations/) se conservan como antecedentes. El flujo actual de producto usa memoria y Express cumple la función de base de API.
-- En la tutoría del 26 de noviembre de 2026, TripleTen confirmó que el proyecto podía presentarse como frontend y recomendó un backend propio a futuro. La arquitectura y la implementación de Etapa 2 están suspendidas mientras se decide una extensión y se aprueba el alcance técnico.
-- [Criterios de Etapa 1](docs/07-AUD-cumplimiento-academico.md).
+```mermaid
+flowchart TD
+    Form["Client sends signup details and browser time zone"]
+    Signup["POST /signup validates input and hashes the password"]
+    Save["MongoDB transaction creates User and initial Progress"]
+    Signin["Client calls POST /signin with the same credentials"]
+    Token["API checks the password and issues an expiring JWT"]
+    Profile["Client requests GET /users/me with the token"]
+    Life["AuthProvider stores the session and routing opens Life"]
+    Form --> Signup --> Save --> Signin --> Token --> Profile --> Life
+```
 
-## Metodología de desarrollo y colaboración con IA
+The API requires at least eight characters for signup and at least six for sign-in. Both have a maximum of 72 UTF-8 bytes. Existing accounts with six- or seven-character passwords can still sign in with the same credentials.
 
-El trabajo se organizó en objetivos pequeños con criterios de aceptación, revisión técnica y validación por la propietaria. Dara definió el concepto, los mockups, la experiencia de usuario, las reglas de negocio y las decisiones de arquitectura. Codex colaboró de forma sustancial en la implementación bajo su supervisión. Dara revisó y aprobó el trabajo.
+### Daily progress lifecycle
 
-## Autora
+```mermaid
+flowchart TD
+    Request["Progress access · resolve today in the account time zone"]
+    Day{"Is the stored day current?"}
+    Close["Close elapsed days in a transaction using the stored revision"]
+    Open["Reset checks, rotate dayToken and advance revision"]
+    Snapshot["Return current snapshot with dayToken and revision"]
+    Write["Client sends X-Day-Token with a mutation"]
+    Match{"Is the write for the active day?"}
+    Stale["Reject the stale write"]
+    Apply["Apply the update · effective card changes advance revision"]
+    Request --> Day
+    Day -->|No| Close --> Open --> Snapshot
+    Day -->|Yes| Snapshot
+    Snapshot --> Write --> Match
+    Match -->|No| Stale
+    Match -->|Yes| Apply
+```
 
-**Dara Rangel (28Dara)** · Proyecto final del programa Web Development de TripleTen, 2026. [GitHub](https://github.com/28Dara)
+The client uses the shared Progress snapshot to discard older revisions. The server also coordinates Health writes with closure so streak calculations use the appropriate day.
+
+## Getting started
+
+Use **Node.js 24.x**, npm and a MongoDB deployment that supports transactions. From the repository root, install the pinned workspace dependencies.
+
+```sh
+npm ci
+```
+
+Copy [client/.env.example](client/.env.example) to `client/.env.local` and [server/.env.example](server/.env.example) to `server/.env`.
+
+- `VITE_API_URL` is public. Use `/api` locally through Vite's proxy or the Render API base URL for the deployed frontend.
+- `MONGODB_URI` is private. Include the database name in the connection string.
+- `JWT_SECRET` is private. Generate at least 32 random bytes and encode them as text for the HS256 secret.
+- `PORT` and `HOST` default locally to `3000` and `127.0.0.1`. On Render, use its assigned port and bind to `0.0.0.0`.
+- `CLIENT_ORIGIN` accepts comma-separated exact origins. The local proxy works with it unset. Use `https://project-adhd-ladder-client.vercel.app` for the public demo.
+- `TRUST_RENDER_FREE_PROXY` stays `false` by default. Enable it only for the supported Render Free deployment behind Cloudflare.
+
+For a fresh project database, build the server and provision the collections and their unique, lookup and TTL indexes. Then start both workspaces.
+
+```sh
+npm run build --workspace server
+npm run db:provision --workspace server
+npm run dev
+```
+
+Open the URL printed by Vite, usually `http://localhost:5173`. The local API usually listens at `http://127.0.0.1:3000/api`. The process health check can respond even when MongoDB is unavailable.
+
+Use `npm run dev:client` or `npm run dev:server` to run a single workspace. After building, use `npm run preview` to serve the built client or `npm run start --workspace server` to start the compiled API.
+
+To test API calls in the client preview, set `VITE_API_URL` to an absolute API base URL such as `http://127.0.0.1:3000/api` before building and add the preview origin to the API's `CLIENT_ORIGIN`.
+
+## API reference
+
+Paths are relative to `/api`. Private endpoints require `Authorization: Bearer <token>`. Card, Health and quote mutations also require `X-Day-Token`.
+
+| Method and path | Purpose |
+| --- | --- |
+| `GET /healthz` | Public process health check |
+| `POST /signup` · `POST /signin` | Register an account or obtain a JWT |
+| `GET /users/me` · `PATCH /users/me` | Read the signed-in profile or edit its display name |
+| `GET /progress` | Read the account's cards and progress snapshot |
+| `POST /progress/:ladder/cards` | Create a card in `activities` or `learning` |
+| `PATCH /progress/:ladder/cards/:id` · `DELETE /progress/:ladder/cards/:id` | Rename or remove an owned card |
+| `PUT /progress/:ladder/cards/:id/check` | Set the desired checked state |
+| `GET /health/today` · `PATCH /health/today` | Read today's Health or update a goal |
+| `GET /quotes/today` · `POST /quotes/today` | Read or reveal today's quote |
+
+`User` stores identity, password hash and time zone. `Progress` stores embedded cards, the active day, totals and streak. `Health` stores account-day checks for seven calendar days. `DailyQuote` stores one current quote per account, which expires logically at the next account-day boundary.
+
+## Testing and code quality
+
+Run these commands from the repository root.
+
+```sh
+npm test
+npm run lint
+npm run format:check
+npm run build
+```
+
+`npm test` builds the server and runs 15 tests with Node's test runner. The suites cover [day closure and streaks](server/test/close-progress.test.mjs), [Health level calculations](server/test/health-levels.test.mjs) and [credential validation](server/test/credentials.test.mjs). The [GitHub Actions workflow](.github/workflows/ci.yml) installs from the lockfile and runs lint, format, build and tests on `main` and `stage-fullstack`.
+
+**iPhone Safari (QA-02).** The card interaction issue is resolved. Creating, renaming and deleting cards were verified in development and production using Safari on the physical iPhone running iOS 27.2.1.
+
+## Deployment and maintenance
+
+Use the public links at the top of this README to verify the demo. TripleTen approved the Stage 2 submission. The review pull request targets `main` from `stage-fullstack`.
+
+<details>
+<summary>Hosting plans, quotas and maintenance</summary>
+
+Plan details were checked on **November 30, 2026** and may change.
+
+- **Vercel Hobby.** Intended for personal, non-commercial use. Includes 100 GB of fast data transfer and one million CDN requests per month. Check usage before publishing. [Hobby plan](https://vercel.com/docs/plans/hobby) · [Plans and terms](https://vercel.com/pricing)
+- **Render Free and Hobby.** Free instances share 750 hours per workspace each month. Hobby includes 5 GB of outbound bandwidth and 500 build minutes per month. Check Billing for usage and any charges or build restrictions when quotas are exhausted. [Free instances](https://render.com/docs/free#spinning-down-on-idle) · [Outbound bandwidth](https://render.com/docs/outbound-bandwidth) · [Build pipeline](https://render.com/docs/build-pipeline)
+- **MongoDB Atlas Free.** One free cluster per project, 0.5 GB of storage, 500 connections and 100 operations per second. Atlas can pause a cluster after 30 days without connections. Monitor storage and keep copies when recovery matters. Managed backups for Free were in private preview at the time of review. [Atlas Free limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/)
+
+</details>
+
+## Known limitations
+
+- **Render cold starts.** The free instance sleeps after 15 minutes without inbound traffic. The first request can take about a minute while the instance wakes. If a request fails during startup, wait for the [health check](https://adhd-ladder-api.onrender.com/api/healthz) to respond and try again. [Render Free documentation](https://render.com/docs/free#spinning-down-on-idle)
+
+## About the developer
+
+Built by [Dara Rangel](https://github.com/28Dara).

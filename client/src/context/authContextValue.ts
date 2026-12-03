@@ -1,5 +1,23 @@
 import { createContext } from 'react'
-import type { Session, User } from '@supabase/supabase-js'
+import type { ApiOptions } from '../utils/authApi'
+
+export type AuthenticatedRequest = (
+  path: string,
+  signal: AbortSignal,
+  options?: ApiOptions,
+) => Promise<unknown>
+
+export interface UserProfile {
+  id: string
+  email: string
+  displayName: string
+  createdAt: string
+  timeZone: string
+}
+
+export interface Session {
+  user: UserProfile
+}
 
 export interface AuthCredentials {
   email: string
@@ -15,15 +33,27 @@ export interface AuthResult {
   error: string | null
 }
 
+export interface SignUpResult extends AuthResult {
+  accountCreated: boolean
+}
+
 interface AuthContextValue {
   session: Session | null
-  user: User | null
+  user: UserProfile | null
   isLoading: boolean
   sessionError: string | null
   retrySession: () => void
-  signUp: (credentials: SignUpCredentials) => Promise<AuthResult>
-  signInWithPassword: (credentials: AuthCredentials) => Promise<AuthResult>
+  signUp: (
+    credentials: SignUpCredentials,
+    signal: AbortSignal,
+  ) => Promise<SignUpResult>
+  signInWithPassword: (
+    credentials: AuthCredentials,
+    signal: AbortSignal,
+  ) => Promise<AuthResult>
   signOut: () => Promise<string | null>
+  updateDisplayName: (name: string) => Promise<string | null>
+  requestAuthenticated: AuthenticatedRequest
 }
 
-export const AuthContext = createContext<AuthContextValue | null>(null)
+export const CurrentUserContext = createContext<AuthContextValue | null>(null)

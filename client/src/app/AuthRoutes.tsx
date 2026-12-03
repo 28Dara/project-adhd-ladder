@@ -1,36 +1,48 @@
-import { useState, type ReactNode } from 'react'
-import { Navigate, Outlet, useMatch, useOutletContext } from 'react-router'
+import { useEffect, useState, type ReactNode } from 'react'
+import {
+  Navigate,
+  Outlet,
+  useLocation,
+  useMatch,
+  useOutletContext,
+} from 'react-router'
 import Header from '../components/Header/Header'
 import LadderSelector from '../components/LadderSelector/LadderSelector'
 import RoutePanel from '../components/RoutePanel/RoutePanel'
-import { createExampleTaskData } from '../config/exampleTasks'
 import { useAuth } from '../hooks/useAuth'
-import { useDailyQuote } from '../hooks/useDailyQuote'
+import { useDailyResource } from '../hooks/useDailyResource'
 import type { LadderSession } from '../hooks/useLadderSession'
-import { useLocalDateKey } from '../hooks/useLocalDateKey'
-import type { HealthCheck } from '../types/health'
-import type { Task } from '../types/task'
-import { isTaskCompleted, updateTaskCompletion } from '../utils/taskCompletions'
-import { addTask, archiveTask, renameTaskTitle } from '../utils/tasks'
+import { useProgress } from '../hooks/useProgress'
+import { healthResource, quoteResource } from '../utils/dailyLadderApi'
 import './AuthRoutes.css'
 
 export function AuthSessionBoundary() {
   const { isLoading, sessionError, retrySession } = useAuth()
   const context = useOutletContext<LadderRouteContext>()
 
-  if (isLoading) return <RoutePanel title="Checking your session…" busy />
-
-  if (sessionError) {
+  if (isLoading || sessionError) {
     return (
-      <RoutePanel title="Could not restore your session">
-        <p role="alert">{sessionError}</p>
-        <button
-          className="route-panel__retry"
-          type="button"
-          onClick={retrySession}
-        >
-          Try again
-        </button>
+      <RoutePanel
+        title={
+          isLoading
+            ? 'Checking your session…'
+            : 'Could not restore your session'
+        }
+        busy={isLoading}
+        progressive
+      >
+        {sessionError && (
+          <>
+            <p role="alert">{sessionError}</p>
+            <button
+              className="route-panel__retry"
+              type="button"
+              onClick={retrySession}
+            >
+              Try again
+            </button>
+          </>
+        )}
       </RoutePanel>
     )
   }
@@ -49,8 +61,14 @@ type LogoutState =
 
 interface AccountLadderState {
   ladderSession: LadderSession
-  displayName: string | undefined
-  setDisplayName: (name: string) => void
+  confirmation: string | undefined
+  confirmAction: (message: string) => void
+}
+
+const cardConfirmations = {
+  create: 'Card created.',
+  rename: 'Card renamed.',
+  delete: 'Card deleted.',
 }
 
 interface LadderRouteContext {
@@ -96,7 +114,7 @@ export function LadderSessionBoundary() {
   const context = { logout, onLogout: handleLogout }
 
   return userId ? (
-    <AccountLadderSession key={userId} userId={userId} context={context} />
+    <AccountLadderSession key={userId} context={context} />
   ) : (
     <Outlet context={context} />
   )
@@ -122,102 +140,81 @@ export function ProtectedRoute({ publicHome }: { publicHome: ReactNode }) {
   return <PrivateLayout account={account} logout={logout} onLogout={onLogout} />
 }
 
-function AccountLadderSession({
-  userId,
-  context,
-}: {
-  userId: string
-  context: LadderRouteContext
-}) {
-  const [displayName, setDisplayName] = useState<string>()
-  const { dateKey: today, syncDate } = useLocalDateKey()
-  const [sessionStartedOn] = useState(today)
-  const [taskData, setTaskData] = useState(() =>
-    createExampleTaskData(userId, new Date()),
+function AccountLadderSession({ context }: { context: LadderRouteContext }) {
+  const { pathname } = useLocation()
+  const isHome = useMatch('/') !== null
+  const isLifePath = useMatch('/life') !== null
+  const isLife = isHome || isLifePath
+  const isHealth = useMatch('/health') !== null
+  const [confirmation, setConfirmation] = useState<{ message: string }>()
+
+  useEffect(() => {
+    if (!confirmation) return
+    const timer = window.setTimeout(() => {
+      setConfirmation((current) =>
+        current === confirmation ? undefined : current,
+      )
+    }, 3000)
+    return () => window.clearTimeout(timer)
+  }, [confirmation])
+
+  function confirmAction(message: string) {
+    setConfirmation({ message })
+  }
+
+  const progress = useProgress(
+    isLife || isHealth || /^\/(?:activities|learning)\/?$/iu.test(pathname)
+      ? pathname
+      : null,
+    (change) =>
+      confirmAction(
+        change.kind === 'check'
+          ? change.checked
+            ? 'Card marked complete.'
+            : 'Card marked incomplete.'
+          : cardConfirmations[change.kind],
+      ),
+  )
+  const health = useDailyResource(
+    healthResource,
+    isLife || isHealth ? pathname : null,
+    progress.snapshot,
+    progress.refresh,
+    () => confirmAction('Health goal updated.'),
+  )
+  const quote = useDailyResource(
+    quoteResource,
+    isLife ? pathname : null,
+    progress.snapshot,
+    progress.refresh,
   )
   const [taskDrafts, setTaskDrafts] = useState<LadderSession['taskDrafts']>({})
-  const [healthChecks, setHealthChecks] = useState<readonly HealthCheck[]>([])
-  const { quoteState, revealQuote } = useDailyQuote(today, syncDate)
 
   const ladderSession: LadderSession = {
-    today,
-    sessionStartedOn,
-    taskData,
-    createTask: (ladder, title) => {
-      const task: Task = {
-        id: crypto.randomUUID(),
-        user_id: userId,
-        ladder,
-        title,
-        created_at: new Date().toISOString(),
-        archived_at: null,
-      }
-      setTaskData((data) => addTask(data, task))
-    },
-    renameTask: (taskId, title) => {
-      const date = syncDate()
-      setTaskData((data) => renameTaskTitle(data, userId, taskId, title, date))
-    },
-    archiveTask: (taskId) => {
-      const now = new Date()
-      syncDate(now)
-      setTaskData((data) => archiveTask(data, userId, taskId, now))
-    },
-    toggleTaskCompleted: (taskId) => {
-      const date = syncDate()
-      setTaskData((data) =>
-        updateTaskCompletion(
-          data,
-          taskId,
-          date,
-          !isTaskCompleted(data.completions, taskId, date),
-        ),
-      )
-    },
+    progress,
     taskDrafts,
     setTaskDraft: (key, draft) =>
       setTaskDrafts((drafts) => ({ ...drafts, [key]: draft })),
-    healthChecks,
-    toggleHealthGoal: (goalId) => {
-      const date = syncDate()
-      setHealthChecks((checks) => {
-        const current = checks.find((check) => check.date === date)
-
-        if (current) {
-          return checks.map((check) =>
-            check === current
-              ? { ...check, [goalId]: !current[goalId] }
-              : check,
-          )
-        }
-
-        const newCheck = {
-          user_id: userId,
-          date,
-          nutrition: false,
-          sleep: false,
-          movement: false,
-          [goalId]: true,
-        }
-        return [...checks, newCheck]
-      })
-    },
-    quoteState,
-    revealQuote,
+    health,
+    quote,
   }
 
   return (
     <Outlet
       context={{
         ...context,
-        account: { ladderSession, displayName, setDisplayName },
+        account: {
+          ladderSession,
+          confirmation: confirmation?.message,
+          confirmAction,
+        },
       }}
     />
   )
 }
 
 function PrivateLayout({
-  account: { ladderSession, displayName, setDisplayName },
+  account: { ladderSession, confirmation, confirmAction },
   logout,
   onLogout,
 }: {
@@ -225,14 +222,23 @@ function PrivateLayout({
   logout: LogoutState
   onLogout: () => void
 }) {
+  const { updateDisplayName } = useAuth()
+  const { snapshot, readError, notice, refresh, retryRead } =
+    ladderSession.progress
+  const { pathname } = useLocation()
   const isSigningOut = logout.status === 'pending'
+
+  async function saveDisplayName(name: string) {
+    const error = await updateDisplayName(name)
+    if (error === null) confirmAction('Name updated.')
+    return error
+  }
 
   return (
     <div className="private-route">
       <Header
         sectionNavigation={<LadderSelector />}
-        displayName={displayName}
-        onDisplayNameChange={setDisplayName}
+        onDisplayNameChange={saveDisplayName}
         navigation={
           <button
             className="site-header__control site-header__control--filled private-route__logout"
@@ -249,7 +255,44 @@ function PrivateLayout({
           {logout.message}
         </p>
       )}
-      <Outlet context={ladderSession} />
+      {!snapshot ? (
+        <RoutePanel
+          key={pathname}
+          title={readError ? 'Could not load progress' : 'Loading progress…'}
+          busy={!readError}
+          progressive
+        >
+          {readError && (
+            <button
+              className="route-panel__retry"
+              type="button"
+              onClick={retryRead}
+            >
+              Try again
+            </button>
+          )}
+        </RoutePanel>
+      ) : (
+        <>
+          {(readError || notice) && (
+            <div className="private-route__logout-error">
+              <p role="alert">{notice ?? readError}</p>
+              {readError && notice && <p>{readError}</p>}
+              <button
+                className="route-panel__retry"
+                type="button"
+                onClick={refresh}
+              >
+                Refresh progress
+              </button>
+            </div>
+          )}
+          <Outlet context={ladderSession} />
+        </>
+      )}
+      <div className="private-route__confirmation" role="status">
+        {confirmation}
+      </div>
     </div>
   )
 }

@@ -9,6 +9,8 @@ interface EditBubbleProps extends LadderPopupProps {
   onDraftChange: (draft: string) => void
   onSubmit: (value: string) => void
   onCancel: () => void
+  isSubmitting?: boolean
+  error?: string | null
 }
 
 export default function EditBubble({
@@ -19,6 +21,8 @@ export default function EditBubble({
   onDraftChange,
   onSubmit,
   onCancel,
+  isSubmitting = false,
+  error,
   trigger,
   ...popupProps
 }: EditBubbleProps) {
@@ -26,7 +30,9 @@ export default function EditBubble({
   const labelId = useId()
   const value = draft.trim()
   const canSubmit =
-    Boolean(value) && (maxLength === undefined || draft.length <= maxLength)
+    !isSubmitting &&
+    Boolean(value) &&
+    (maxLength === undefined || draft.length <= maxLength)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -54,18 +60,21 @@ export default function EditBubble({
           value={draft}
           onChange={(event) => onDraftChange(event.target.value)}
           required
+          disabled={isSubmitting}
           data-popup-focus
         />
+        {error && <p role="alert">{error}</p>}
         <div className="ladder-popup__actions">
           <button
             type="submit"
             className="ladder-popup__primary"
             disabled={!canSubmit}
           >
-            Submit
+            {isSubmitting ? 'Saving…' : 'Submit'}
           </button>
           <button
             type="button"
+            disabled={isSubmitting}
             onClick={() => {
               onCancel()
               trigger.current?.focus()

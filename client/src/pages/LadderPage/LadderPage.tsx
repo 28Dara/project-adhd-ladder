@@ -4,15 +4,11 @@ import LadderArtwork from '../../components/LadderArtwork/LadderArtwork'
 import EditBubble from '../../components/LadderPopup/EditBubble'
 import LadderTooltip from '../../components/LadderPopup/LadderTooltip'
 import TaskCard, { type TaskPopup } from '../../components/TaskCard/TaskCard'
-import { MAX_ACTIVE_TASKS } from '../../config/constants'
+import { MAX_ACTIVE_TASKS, MAX_TASK_TITLE_LENGTH } from '../../config/constants'
 import { useLadderSession } from '../../hooks/useLadderSession'
 import { useRegistrationDate } from '../../hooks/useRegistrationDate'
-import { useTasks } from '../../hooks/useTasks'
 import type { TaskLadder } from '../../types/task'
 import { getDaysInLadder } from '../../utils/dates'
-import { getLadderProgress } from '../../utils/progress'
-import { isTaskCompleted } from '../../utils/taskCompletions'
-import { getActiveTasks } from '../../utils/tasks'
 import '../../styles/ladder-cards.css'
 import './LadderPage.css'
 
@@ -20,27 +16,15 @@ type LadderPopupState =
   { mode: 'create'; ladder: TaskLadder } | { mode: TaskPopup; taskId: string }
 
 export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
-  const {
-    tasks,
-    completions,
-    createTask,
-    renameTask,
-    archiveTask,
-    toggleTaskCompleted,
-  } = useTasks()
-  const { taskDrafts, setTaskDraft, today } = useLadderSession()
+  const { taskDrafts, setTaskDraft, progress } = useLadderSession()
+  const { snapshot, mutate, isSaving } = progress
   const joinedOn = useRegistrationDate()
-  const daysInLadder = getDaysInLadder(joinedOn.date, today)
-  const { todaySteps, totalSteps } = getLadderProgress(
-    { tasks, completions },
-    today,
-  )[ladder]
   const [popup, setPopup] = useState<LadderPopupState>()
   const addPopupId = useId()
   const addTrigger = useRef<HTMLButtonElement>(null)
   const taskList = useRef<HTMLUListElement>(null)
   const restoreTaskListFocus = useRef(false)
-  const activeTasks = getActiveTasks(tasks, ladder)
+  const activeTasks = snapshot?.[ladder].cards ?? []
   const canAddTask = activeTasks.length < MAX_ACTIVE_TASKS
   const isCreateOpen = popup?.mode === 'create' && popup.ladder === ladder
   const createDraftKey = `create:${ladder}` as const
@@ -58,6 +42,10 @@ export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
         : current,
     )
   }
+
+  if (!snapshot) return null
+  const { todaySteps, totalSteps } = snapshot[ladder]
+  const daysInLadder = getDaysInLadder(joinedOn.date, snapshot.activeDate)
 
   return (
     <main className="ladder-page ladder-view ladder-view--detail">
@@ -114,8 +102,11 @@ export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
               <TaskCard
                 key={task.id}
                 title={task.title}
-                completed={isTaskCompleted(completions, task.id, today)}
-                onToggleCompleted={() => toggleTaskCompleted(task.id)}
+                completed={task.checked}
+                isSaving={isSaving}
+                onCheck={(checked) =>
+                  void mutate({ kind: 'check', ladder, id: task.id, checked })
+                }
                 renameDraft={taskDrafts[`rename:${task.id}`]}
                 canArchive={activeTasks.length > 1}
                 popup={
@@ -134,10 +125,17 @@ export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
                 onRenameDraftChange={(draft) =>
                   setTaskDraft(`rename:${task.id}`, draft)
                 }
-                onRename={(title) => renameTask(task.id, title)}
-                onArchive={() => {
-                  archiveTask(task.id)
-                  taskList.current?.focus()
+                onRename={(title) =>
+                  mutate({ kind: 'rename', ladder, id: task.id, title })
+                }
+                onArchive={async () => {
+                  const confirmed = await mutate({
+                    kind: 'delete',
+                    ladder,
+                    id: task.id,
+                  })
+                  if (confirmed) taskList.current?.focus()
+                  return confirmed
                 }}
               />
             ))}
@@ -174,8 +172,11 @@ export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
                   <EditBubble
                     id={addPopupId}
                     trigger={addTrigger}
+                    dismissOnFocusOutside={false}
                     label="Enter a new task name"
                     placeholder="Task name"
+                    maxLength={MAX_TASK_TITLE_LENGTH}
+                    isSubmitting={isSaving}
                     draft={taskDrafts[createDraftKey] ?? ''}
                     onDraftChange={(draft) =>
                       setTaskDraft(createDraftKey, draft)
@@ -185,9 +186,10 @@ export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
                       setTaskDraft(createDraftKey, undefined)
                       closeCreatePopup()
                     }}
-                    onSubmit={(title) => {
+                    onSubmit={async (title) => {
+                      if (!(await mutate({ kind: 'create', ladder, title })))
+                        return
                       restoreTaskListFocus.current = true
-                      createTask(ladder, title)
                       setTaskDraft(createDraftKey, undefined)
                       closeCreatePopup()
                     }}

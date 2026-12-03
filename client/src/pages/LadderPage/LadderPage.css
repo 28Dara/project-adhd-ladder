@@ -1,7 +1,6 @@
 .ladder-page__layout {
   grid-template-areas: 'summary' 'tasks' 'artwork';
   align-items: start;
-  column-gap: var(--ladder-view-gap);
 }
 
 .ladder-page__summary,
@@ -13,7 +12,6 @@
 
 .ladder-page__summary {
   grid-area: summary;
-  margin-block-end: var(--ladder-view-gap);
 }
 
 .ladder-page__today {
@@ -37,7 +35,6 @@
 
   grid-area: tasks;
   grid-template-rows: 1fr auto;
-  row-gap: 0.5rem;
 }
 
 .ladder-page__task-list {
@@ -95,16 +92,11 @@
 
   .ladder-page__summary {
     grid-template-rows: 1fr auto;
-    margin-block-end: 0;
   }
 }
 
 @media (min-width: 64rem) {
   .ladder-page__layout {
     grid-template-areas: 'artwork summary tasks';
-  }
-
-  .ladder-page__tasks {
-    row-gap: var(--ladder-view-gap);
   }
 }

@@ -51,8 +51,7 @@
   padding-inline: 0.5rem;
   border-radius: 0.25rem;
   background-color: transparent;
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
+  color: var(--color-primary);
   text-underline-offset: 0.2em;
 }
 
