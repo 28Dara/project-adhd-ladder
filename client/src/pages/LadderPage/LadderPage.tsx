@@ -172,6 +172,7 @@ export default function LadderPage({ ladder }: { ladder: TaskLadder }) {
                   <EditBubble
                     id={addPopupId}
                     trigger={addTrigger}
+                    dismissOnFocusOutside={false}
                     label="Enter a new task name"
                     placeholder="Task name"
                     maxLength={MAX_TASK_TITLE_LENGTH}

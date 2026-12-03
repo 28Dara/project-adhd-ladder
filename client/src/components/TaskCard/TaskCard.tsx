@@ -89,7 +89,7 @@ export default function TaskCard({
         <LadderTooltip>Task settings</LadderTooltip>
 
         {popup === 'settings' && (
-          <LadderPopup {...popupProps}>
+          <LadderPopup {...popupProps} dismissOnFocusOutside={false}>
             <ul
               className="ladder-popup__options task-card__options"
               role="list"
@@ -138,6 +138,7 @@ export default function TaskCard({
         {popup === 'rename' && (
           <EditBubble
             {...popupProps}
+            dismissOnFocusOutside={false}
             label="Enter a new task name"
             placeholder="Task name"
             maxLength={MAX_TASK_TITLE_LENGTH}
@@ -156,7 +157,7 @@ export default function TaskCard({
           />
         )}
         {popup === 'archive' && (
-          <LadderPopup {...popupProps}>
+          <LadderPopup {...popupProps} dismissOnFocusOutside={false}>
             <div
               className="task-card__archive"
               role="dialog"

@@ -6,6 +6,7 @@ export interface LadderPopupProps {
   trigger: { readonly current: HTMLButtonElement | null }
   onDismiss: () => void
   centerOnMobile?: boolean
+  dismissOnFocusOutside?: boolean
 }
 
 export default function LadderPopup({
@@ -13,6 +14,7 @@ export default function LadderPopup({
   trigger,
   onDismiss,
   centerOnMobile = false,
+  dismissOnFocusOutside = true,
   children,
 }: LadderPopupProps & { children: ReactNode }) {
   const popupRef = useRef<HTMLDivElement>(null)
@@ -93,15 +95,19 @@ export default function LadderPopup({
     }
 
     document.addEventListener('click', dismissOutside, true)
-    document.addEventListener('focusin', dismissOutside)
+    if (dismissOnFocusOutside) {
+      document.addEventListener('focusin', dismissOutside)
+    }
     document.addEventListener('keydown', dismissOnEscape)
 
     return () => {
       document.removeEventListener('click', dismissOutside, true)
-      document.removeEventListener('focusin', dismissOutside)
+      if (dismissOnFocusOutside) {
+        document.removeEventListener('focusin', dismissOutside)
+      }
       document.removeEventListener('keydown', dismissOnEscape)
     }
-  }, [onDismiss, trigger])
+  }, [dismissOnFocusOutside, onDismiss, trigger])
 
   return (
     <div id={id} ref={popupRef} className="ladder-bubble ladder-popup">
