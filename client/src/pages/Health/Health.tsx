@@ -141,7 +141,6 @@ export default function Health() {
           ))}
         </ul>
 
-        <LadderArtwork />
         <Link className="ladder-card ladder-card--back health__back" to="/life">
           <svg
             aria-hidden="true"
@@ -156,6 +155,7 @@ export default function Health() {
           </svg>
           <span>Go back to the Life Ladder</span>
         </Link>
+        <LadderArtwork />
       </div>
     </main>
   )
