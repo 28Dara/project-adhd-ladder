@@ -48,7 +48,7 @@ Keep a separate list for skills and practice. Use the same card controls to adju
 - **Account-local days and concurrent writes.** The server uses the time zone saved at registration. It closes elapsed days on demand, folds their checks into totals, resets checks and updates the streak. A day token guards against stale writes, and a revision orders progress snapshots. Health and quotes have separate storage and expiry rules.
 - **Account-scoped sessions.** The client stores an expiring JWT in `localStorage` and restores the session through the authenticated profile endpoint. Logout removes the token. The API hashes passwords with bcrypt, validates inputs, limits signup and signin requests, authorizes resources by account and restricts browser origins with CORS.
 - **Loading, errors and retries.** Shared account state lets signed-in users open ladders directly. The UI shows loading and errors, supports retry on failed reads and preserves drafts when a mutation fails.
-- **Tests and CI.** Node tests cover daily closure, streak and Health level calculations. GitHub Actions runs the project checks on pushes and pull requests targeting the configured branches.
+- **Tests and CI.** Node tests cover credential validation, daily closure, streaks and Health levels. GitHub Actions runs the project checks on pushes and pull requests targeting the configured branches.
 
 ## Architecture
 
@@ -82,6 +82,8 @@ flowchart TD
     Life["AuthProvider stores the session and routing opens Life"]
     Form --> Signup --> Save --> Signin --> Token --> Profile --> Life
 ```
+
+The API requires at least eight characters for signup and at least six for sign-in. Both have a maximum of 72 UTF-8 bytes. Existing accounts with six- or seven-character passwords can still sign in with the same credentials.
 
 ### Daily progress lifecycle
 
@@ -135,6 +137,8 @@ Open the URL printed by Vite, usually `http://localhost:5173`. The local API usu
 
 Use `npm run dev:client` or `npm run dev:server` to run a single workspace. After building, use `npm run preview` to serve the built client or `npm run start --workspace server` to start the compiled API.
 
+To test API calls in the client preview, set `VITE_API_URL` to an absolute API base URL such as `http://127.0.0.1:3000/api` before building and add the preview origin to the API's `CLIENT_ORIGIN`.
+
 ## API reference
 
 Paths are relative to `/api`. Private endpoints require `Authorization: Bearer <token>`. Card, Health and quote mutations also require `X-Day-Token`.
@@ -164,11 +168,11 @@ npm run format:check
 npm run build
 ```
 
-`npm test` builds the server and runs Node's test runner. The suites cover [day closure and streaks](server/test/close-progress.test.mjs) and [Health level calculations](server/test/health-levels.test.mjs). The [GitHub Actions workflow](.github/workflows/ci.yml) installs from the lockfile and runs lint, format, build and tests on `main` and `stage-fullstack`.
+`npm test` builds the server and runs 15 tests with Node's test runner. The suites cover [day closure and streaks](server/test/close-progress.test.mjs), [Health level calculations](server/test/health-levels.test.mjs) and [credential validation](server/test/credentials.test.mjs). The [GitHub Actions workflow](.github/workflows/ci.yml) installs from the lockfile and runs lint, format, build and tests on `main` and `stage-fullstack`.
 
 ## Deployment and maintenance
 
-Use the public links at the top of this README to verify the demo. For TripleTen Stage 2 review, submit the pull request from `stage-fullstack` to `main`.
+Use the public links at the top of this README to verify the demo. TripleTen approved the Stage 2 submission. The review pull request targets `main` from `stage-fullstack`.
 
 <details>
 <summary>Hosting plans, quotas and maintenance</summary>
@@ -183,7 +187,7 @@ Plan details were checked on **November 30, 2026** and may change.
 
 ## Known limitations
 
-- **QA-02.** On a physical iPhone, confirming card creation, renaming and deletion failed in Safari, Chrome and Edge. The cause and Stage 2 verification remain open.
+- **iPhone Safari (QA-02).** Creating, renaming and deleting cards worked in local development on the physical iPhone tested with Safari on iOS 27.2.1. Production verification of the fix is pending.
 - **Render cold starts.** The free instance sleeps after 15 minutes without inbound traffic. The first request can take about a minute while the instance wakes. If a request fails during startup, wait for the [health check](https://adhd-ladder-api.onrender.com/api/healthz) to respond and try again. [Render Free documentation](https://render.com/docs/free#spinning-down-on-idle)
 
 ## About the developer
