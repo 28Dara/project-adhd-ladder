@@ -4,9 +4,9 @@
 
 Build habits, organize daily activities and develop new skills, one step at a time.
 
-**[Open the live app](https://project-adhd-ladder-client.vercel.app)** · [API base URL](https://adhd-ladder-api.onrender.com/api) · [API health check](https://adhd-ladder-api.onrender.com/api/healthz)
+**[Open the live app](https://adhd-ladder.vercel.app)** · [API base URL](https://adhd-ladder-api.onrender.com/api) · [API health check](https://adhd-ladder-api.onrender.com/api/healthz)
 
-[![CI](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml/badge.svg?branch=stage-fullstack)](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml)
+[![CI](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/28Dara/project-adhd-ladder/actions/workflows/ci.yml?query=branch%3Amain)
 ![Client: React and TypeScript](https://img.shields.io/badge/client-React%20%2B%20TypeScript-005c3c)
 ![Server: Node.js 24 and Express](https://img.shields.io/badge/server-Node.js%2024%20%2B%20Express-296a4a)
 
@@ -122,7 +122,7 @@ Copy [client/.env.example](client/.env.example) to `client/.env.local` and [serv
 - `MONGODB_URI` is private. Include the database name in the connection string.
 - `JWT_SECRET` is private. Generate at least 32 random bytes and encode them as text for the HS256 secret.
 - `PORT` and `HOST` default locally to `3000` and `127.0.0.1`. On Render, use its assigned port and bind to `0.0.0.0`.
-- `CLIENT_ORIGIN` accepts comma-separated exact origins. The local proxy works with it unset. Use `https://project-adhd-ladder-client.vercel.app` for the public demo.
+- `CLIENT_ORIGIN` accepts comma-separated exact origins. The local proxy works with it unset. Use `https://adhd-ladder.vercel.app` for the public demo.
 - `TRUST_RENDER_FREE_PROXY` stays `false` by default. Enable it only for the supported Render Free deployment behind Cloudflare.
 
 For a fresh project database, build the server and provision the collections and their unique, lookup and TTL indexes. Then start both workspaces.
