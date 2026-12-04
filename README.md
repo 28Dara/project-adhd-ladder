@@ -13,6 +13,7 @@ Build habits, organize daily activities and develop new skills, one step at a ti
 ## The idea behind ADHD Ladder
 
 When several routines compete for attention, deciding what to do next can take as much effort as doing it. ADHD Ladder grew out of the challenge of organizing everyday tasks and keeping up with them. Each ladder keeps the next steps visible and gives completed work a place to accumulate over time. The illustrated staircase, warm palette, and handwritten type make that idea visible throughout the app.
+ADHD Ladder originated as the capstone project for TripleTen's Full-Stack Web Development program and was designed from the beginning to become part of my professional portfolio. Following academic approval, the project was further refined through code review, accessibility improvements, security enhancements, automated testing, and production infrastructure consolidation.
 
 ![Landing page with the staircase illustration and sign-up and log-in links](docs/portfolio/landing.webp)
 
