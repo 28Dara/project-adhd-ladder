@@ -192,6 +192,16 @@ Plan details were checked on **November 30, 2026** and may change.
 
 - **Render cold starts.** The free instance sleeps after 15 minutes without inbound traffic. The first request can take about a minute while the instance wakes. If a request fails during startup, wait for the [health check](https://adhd-ladder-api.onrender.com/api/healthz) to respond and try again. [Render Free documentation](https://render.com/docs/free#spinning-down-on-idle)
 
+##How this project was built
+
+ADHD Ladder is my own idea, and I designed what it had to do: the business rules, the features, the architecture and the folder structure. I chose the technologies after comparing options and their tradeoffs, and I defined or approved every internal name.
+
+I built it with AI-assisted development. I wrote and discussed each task myself, and [ChatGPT] polished the spelling and structure of my instructions. Codex then wrote the code in VS Code from those instructions. I reviewed the result in a separate document, validated my corrections with the AI, and had it revise its implementation based on what I had specified.
+
+I made every commit myself and manually verified each change with Git Bash and PowerShell, even when Codex had already run them. When I did not understand a part of the code, I asked for an explanation of its purpose before making a decision.
+
+I am now working through tutoring sessions to master the project's logic, and I am rewriting it by hand to learn how every piece works.
+
 ## About the developer
 
 Built by [Dara Rangel](https://github.com/28Dara).
